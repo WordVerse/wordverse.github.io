@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wordverse.github.io/sitemap.xml
