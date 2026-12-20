@@ -2558,10 +2558,10 @@ main, .cover-bottom, .bar .wrap, .gm-stage, .dx-panel, .ns-panel { transition: o
 body.lang-fade main, body.lang-fade .cover-bottom, body.lang-fade .bar .wrap, body.lang-fade .gm-stage, body.lang-fade .dx-panel, body.lang-fade .ns-panel { opacity: .25; }
 
 /* ---- panels have their own colours, so they look right in light and dark mode ---- */
-.dx, .ns, .lib, .dx-launch { --p-bg: #ffffff; --p-ink: #22223b; --p-muted: #676b82; --p-field: #f2f1f8; --p-line: rgba(34, 34, 59, .13); --p-soft: #f7f6fc; --p-shadow: rgba(34, 34, 59, .1); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dx, :root:not([data-theme="light"]) .ns, :root:not([data-theme="light"]) .lib {
+.dx, .ns, .lib, .acc, .dx-launch { --p-bg: #ffffff; --p-ink: #22223b; --p-muted: #676b82; --p-field: #f2f1f8; --p-line: rgba(34, 34, 59, .13); --p-soft: #f7f6fc; --p-shadow: rgba(34, 34, 59, .1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dx, :root:not([data-theme="light"]) .ns, :root:not([data-theme="light"]) .lib, :root:not([data-theme="light"]) .acc {
   --p-bg: #1e1e31; --p-ink: #ededf7; --p-muted: #a9abc2; --p-field: #2a2a42; --p-line: rgba(255, 255, 255, .13); --p-soft: #24243a; --p-shadow: rgba(0, 0, 0, .35); } }
-:root[data-theme="dark"] .dx, :root[data-theme="dark"] .ns, :root[data-theme="dark"] .lib { --p-bg: #1e1e31; --p-ink: #ededf7; --p-muted: #a9abc2; --p-field: #2a2a42; --p-line: rgba(255, 255, 255, .13); --p-soft: #24243a; --p-shadow: rgba(0, 0, 0, .35); }
+:root[data-theme="dark"] .dx, :root[data-theme="dark"] .ns, :root[data-theme="dark"] .lib, :root[data-theme="dark"] .acc { --p-bg: #1e1e31; --p-ink: #ededf7; --p-muted: #a9abc2; --p-field: #2a2a42; --p-line: rgba(255, 255, 255, .13); --p-soft: #24243a; --p-shadow: rgba(0, 0, 0, .35); }
 .dx-panel, .ns-panel { background: var(--p-bg); color: var(--p-ink); }
 /* the search bar on the cover */
 .dx-launch { gap: 12px; padding: 0 7px 0 7px; height: 60px; color: #4a4e66; font-weight: 600;
@@ -3046,6 +3046,58 @@ body.lp-on { overflow: hidden; }
   .wl-hud { gap: 6px 8px; } .wl-wrap { min-height: 380px; border-radius: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .li-arc, .li-ball, .wa-arc, .wa-ball, .wa-tower, .wa-plane, .wa-balloon, .wa-cloud, .wa-trail, .wl-lv, .wl-lv.next b, .wl-hint i, .wl-combo { animation: none !important; } }
+
+/* ---- accounts: the Save your progress window ---- */
+.acc { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 16px; background: rgba(20, 18, 40, .55); backdrop-filter: blur(8px); animation: accIn .35s ease both; }
+.acc.out { animation: accOut .3s ease both; } @keyframes accIn { from { opacity: 0; } } @keyframes accOut { to { opacity: 0; } }
+.acc[hidden] { display: none; }
+.acc-panel { position: relative; width: min(430px, 100%); max-height: calc(100dvh - 32px); overflow: auto; padding: 26px 24px 20px; border-radius: 28px; background: var(--p-bg, #fff); color: var(--p-ink, #22223b); text-align: center; box-shadow: 0 30px 70px rgba(0,0,0,.35); animation: accPop .55s cubic-bezier(.16, 1, .3, 1) both; }
+.acc.out .acc-panel { animation: accDrop .3s ease-in both; }
+@keyframes accPop { from { transform: translateY(30px) scale(.94); opacity: 0; } } @keyframes accDrop { to { transform: translateY(24px) scale(.97); opacity: 0; } }
+.acc-panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: linear-gradient(90deg, #14b8a6, #6366f1, #ec4899, #f97316); }
+.acc-x { position: absolute; right: 12px; top: 14px; width: 38px; height: 38px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--p-field, #f2f1f8); color: var(--p-muted, #676b82); cursor: pointer; transition: transform .3s var(--ease-back), background .2s; }
+.acc-x:hover { transform: rotate(90deg); background: #ffe4e6; color: #e0475b; }
+.acc-art { position: relative; height: 92px; margin: 2px auto 6px; width: 220px; }
+.acc-cloud { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: 54px; animation: accFloat 3.4s ease-in-out infinite; filter: drop-shadow(0 8px 14px rgba(99,102,241,.25)); }
+.acc-art i { position: absolute; font-style: normal; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; color: #fff; animation: accOrbit 4.8s ease-in-out infinite; animation-delay: calc(var(--i) * -1.2s); }
+.acc-art i:nth-of-type(1) { left: 0; top: 10px; background: #14b8a6; } .acc-art i:nth-of-type(2) { right: 0; top: 4px; background: #8b5cf6; } .acc-art i:nth-of-type(3) { left: 14px; bottom: 6px; background: #f59e0b; } .acc-art i:nth-of-type(4) { right: 12px; bottom: 10px; background: #ef4444; }
+@keyframes accFloat { 50% { transform: translateY(-6px) scale(1.04); } } @keyframes accOrbit { 50% { transform: translate(0, -8px) rotate(-4deg); } }
+.acc h2 { margin: 4px 0 0; font-size: 24px; font-weight: 900; }
+.acc-lead { margin: 8px auto 0; max-width: 340px; color: var(--p-muted, #676b82); line-height: 1.5; font-size: 15px; }
+.acc-perks { list-style: none; margin: 14px 0 4px; padding: 0; display: grid; gap: 7px; text-align: left; }
+.acc-perks li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 14px; background: var(--p-soft, #f7f6fc); font-size: 14px; font-weight: 700; animation: chipIn .45s var(--ease-back) both; }
+.acc-perks li:nth-child(2) { animation-delay: .08s; } .acc-perks li:nth-child(3) { animation-delay: .16s; }
+.acc-btn { width: 100%; height: 50px; margin-top: 10px; border-radius: 16px; border: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font: inherit; font-size: 15.5px; font-weight: 800; cursor: pointer; transition: transform .3s var(--ease-back), box-shadow .3s, background .2s; }
+.acc-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.acc-google { background: #fff; color: #22223b; border: 1.5px solid #dadce0; box-shadow: 0 4px 12px rgba(0,0,0,.06); }
+.acc-mail, .acc-go, .acc-go2 { background: linear-gradient(135deg, #ff6b35, #ec4899); color: #fff; box-shadow: 0 10px 22px rgba(236, 72, 153, .3); }
+.acc-danger { background: #e0475b; color: #fff; }
+.acc-go.busy { opacity: .7; } .acc-go.busy::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.5); border-top-color: #fff; animation: accSpin .8s linear infinite; }
+.acc-later { margin-top: 10px; border: 0; background: none; color: var(--p-muted, #676b82); font: inherit; font-weight: 800; font-size: 14px; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.acc-later:hover { background: var(--p-field, #f2f1f8); }
+.acc-note { margin: 4px 0 0; font-size: 12.5px; color: var(--p-muted, #676b82); }
+.acc-tabs { display: inline-flex; margin-top: 14px; padding: 4px; border-radius: 999px; background: var(--p-field, #f2f1f8); }
+.acc-tabs button { height: 36px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: var(--p-muted, #676b82); font: inherit; font-weight: 800; cursor: pointer; transition: background .25s, color .25s; }
+.acc-tabs button[aria-pressed="true"] { background: var(--p-bg, #fff); color: var(--p-ink, #22223b); box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+.acc-form { margin-top: 12px; text-align: left; }
+.acc-f { display: block; margin-top: 10px; } .acc-f[hidden] { display: none; }
+.acc-f span { display: block; font-size: 13px; font-weight: 800; margin: 0 0 4px 4px; }
+.acc-f input { width: 100%; height: 46px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--p-line, rgba(34,34,59,.13)); background: var(--p-field, #f2f1f8); color: var(--p-ink, #22223b); font: inherit; font-size: 15px; transition: border-color .2s, box-shadow .2s; box-sizing: border-box; }
+.acc-f input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, .15); }
+.acc-err { min-height: 20px; margin: 8px 4px 0; color: #e0475b; font-size: 13.5px; font-weight: 700; }
+.acc-link { display: block; margin: 10px auto 0; border: 0; background: none; color: #6366f1; font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.acc-link[hidden] { display: none; }
+.acc-spin { width: 54px; height: 54px; margin: 8px auto 10px; border-radius: 50%; border: 5px solid var(--p-field, #f2f1f8); border-top-color: #6366f1; animation: accSpin .9s linear infinite; }
+@keyframes accSpin { to { transform: rotate(360deg); } }
+.acc-big { font-size: 50px; }
+.pf-acc.ghost { background: var(--p-field, #f2f1f8); color: var(--p-ink, #22223b); box-shadow: none; }
+.pf-email { font-weight: 800; color: var(--p-ink, #22223b); }
+.pf-sync[data-s="ok"] { color: #16a34a; font-weight: 700; } .pf-sync[data-s="wait"] { color: #d97706; font-weight: 700; } .pf-sync[data-s="bad"] { color: #e0475b; font-weight: 700; }
+.pf-del { height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, #e0475b 40%, transparent); background: color-mix(in srgb, #e0475b 8%, var(--p-bg, #fff)); color: #d03b4f; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
+.pf-del:hover { background: #e0475b; color: #fff; }
+#pfBtn { position: relative; } #pfBtn.signed::after { content: ""; position: absolute; right: 4px; top: 4px; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 2px var(--bar-bg, #ff6b35); }
+@media (max-width: 520px) { .acc { place-items: end center; padding: 0; } .acc-panel { width: 100%; border-radius: 26px 26px 0 0; max-height: 92dvh; animation-name: accUp; } @keyframes accUp { from { transform: translateY(100%); } } .acc.out .acc-panel { animation: accDown .3s ease-in both; } @keyframes accDown { to { transform: translateY(100%); } } }
+@media (prefers-reduced-motion: reduce) { .acc, .acc-panel, .acc-cloud, .acc-art i, .acc-perks li { animation: none !important; } }
 /* ---- smooth motion, round 2 ---- */
 /* things rise softly into view as you scroll, one after another */
 :root { --ease-soft: cubic-bezier(.16, 1, .3, 1); }
@@ -3390,7 +3442,7 @@ const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
-const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (window.__accPush) window.__accPush(k); };   // kept keys also go to the student's account
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const today = () => { const d = new Date(); return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
 
@@ -7542,7 +7594,7 @@ const UZ = {
   "Is it really free?": "Haqiqatan ham bepulmi?",
   "Yes. Every feature is free for every learner. There are no payments and no premium plans.": "Ha. Barcha imkoniyatlar har bir oʻquvchi uchun bepul. Hech qanday toʻlov yoki premium tarif yoʻq.",
   "Do I need an account?": "Hisob ochish shartmi?",
-  "No. You can start learning right now. Free accounts are coming soon, so you can keep your words on every device.": "Yoʻq. Hoziroq oʻrganishni boshlashingiz mumkin. Tez orada bepul hisoblar paydo boʻladi, shunda soʻzlaringiz har bir qurilmada saqlanadi.",
+  "No. You can use everything without an account. A free account keeps your words, streak and game stars on every device.": "Yoʻq. Hammasidan hisobsiz foydalanishingiz mumkin. Bepul hisob soʻzlaringiz, seriyangiz va oʻyin yulduzlaringizni har bir qurilmada saqlaydi.",
   "Where are my words saved?": "Soʻzlarim qayerda saqlanadi?",
   "For now, your sets are saved in this browser on this device. You can download a backup from your profile at any time.": "Hozircha toʻplamlaringiz shu qurilmadagi brauzerda saqlanadi. Istalgan vaqtda profilingizdan zaxira nusxasini yuklab olishingiz mumkin.",
   "Can I use the website in Uzbek?": "Saytdan oʻzbek tilida foydalansa boʻladimi?",
@@ -7732,7 +7784,6 @@ function paintProfile() {
   $('.pf-ava', top).textContent = initials;
   const nameIn = $('#pfName', top); nameIn.value = P.name || '';
   nameIn.addEventListener('change', () => { const p = pfGet(); p.name = nameIn.value.trim(); pfSet(p); paintProfile(); });
-  $('#pfAcc', top).onclick = () => accountSoon();
   body.appendChild(top);
   // streak and goal
   const row = el('div', 'pf-row');
@@ -7769,11 +7820,10 @@ function paintProfile() {
   const bk = el('div', 'pf-seg'); const b1 = el('button', null, 'Download'); b1.type = 'button'; b1.onclick = () => $('#backupBtn').click();
   const b2 = el('button', null, 'Restore'); b2.type = 'button'; b2.onclick = () => $('#restoreInput').click(); bk.append(b1, b2);
   line('💾', 'Backup of your sets', bk);
+  accProfile(top, set);
   body.appendChild(set);
 }
-function accountSoon() {
-  toast('Free accounts are coming very soon. Until then, everything works without one, and your words are saved on this device.');
-}
+function accountSoon() { accOpen('signup'); }
 $('#pfBtn').addEventListener('click', openProfile);
 $('#pfClose').addEventListener('click', closeProfile);
 $('#pf').addEventListener('click', ev => { if (ev.target === $('#pf')) closeProfile(); });
@@ -7789,8 +7839,8 @@ const LP_FEATURES = [
 ];
 const LP_FAQ = [
   ['Is it really free?', 'Yes. Every feature is free for every learner. There are no payments and no premium plans.'],
-  ['Do I need an account?', 'No. You can start learning right now. Free accounts are coming soon, so you can keep your words on every device.'],
-  ['Where are my words saved?', 'For now, your sets are saved in this browser on this device. You can download a backup from your profile at any time.'],
+  ['Do I need an account?', 'No. You can use everything without an account. A free account keeps your words, streak and game stars on every device.'],
+  ['Where are my words saved?', 'Without an account, in this browser on this device. With a free account, they are also saved in your account, so you can open them on any phone or computer.'],
   ['Can I use the website in Uzbek?', 'Yes. Press the Oʻzbekcha button at the top, and every button and menu switches to Uzbek.'],
   ['How is the level of a word decided?', 'Every word has a CEFR level from A1 (beginner) to C2 (advanced), so you always know how difficult it is.'],
 ];
@@ -7801,7 +7851,7 @@ function buildLanding() {
     <a class="lp-logo" href="#" data-go="top"><span aria-hidden="true">📘</span><b>WordVerse</b></a>
     <div class="lp-links"><a href="#" data-go="features">Features</a><a href="#" data-go="library">Word library</a><a href="#" data-go="how">How it works</a><a href="#" data-go="faq">Questions</a></div>
     <div class="lp-actions"><button class="lang-btn lp-lang" type="button" aria-pressed="false" title="Change language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><span>Oʻzbekcha</span></button>
-      <button class="lp-login" type="button" data-acc>Log in</button><button class="lp-start" type="button" data-enter>Start free</button></div>
+      <button class="lp-login" type="button" data-acc="login">Log in</button><button class="lp-start" type="button" data-enter>Start free</button></div>
   </div></nav>
   <header class="lp-hero" id="lp-top"><i class="lp-b b1"></i><i class="lp-b b2"></i><i class="lp-b b3"></i><i class="lp-b b4"></i>
     <div class="lp-wrap lp-hero-in">
@@ -7810,7 +7860,7 @@ function buildLanding() {
       <p class="lp-lead">Search any word in English or Uzbek, open ready-made lists for SAT, IELTS and CEFR, and learn with games, flashcards and your own beautiful word sets.</p>
       <button class="dx-launch lp-search" type="button" data-search><span class="dx-li" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span><span class="dx-lt">Search any word in English or Uzbek</span><b class="dx-lgo">Search</b></button>
       <div class="lp-chips"><button type="button" data-lib="sat">SAT</button><button type="button" data-lib="ielts">IELTS</button><button type="button" data-lib="cefr">CEFR</button><button type="button" data-lib="speaking">Speaking</button><button type="button" data-lib="writing">Writing</button></div>
-      <div class="lp-cta"><button class="lp-start big" type="button" data-enter>Start learning, it's free</button><button class="lp-login big" type="button" data-acc>Create an account</button></div>
+      <div class="lp-cta"><button class="lp-start big" type="button" data-enter>Start learning, it's free</button><button class="lp-login big" type="button" data-acc="signup">Create an account</button></div>
       <p class="lp-note">No payments. No premium. Every feature is free.</p>
     </div>
   </header>
@@ -7834,7 +7884,7 @@ function buildLanding() {
   lp.addEventListener('click', ev => {
     const t = ev.target.closest('[data-enter], [data-acc], [data-search], [data-lib], [data-go]'); if (!t) return;
     if (t.dataset.go != null) { ev.preventDefault(); const tg = $('#lp-' + t.dataset.go, lp); if (tg) tg.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return; }
-    if (t.hasAttribute('data-acc')) { accountSoon(); return; }
+    if (t.hasAttribute('data-acc')) { accOpen(t.dataset.acc); return; }
     enterApp();
     if (t.hasAttribute('data-search')) setTimeout(() => openDx(), reduce ? 0 : 450);
     else if (t.dataset.lib) setTimeout(() => openLib(t.dataset.lib), reduce ? 0 : 450);
@@ -7958,6 +8008,295 @@ document.addEventListener('pointerout', ev => {
 motionIn(document.body);
 new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) motionIn(n); }))).observe(document.body, { childList: true, subtree: true });
 
+/* ==================================================================
+   ACCOUNTS: an optional free account (Firebase) with Google or email.
+   Without an account everything is saved on this device, as before.
+   With one, the student's words and progress are also kept in their
+   account (Firestore: users/{uid}/kv/{key}.{part}), so they follow
+   them to every device. Only works on the real website, not in the
+   preview, because Google allows logins only on registered addresses.
+   ================================================================== */
+const FB_CONFIG = { apiKey: 'AIzaSyBpC3jOhT_VMdQfFLFY3AMwU-IlyhT_CZg', authDomain: 'wordverse-44a34.firebaseapp.com', projectId: 'wordverse-44a34', storageBucket: 'wordverse-44a34.firebasestorage.app', messagingSenderId: '221503965591', appId: '1:221503965591:web:5238fdabf75ec9965e9cd2' };
+const FB_URL = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+const ACC_ON = /^(wordverse\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname);
+// what an account keeps: word sets, mastered words, hidden sets, streak, profile, games, Word Launch stars, recent searches, theme
+const SYNC_KEYS = ['vocab-notebook-sets', 'vocab-notebook-mastered-v2', 'vocab-notebook-prefs', 'vocab-activity', 'vocab-profile', 'vocab-games-seen', 'vocab-games-best', 'vocab-launch', 'vocab-dx-recent', 'vocab-theme'];
+const ACC_META = 'vocab-acc', ACC_DIRTY = 'vocab-acc-dirty', PART = 300000;
+const Acc = { fb: null, user: null, state: ACC_ON ? (lsGet(ACC_META, null) ? 'loading' : 'out') : 'off', parts: {}, timer: 0, saving: false, err: false, applying: false };
+const lsHas = (k) => { try { return localStorage.getItem(k) != null; } catch (e) { return false; } };
+// every change to a kept key is remembered, and sent to the account a moment later
+window.__accPush = (k) => {
+  if (Acc.applying || !ACC_ON || !SYNC_KEYS.includes(k) || !lsGet(ACC_META, null)) return;
+  const d = new Set(lsGet(ACC_DIRTY, [])); if (!d.has(k)) { d.add(k); localStorage.setItem(ACC_DIRTY, JSON.stringify([...d])); }
+  if (Acc.state === 'in') { clearTimeout(Acc.timer); Acc.timer = setTimeout(accFlush, 1500); }
+};
+async function fbLoad() {
+  if (Acc.fb) return Acc.fb;
+  const [app, auth, fs] = await Promise.all(['app', 'auth', 'firestore'].map(m => import(FB_URL + m + '.js')));
+  const a = app.initializeApp(FB_CONFIG);
+  Acc.fb = { auth, fs, au: auth.getAuth(a), db: fs.getFirestore(a) };
+  return Acc.fb;
+}
+const kvDoc = (key, i) => Acc.fb.fs.doc(Acc.fb.db, 'users', Acc.user.uid, 'kv', `${key}.${i}`);
+async function cloudAll() {
+  const { fs, db } = Acc.fb, snap = await fs.getDocs(fs.collection(db, 'users', Acc.user.uid, 'kv')), parts = {};
+  snap.forEach(d => { const m = /^(.+)\.(\d+)$/.exec(d.id); if (!m) return; (parts[m[1]] = parts[m[1]] || [])[+m[2]] = d.data(); });
+  const out = {};
+  Object.entries(parts).forEach(([k, arr]) => { const n = (arr[0] && arr[0].n) || arr.length; Acc.parts[k] = arr.length;
+    if (arr.slice(0, n).some(x => !x)) return; try { out[k] = JSON.parse(arr.slice(0, n).map(x => x.p).join('')); } catch (e) {} });
+  return out;
+}
+async function cloudPut(key, value) {
+  const { fs, db } = Acc.fb, str = JSON.stringify(value === undefined ? null : value), n = Math.max(1, Math.ceil(str.length / PART)), t = Date.now(), b = fs.writeBatch(db);
+  for (let i = 0; i < n; i++) b.set(kvDoc(key, i), { p: str.slice(i * PART, (i + 1) * PART), n, t });
+  for (let i = n; i < (Acc.parts[key] || 0); i++) b.delete(kvDoc(key, i));
+  await b.commit(); Acc.parts[key] = n;
+}
+async function accFlush() {
+  if (Acc.state !== 'in' || Acc.saving) return;
+  const keys = lsGet(ACC_DIRTY, []); if (!keys.length) return;
+  Acc.saving = true; accStatus();
+  try {
+    for (const k of keys) await cloudPut(k, lsGet(k, null));
+    const left = lsGet(ACC_DIRTY, []).filter(k => !keys.includes(k)); localStorage.setItem(ACC_DIRTY, JSON.stringify(left));
+    Acc.err = false;
+  } catch (e) { Acc.err = true; setTimeout(accFlush, 30000); }
+  Acc.saving = false; accStatus();
+  if (lsGet(ACC_DIRTY, []).length && !Acc.err) accFlush();
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') accFlush(); });
+// joining a guest's words with an account's words, the first time they sign in on this device
+const byId = (list) => new Map((list || []).map(s => [s.meta && s.meta.id, s]));
+const MERGE = {
+  'vocab-notebook-sets': (l, c) => { const m = byId(c); (l || []).forEach(s => { const o = m.get(s.meta.id); if (!o || (s.words || []).length > (o.words || []).length) m.set(s.meta.id, s); }); return [...m.values()]; },
+  'vocab-notebook-mastered-v2': (l, c) => [...new Set([...(c || []), ...(l || [])])],
+  'vocab-activity': (l, c) => { const o = { ...c }; Object.entries(l || {}).forEach(([d, v]) => { o[d] = [...new Set([...(o[d] || []), ...v])]; }); return o; },
+  'vocab-profile': (l, c) => ({ ...l, ...c, name: (c && c.name) || (l && l.name) || '' }),
+  'vocab-games-seen': (l, c) => { const o = { ...l }; Object.entries(c || {}).forEach(([k, v]) => { o[k] = { ...(o[k] || {}), ...v }; }); return o; },
+  'vocab-games-best': (l, c) => ({ ...l, ...c }),
+  'vocab-launch': (l, c) => { const o = JSON.parse(JSON.stringify(c || {}));
+    Object.entries(l || {}).forEach(([sid, modes]) => Object.entries(modes || {}).forEach(([md, v]) => { const t = ((o[sid] = o[sid] || {})[md] = o[sid][md] || { stars: {}, best: {} });
+      ['stars', 'best'].forEach(f => Object.entries((v && v[f]) || {}).forEach(([L, n]) => { t[f] = t[f] || {}; t[f][L] = Math.max(t[f][L] || 0, n); })); })); return o; },
+  'vocab-dx-recent': (l, c) => [...new Set([...(c || []), ...(l || [])])].slice(0, 8),
+};
+// bring the account's data onto this device; returns true when the page needs to reload to show it
+async function accSyncIn() {
+  const meta = lsGet(ACC_META, null), first = !meta || meta.uid !== Acc.user.uid, cloud = await cloudAll();
+  const dirty = new Set(first ? [] : lsGet(ACC_DIRTY, [])), push = new Set(dirty);
+  let changed = false;
+  Acc.applying = true;
+  try {
+    for (const k of SYNC_KEYS) {
+      const has = lsHas(k), local = lsGet(k, undefined), c = cloud[k];
+      let v;
+      if (c === undefined || c === null) { if (has) push.add(k); continue; }
+      if (!has) v = c;
+      else if (first) v = MERGE[k] ? MERGE[k](local, c) : c;
+      else v = dirty.has(k) ? local : c;   // changed here since the last save: this device wins; otherwise the account does
+      if (JSON.stringify(v) !== JSON.stringify(c)) push.add(k);
+      if (JSON.stringify(v) !== JSON.stringify(local)) { lsSet(k, v); changed = true; }
+    }
+  } finally { Acc.applying = false; }
+  lsSet(ACC_META, { uid: Acc.user.uid, email: Acc.user.email || '', name: Acc.user.displayName || '' });
+  localStorage.setItem(ACC_DIRTY, JSON.stringify([...push]));
+  return changed;
+}
+async function accStart() {
+  if (!ACC_ON) return;
+  try { await fbLoad(); } catch (e) { Acc.state = lsGet(ACC_META, null) ? 'in-offline' : 'out'; accStatus(); return; }
+  const { auth, au } = Acc.fb;
+  auth.onAuthStateChanged(au, async (user) => {
+    Acc.user = user;
+    if (!user) { const had = lsGet(ACC_META, null); Acc.state = 'out'; if (had) { try { localStorage.removeItem(ACC_META); } catch (e) {} } accStatus(); return; }
+    Acc.state = 'syncing'; accStatus();
+    try {
+      const p = pfGet(); if (!p.name && user.displayName) { Acc.applying = true; pfSet({ ...p, name: user.displayName }); Acc.applying = false; }
+      const changed = await accSyncIn();
+      Acc.state = 'in'; accStatus(); accFlush();
+      if (changed) { try { sessionStorage.setItem('vocab-acc-note', 'synced'); } catch (e) {} location.reload(); return; }
+    } catch (e) { Acc.state = 'in'; Acc.err = true; accStatus(); }
+    const note = (() => { try { const v = sessionStorage.getItem('vocab-acc-note'); sessionStorage.removeItem('vocab-acc-note'); return v; } catch (e) { return null; } })();
+    if (note === 'synced') toast('Your words are up to date on this device.');
+    if (note === 'welcome') toast(`Welcome${user.displayName ? ', ' + user.displayName.split(' ')[0] : ''}! Your progress is saved to your account.`);
+  });
+}
+/* ---- the account window ---- */
+const G_LOGO = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const ACC_ERR = {
+  'auth/invalid-email': 'Please check the email address.', 'auth/missing-email': 'Please type your email.',
+  'auth/missing-password': 'Please type a password.', 'auth/weak-password': 'The password needs at least 6 characters.',
+  'auth/email-already-in-use': 'This email already has an account. Choose Log in instead.',
+  'auth/invalid-credential': 'The email or password is not right.', 'auth/wrong-password': 'The email or password is not right.', 'auth/user-not-found': 'There is no account with this email. Choose Sign up instead.',
+  'auth/too-many-requests': 'Too many tries. Please wait a minute and try again.', 'auth/network-request-failed': 'No internet connection. Check it and try again.',
+  'auth/requires-recent-login': 'For your safety, please sign in again first, then try once more.', 'auth/user-disabled': 'This account has been turned off.',
+};
+const accErr = (e) => ACC_ERR[e && e.code] || 'Something went wrong. Please try again.';
+let accTab = 'signup';
+function accBuild() {
+  let box = $('#acc'); if (box) return box;
+  box = el('div', 'acc'); box.id = 'acc'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'accTitle');
+  box.innerHTML = `<div class="acc-panel">
+    <button class="acc-x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="acc-art" aria-hidden="true"><span class="acc-cloud">☁️</span><i style="--i:0">resilience</i><i style="--i:1">muhim</i><i style="--i:2">★ 3</i><i style="--i:3">🔥 7</i></div>
+    <div class="acc-view" data-v="choose">
+      <h2 id="accTitle">Save your progress</h2>
+      <p class="acc-lead">Create a free account to keep your words, streak and game stars on every device.</p>
+      <ul class="acc-perks"><li><span aria-hidden="true">📱</span>Your sets on your phone and computer</li><li><span aria-hidden="true">🔥</span>Never lose your streak</li><li><span aria-hidden="true">⭐</span>Keep your Word Launch stars</li></ul>
+      <button class="acc-btn acc-google" type="button">${G_LOGO}<span>Continue with Google</span></button>
+      <button class="acc-btn acc-mail" type="button"><span aria-hidden="true">✉️</span><span>Continue with email</span></button>
+      <button class="acc-later" type="button">Not now</button>
+      <p class="acc-note">Free forever. No payments, no ads.</p>
+    </div>
+    <div class="acc-view" data-v="email" hidden>
+      <h2>Continue with email</h2>
+      <div class="acc-tabs" role="group" aria-label="Sign up or log in"><button type="button" data-t="signup">Sign up</button><button type="button" data-t="login">Log in</button></div>
+      <form class="acc-form" novalidate>
+        <label class="acc-f acc-name"><span>Your name</span><input name="name" autocomplete="name" maxlength="40" placeholder="Optional"></label>
+        <label class="acc-f"><span>Email</span><input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label class="acc-f"><span>Password</span><input name="pw" type="password" autocomplete="new-password" required minlength="6" placeholder="At least 6 characters"></label>
+        <p class="acc-err" role="alert"></p>
+        <button class="acc-btn acc-go" type="submit">Create my account</button>
+        <button class="acc-link acc-forgot" type="button">Forgot your password?</button>
+      </form>
+      <button class="acc-link acc-back" type="button">← Other ways to sign in</button>
+    </div>
+    <div class="acc-view" data-v="busy" hidden><div class="acc-spin" aria-hidden="true"></div><h2>Signing you in…</h2><p class="acc-lead">Bringing your words to this device.</p></div>
+    <div class="acc-view" data-v="sent" hidden><div class="acc-big" aria-hidden="true">📬</div><h2>Check your email</h2><p class="acc-lead acc-sentmsg"></p><button class="acc-btn acc-go2" type="button">Back to log in</button></div>
+  </div>`;
+  document.body.appendChild(box);
+  const view = (v) => { box.querySelectorAll('.acc-view').forEach(x => { x.hidden = x.dataset.v !== v; }); const cur = box.querySelector(`.acc-view[data-v="${v}"]`); if (!reduce && cur) cur.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.16, 1, .3, 1)' }); };
+  box._view = view;
+  const form = $('.acc-form', box), err = $('.acc-err', box);
+  const tab = (t) => { accTab = t; box.querySelectorAll('.acc-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+    $('.acc-name', box).hidden = t !== 'signup'; $('.acc-go', box).textContent = t === 'signup' ? 'Create my account' : 'Log in'; $('.acc-forgot', box).hidden = t === 'signup';
+    form.pw.autocomplete = t === 'signup' ? 'new-password' : 'current-password'; err.textContent = ''; };
+  box._tab = tab;
+  box.addEventListener('click', ev => { if (ev.target === box) accClose(); });
+  $('.acc-x', box).onclick = () => accClose(); $('.acc-later', box).onclick = () => accClose();
+  $('.acc-mail', box).onclick = () => { view('email'); tab(accTab); setTimeout(() => form.email.focus(), 60); };
+  $('.acc-back', box).onclick = () => view('choose');
+  box.querySelectorAll('.acc-tabs button').forEach(b => b.onclick = () => { tab(b.dataset.t); Sound.play('flip'); });
+  $('.acc-go2', box).onclick = () => { view('email'); tab('login'); };
+  $('.acc-google', box).onclick = async () => {
+    err.textContent = '';
+    try { const { auth, au } = await fbLoad(); const pr = new auth.GoogleAuthProvider(); pr.setCustomParameters({ prompt: 'select_account' });
+      try { await auth.signInWithPopup(au, pr); } catch (e) { if (e && e.code === 'auth/popup-blocked') { await auth.signInWithRedirect(au, pr); return; } throw e; }
+      accSignedIn();
+    } catch (e) { if (['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(e && e.code)) return; view('choose'); toast(accErr(e)); }
+  };
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault(); err.textContent = '';
+    const email = form.email.value.trim(), pw = form.pw.value, name = form.name.value.trim();
+    if (!email) { err.textContent = wlTr('Please type your email.'); return; } if (pw.length < 6) { err.textContent = wlTr('The password needs at least 6 characters.'); return; }
+    const go = $('.acc-go', box); go.disabled = true; go.classList.add('busy');
+    try {
+      const { auth, au } = await fbLoad();
+      if (accTab === 'signup') { const cr = await auth.createUserWithEmailAndPassword(au, email, pw); if (name) { await auth.updateProfile(cr.user, { displayName: name }); const p = pfGet(); if (!p.name) pfSet({ ...p, name }); } }
+      else await auth.signInWithEmailAndPassword(au, email, pw);
+      accSignedIn();
+    } catch (e) { err.textContent = wlTr(accErr(e)); if (!reduce) err.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 300 }); }
+    go.disabled = false; go.classList.remove('busy');
+  });
+  $('.acc-forgot', box).onclick = async () => {
+    const email = form.email.value.trim(); if (!email) { err.textContent = wlTr('Type your email first, then press this again.'); form.email.focus(); return; }
+    try { const { auth, au } = await fbLoad(); await auth.sendPasswordResetEmail(au, email); $('.acc-sentmsg', box).textContent = `We sent a link to ${email}. Open it to choose a new password. Check the spam folder too.`; view('sent'); }
+    catch (e) { err.textContent = wlTr(accErr(e)); }
+  };
+  return box;
+}
+function accSignedIn() {
+  const box = $('#acc'); if (box) box._view('busy');
+  try { sessionStorage.setItem('vocab-acc-note', 'welcome'); } catch (e) {}
+  Sound.play('cheer');
+  if (!Acc.user || Acc.state !== 'in') { if (!Acc.fb || !Acc._listening) { Acc._listening = true; accStart(); } }
+  // the sign-in listener brings the words over and reloads if needed; close the window once it is done
+  const wait = setInterval(() => { if (Acc.state === 'in') { clearInterval(wait); accClose(); const n = (() => { try { const v = sessionStorage.getItem('vocab-acc-note'); sessionStorage.removeItem('vocab-acc-note'); return v; } catch (e) { return null; } })(); if (n === 'welcome') toast(`Welcome${Acc.user && Acc.user.displayName ? ', ' + Acc.user.displayName.split(' ')[0] : ''}! Your progress is saved to your account.`); if (!$('#pf').hidden) paintProfile(); if (!$('#lp').hidden) enterApp(); } }, 200);
+  setTimeout(() => clearInterval(wait), 20000);
+}
+function accOpen(tab) {
+  if (!ACC_ON) { toast('Accounts work on the real website: wordverse.github.io'); return; }
+  if (Acc.state === 'in') { openProfile(); return; }
+  const box = accBuild(); box._view('choose'); box._tab(tab === 'login' ? 'login' : 'signup');
+  if (tab === 'login') { box._view('email'); }
+  box.hidden = false; box.classList.remove('out'); Sound.play('open');
+  try { sessionStorage.setItem('vocab-acc-asked', '1'); } catch (e) {}
+  if (!Acc._listening) { Acc._listening = true; accStart(); }   // load the login code in the background while they choose
+  setTimeout(() => ($('.acc-view:not([hidden]) input', box) || $('.acc-google', box)).focus({ preventScroll: true }), 80);
+}
+function accClose() { const box = $('#acc'); if (!box || box.hidden || box.classList.contains('out')) return; box.classList.add('out'); setTimeout(() => { box.hidden = true; box.classList.remove('out'); }, reduce ? 0 : 320); }
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('#acc') && !$('#acc').hidden) { ev.preventDefault(); accClose(); } });
+async function accSignOut() {
+  try { await accFlush(); } catch (e) {}
+  try { if (Acc.fb) await Acc.fb.auth.signOut(Acc.fb.au); } catch (e) {}
+  // a shared computer: the next person should not see this student's words
+  [...SYNC_KEYS, ACC_META, ACC_DIRTY, 'vocab-notebook-current'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  try { sessionStorage.setItem('vocab-acc-note', 'out'); sessionStorage.setItem('vocab-acc-asked', '1'); } catch (e) {}
+  location.reload();
+}
+async function accDelete() {
+  const ok = await accConfirm('Delete your account?', 'Your account and every word, set, streak and star saved in it will be deleted forever. This cannot be undone.', 'Delete forever');
+  if (!ok) return;
+  try {
+    const { fs, db, au } = Acc.fb, snap = await fs.getDocs(fs.collection(db, 'users', Acc.user.uid, 'kv')), b = fs.writeBatch(db);
+    snap.forEach(d => b.delete(d.ref)); await b.commit();
+    await Acc.user.delete();
+  } catch (e) { toast(accErr(e)); return; }
+  [...SYNC_KEYS, ACC_META, ACC_DIRTY, 'vocab-notebook-current'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  try { sessionStorage.setItem('vocab-acc-note', 'deleted'); sessionStorage.setItem('vocab-acc-asked', '1'); } catch (e) {}
+  location.reload();
+}
+function accConfirm(title, text, yes) {
+  return new Promise(res => {
+    const d = el('div', 'acc acc-confirm'); d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-modal', 'true');
+    d.innerHTML = `<div class="acc-panel"><div class="acc-big" aria-hidden="true">⚠️</div><h2></h2><p class="acc-lead"></p><button class="acc-btn acc-danger" type="button"></button><button class="acc-later" type="button">Cancel</button></div>`;
+    $('h2', d).textContent = title; $('.acc-lead', d).textContent = text; $('.acc-danger', d).textContent = yes;
+    const done = (v) => { d.classList.add('out'); setTimeout(() => d.remove(), reduce ? 0 : 300); res(v); };
+    $('.acc-danger', d).onclick = () => done(true); $('.acc-later', d).onclick = () => done(false); d.addEventListener('click', ev => { if (ev.target === d) done(false); });
+    document.body.appendChild(d); setTimeout(() => $('.acc-later', d).focus(), 60);
+  });
+}
+// the profile: who is signed in, and whether everything is saved
+function accProfile(top, settings) {
+  const small = $('.pf-who small', top), btn = $('#pfAcc', top);
+  if (!ACC_ON) { btn.onclick = () => accOpen(); return; }
+  if (Acc.state === 'in' || Acc.state === 'syncing' || Acc.state === 'loading' || Acc.state === 'in-offline') {
+    const meta = lsGet(ACC_META, {}) || {};
+    small.innerHTML = '<span class="pf-email"></span> · <span class="pf-sync" aria-live="polite"></span>'; $('.pf-email', small).textContent = (Acc.user && Acc.user.email) || meta.email || '';
+    btn.textContent = 'Sign out'; btn.classList.add('ghost'); btn.onclick = () => accSignOut();
+    if (settings) {
+      const r = el('div', 'pf-line'); r.innerHTML = '<span class="pf-ic" aria-hidden="true">🗑️</span><span class="pf-lbl">Your account</span>';
+      const del = el('button', 'pf-del', 'Delete my account and data'); del.type = 'button'; del.onclick = () => accDelete(); r.appendChild(del); settings.appendChild(r);
+    }
+    accStatus();
+  } else { btn.textContent = 'Create a free account'; btn.classList.remove('ghost'); btn.onclick = () => accOpen('signup'); }
+}
+function accStatus() {
+  document.querySelectorAll('#pfBtn').forEach(b => b.classList.toggle('signed', Acc.state === 'in'));
+  const s = $('.pf-sync'); if (!s) return;
+  const t = Acc.state === 'syncing' || Acc.state === 'loading' ? ['Connecting…', 'wait'] : Acc.err ? ['Not saved yet: no connection', 'bad'] : Acc.saving || lsGet(ACC_DIRTY, []).length ? ['Saving…', 'wait'] : ['☁️ Saved to your account', 'ok'];
+  s.textContent = t[0]; s.dataset.s = t[1];
+}
+// on every visit: a gentle "Save your progress" window for guests (Not now closes it until the next visit)
+function accAsk() {
+  if (!ACC_ON || Acc.state !== 'out') return;
+  try { if (sessionStorage.getItem('vocab-acc-asked')) return; } catch (e) {}
+  let tries = 0;
+  const t = setInterval(() => {
+    if (++tries > 120 || Acc.state !== 'out') { clearInterval(t); return; }
+    const busy = !$('#lp').hidden || document.querySelector('.gm, .fc') || !$('#pf').hidden || ($('#dx') && !$('#dx').hidden) || ($('#lib') && !$('#lib').hidden) || ($('#acc') && !$('#acc').hidden);
+    if (busy) { tries = Math.min(tries, 100); return; }
+    if (tries < 3) return;   // a short moment after the page is ready
+    clearInterval(t); accOpen('signup');
+  }, 1000);
+}
+// wire it up
+(() => {
+  const note = (() => { try { return sessionStorage.getItem('vocab-acc-note'); } catch (e) { return null; } })();
+  if (note === 'out' || note === 'deleted') { try { sessionStorage.removeItem('vocab-acc-note'); } catch (e) {} setTimeout(() => toast(note === 'out' ? 'You are signed out. Your words are safe in your account.' : 'Your account and its data were deleted.'), 600); }
+  if (ACC_ON && lsGet(ACC_META, null)) { Acc._listening = true; accStart(); }
+  accAsk();
+})();
+
 /* ---- Word Launch in Uzbek ---- */
 (() => {
   const add = {
@@ -7970,6 +8309,23 @@ new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => { if (n
     'Throw the word at its meaning': 'Soʻzni maʼnosiga oting', 'Throw the meaning at its word': 'Maʼnoni soʻziga oting',
     'Throw the word at its Uzbek translation': 'Soʻzni oʻzbekcha tarjimasiga oting', 'Throw the Uzbek word at its English word': 'Oʻzbekcha soʻzni inglizcha soʻziga oting',
     'Clear all': 'Hammasini tozalash', 'Remove': 'Olib tashlash',
+    'Save your progress': 'Natijalaringizni saqlang', 'Create a free account to keep your words, streak and game stars on every device.': 'Soʻzlaringiz, seriyangiz va oʻyin yulduzlaringiz har bir qurilmada saqlanishi uchun bepul hisob oching.',
+    'Your sets on your phone and computer': 'Toʻplamlaringiz telefon va kompyuteringizda', 'Never lose your streak': 'Seriyangizni hech qachon yoʻqotmang', 'Keep your Word Launch stars': 'Soʻz otish yulduzlaringizni saqlang',
+    'Continue with Google': 'Google orqali davom etish', 'Continue with email': 'Email orqali davom etish', 'Not now': 'Hozir emas', 'Free forever. No payments, no ads.': 'Doim bepul. Toʻlovlar ham, reklama ham yoʻq.',
+    'Sign up': 'Roʻyxatdan oʻtish', 'Log in': 'Kirish', 'Sign up or log in': 'Roʻyxatdan oʻting yoki kiring', 'Your name': 'Ismingiz', 'Optional': 'Ixtiyoriy', 'Email': 'Email', 'Password': 'Parol', 'At least 6 characters': 'Kamida 6 ta belgi',
+    'Create my account': 'Hisobimni ochish', 'Forgot your password?': 'Parolni unutdingizmi?', '← Other ways to sign in': '← Kirishning boshqa yoʻllari', 'Signing you in…': 'Kirilmoqda…', 'Bringing your words to this device.': 'Soʻzlaringiz shu qurilmaga olib kelinmoqda.',
+    'Check your email': 'Emailingizni tekshiring', 'Back to log in': 'Kirishga qaytish', 'Close': 'Yopish', 'Cancel': 'Bekor qilish',
+    'Please check the email address.': 'Email manzilini tekshiring.', 'Please type your email.': 'Emailingizni yozing.', 'Please type a password.': 'Parol yozing.', 'The password needs at least 6 characters.': 'Parol kamida 6 ta belgidan iborat boʻlishi kerak.',
+    'This email already has an account. Choose Log in instead.': 'Bu email bilan hisob allaqachon bor. Uning oʻrniga Kirish ni tanlang.', 'The email or password is not right.': 'Email yoki parol notoʻgʻri.',
+    'There is no account with this email. Choose Sign up instead.': 'Bu email bilan hisob yoʻq. Uning oʻrniga Roʻyxatdan oʻtish ni tanlang.', 'Too many tries. Please wait a minute and try again.': 'Urinishlar juda koʻp. Bir daqiqa kutib, qayta urining.',
+    'No internet connection. Check it and try again.': 'Internet yoʻq. Tekshirib, qayta urining.', 'For your safety, please sign in again first, then try once more.': 'Xavfsizligingiz uchun avval qayta kiring, soʻng yana urining.',
+    'This account has been turned off.': 'Bu hisob oʻchirilgan.', 'Something went wrong. Please try again.': 'Nimadir xato ketdi. Qayta urining.', 'Type your email first, then press this again.': 'Avval emailingizni yozing, soʻng buni yana bosing.',
+    'Accounts work on the real website: wordverse.github.io': 'Hisoblar haqiqiy saytda ishlaydi: wordverse.github.io', 'Create a free account': 'Bepul hisob ochish', 'Sign out': 'Chiqish', 'Your account': 'Hisobingiz', 'Delete my account and data': 'Hisobim va maʼlumotlarimni oʻchirish',
+    'Connecting…': 'Ulanmoqda…', 'Not saved yet: no connection': 'Hali saqlanmadi: aloqa yoʻq', 'Saving…': 'Saqlanmoqda…', '☁️ Saved to your account': '☁️ Hisobingizda saqlandi',
+    'Delete your account?': 'Hisobingiz oʻchirilsinmi?', 'Your account and every word, set, streak and star saved in it will be deleted forever. This cannot be undone.': 'Hisobingiz va undagi barcha soʻzlar, toʻplamlar, seriya va yulduzlar butunlay oʻchiriladi. Buni qaytarib boʻlmaydi.', 'Delete forever': 'Butunlay oʻchirish',
+    'Your words are up to date on this device.': 'Soʻzlaringiz bu qurilmada yangilandi.', 'Your progress is saved to your account.': 'Natijalaringiz hisobingizda saqlanadi.', 'You are signed out. Your words are safe in your account.': 'Hisobdan chiqdingiz. Soʻzlaringiz hisobingizda xavfsiz saqlanadi.', 'Your account and its data were deleted.': 'Hisobingiz va maʼlumotlari oʻchirildi.',
+    'No. You can use everything without an account. A free account keeps your words, streak and game stars on every device.': 'Yoʻq. Hammasidan hisobsiz foydalanishingiz mumkin. Bepul hisob soʻzlaringiz, seriyangiz va oʻyin yulduzlaringizni har bir qurilmada saqlaydi.',
+    'Without an account, in this browser on this device. With a free account, they are also saved in your account, so you can open them on any phone or computer.': 'Hisobsiz — shu qurilmadagi brauzerda. Bepul hisob bilan ular hisobingizda ham saqlanadi, shuning uchun istalgan telefon yoki kompyuterda ochishingiz mumkin.',
     'Slow': 'Sekin', 'Normal': 'Oddiy', 'Fast': 'Tez', 'Throw speed': 'Otish tezligi', 'Slow throws': 'Sekin otish', 'Normal throws': 'Oddiy otish', 'Fast throws': 'Tez otish',
     'Erase': 'Oʻchirish', 'Slow time': 'Vaqtni sekinlat', 'Remove one wrong target': 'Bitta notoʻgʻri nishonni olib tashlash',
     'Slow down wind and moving targets': 'Shamol va harakatlanuvchi nishonlarni sekinlatish', 'Pull back and let go': 'Torting va qoʻyib yuboring',
@@ -7982,7 +8338,9 @@ new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => { if (n
   UZ_RE.push(
     [/^Level (\d+)$/, (m, a) => `${a}-daraja`], [/^Level (\d+), locked$/, (m, a) => `${a}-daraja, yopiq`], [/^Level (\d+) complete!$/, (m, a) => `${a}-daraja tugadi!`],
     [/^Combo ×(\d+)!$/, (m, a) => `Kombo ×${a}!`], [/^(\d+) levels$/, (m, a) => `${a} ta daraja`], [/^stars: (\d+) ★$/, (m, a) => `yulduzlar: ${a} ★`],
-    [/^(\d) of 3 stars$/, (m, a) => `3 tadan ${a} yulduz`], [/^Remove (.+)$/, (m, a) => `${a} — olib tashlash`]);
+    [/^(\d) of 3 stars$/, (m, a) => `3 tadan ${a} yulduz`], [/^Remove (.+)$/, (m, a) => `${a} — olib tashlash`],
+    [/^Welcome(?:, (.+))?! Your progress is saved to your account\.$/, (m, a) => `Xush kelibsiz${a ? ', ' + a : ''}! Natijalaringiz hisobingizda saqlanadi.`],
+    [/^We sent a link to (.+)\. Open it to choose a new password\. Check the spam folder too\.$/, (m, a) => `${a} manziliga havola yubordik. Yangi parol tanlash uchun uni oching. Spam papkasini ham tekshiring.`]);
 })();
 </script>
 
