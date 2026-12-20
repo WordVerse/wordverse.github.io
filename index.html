@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://wordverse.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b35'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='900' font-size='36' text-anchor='middle' fill='%23ffd23f'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://wordverse.github.io/">
+<link rel="apple-touch-icon" href="logo-512.png">
+<meta property="og:image" content="https://wordverse.github.io/logo-512.png">
 <script data-goatcounter="https://wordverse.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <title>WordVerse: free English vocabulary for Uzbek learners</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3077,6 +3079,8 @@ body.lp-on { overflow: hidden; }
 .acc-later { margin-top: 10px; border: 0; background: none; color: var(--p-muted, #676b82); font: inherit; font-weight: 800; font-size: 14px; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
 .acc-later:hover { background: var(--p-field, #f2f1f8); }
 .acc-note { margin: 4px 0 0; font-size: 12.5px; color: var(--p-muted, #676b82); }
+.acc-priv { display: inline-block; margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--p-muted, #676b82); }
+.lp-priv { color: #ffd23f; font-weight: 800; }
 .acc-tabs { display: inline-flex; margin-top: 14px; padding: 4px; border-radius: 999px; background: var(--p-field, #f2f1f8); }
 .acc-tabs button { height: 36px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: var(--p-muted, #676b82); font: inherit; font-weight: 800; cursor: pointer; transition: background .25s, color .25s; }
 .acc-tabs button[aria-pressed="true"] { background: var(--p-bg, #fff); color: var(--p-ink, #22223b); box-shadow: 0 4px 12px rgba(0,0,0,.1); }
@@ -7874,7 +7878,7 @@ function buildLanding() {
   <section class="lp-sec lp-any"><div class="lp-wrap lp-any-in"><div><h2>Learn anywhere</h2><p class="lp-sub">Works on your phone and your computer, right in your browser. Nothing to install.</p><button class="lp-start big" type="button" data-enter>Start learning, it's free</button></div>
     <div class="lp-devices" aria-hidden="true"><div class="lp-laptop"><i></i><i></i><i></i><i></i></div><div class="lp-phone"><i></i><i></i><i></i></div></div></div></section>
   <section class="lp-sec" id="lp-faq"><div class="lp-wrap lp-narrow"><h2>Questions?</h2><p class="lp-sub">Here are the answers to the most common ones.</p><div class="lp-faq"></div></div></section>
-  <footer class="lp-foot"><div class="lp-wrap"><b>📘 WordVerse</b><span>Free English vocabulary for Uzbek learners · © 2026</span></div></footer>`;
+  <footer class="lp-foot"><div class="lp-wrap"><b>📘 WordVerse</b><span>Free English vocabulary for Uzbek learners · © 2026</span><a class="lp-priv" href="privacy.html">Privacy policy</a></div></footer>`;
   const grid = $('.lp-grid', lp);
   LP_FEATURES.forEach(([ic, c, t, d], i) => { const f = el('div', 'lp-feat'); f.style.setProperty('--fc', c); f.style.setProperty('--i', i); f.innerHTML = `<span aria-hidden="true">${ic}</span><b></b><p></p>`; $('b', f).textContent = t; $('p', f).textContent = d; grid.appendChild(f); });
   const lg = $('.lp-libgrid', lp);
@@ -8146,7 +8150,7 @@ function accBuild() {
       <button class="acc-btn acc-google" type="button">${G_LOGO}<span>Continue with Google</span></button>
       <button class="acc-btn acc-mail" type="button"><span aria-hidden="true">✉️</span><span>Continue with email</span></button>
       <button class="acc-later" type="button">Not now</button>
-      <p class="acc-note">Free forever. No payments, no ads.</p>
+      <p class="acc-note">Free forever. No payments, no ads.</p><a class="acc-priv" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>
     </div>
     <div class="acc-view" data-v="email" hidden>
       <h2>Continue with email</h2>
@@ -8309,7 +8313,7 @@ function accAsk() {
     'Levels': 'Darajalar', 'Launcher': 'Otish moslamasi',
     'Throw the word at its meaning': 'Soʻzni maʼnosiga oting', 'Throw the meaning at its word': 'Maʼnoni soʻziga oting',
     'Throw the word at its Uzbek translation': 'Soʻzni oʻzbekcha tarjimasiga oting', 'Throw the Uzbek word at its English word': 'Oʻzbekcha soʻzni inglizcha soʻziga oting',
-    'Clear all': 'Hammasini tozalash', 'Remove': 'Olib tashlash',
+    'Clear all': 'Hammasini tozalash', 'Remove': 'Olib tashlash', 'Privacy policy': 'Maxfiylik siyosati',
     'Save your progress': 'Natijalaringizni saqlang', 'Create a free account to keep your words, streak and game stars on every device.': 'Soʻzlaringiz, seriyangiz va oʻyin yulduzlaringiz har bir qurilmada saqlanishi uchun bepul hisob oching.',
     'Your sets on your phone and computer': 'Toʻplamlaringiz telefon va kompyuteringizda', 'Never lose your streak': 'Seriyangizni hech qachon yoʻqotmang', 'Keep your Word Launch stars': 'Soʻz otish yulduzlaringizni saqlang',
     'Continue with Google': 'Google orqali davom etish', 'Continue with email': 'Email orqali davom etish', 'Not now': 'Hozir emas', 'Free forever. No payments, no ads.': 'Doim bepul. Toʻlovlar ham, reklama ham yoʻq.',
