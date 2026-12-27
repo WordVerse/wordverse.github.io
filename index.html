@@ -651,7 +651,7 @@ main.view-in { animation: viewIn .55s var(--ease-out); }
 .tile.leaving { animation: tileOut .33s ease-in forwards; pointer-events: none; }
 @keyframes tileOut { to { opacity: 0; transform: scale(.85) rotate(-4deg) translateY(16px); } }
 .toast {
-  position: fixed; left: 50%; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); z-index: 120; overflow: hidden;
+  position: fixed; left: 50%; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); z-index: 500; overflow: hidden;
   display: flex; align-items: center; gap: 14px; max-width: calc(100% - 32px); padding: 12px 14px 12px 18px; border-radius: 14px;
   background: #22223b; color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 14px 36px rgba(0,0,0,.3);
   transform: translate(-50%, 30px); opacity: 0; transition: transform .45s var(--ease-back), opacity .3s;
@@ -2894,7 +2894,7 @@ body.lp-on { overflow: hidden; }
 @media (max-width: 420px) { .lp-lang span { display: none; } .lp-logo b { font-size: 14px; } }
 
 /* ---- more motion ---- */
-.rpl { position: absolute; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .22; transform: scale(0); animation: rpl .7s cubic-bezier(.2, .7, .3, 1) forwards; }
+.rpl { position: absolute !important; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .22; transform: scale(0); animation: rpl .7s cubic-bezier(.2, .7, .3, 1) forwards; }
 @keyframes rpl { to { transform: scale(1); opacity: 0; } }
 /* cards shine when you point at them, and their icons float */
 .hl-card::before, .lp-libc::before, .tp-card::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-18deg); pointer-events: none; transition: left .8s var(--ease-out); }
@@ -3095,6 +3095,7 @@ body.lp-on { overflow: hidden; }
 .acc-spin { width: 54px; height: 54px; margin: 8px auto 10px; border-radius: 50%; border: 5px solid var(--p-field, #f2f1f8); border-top-color: #6366f1; animation: accSpin .9s linear infinite; }
 @keyframes accSpin { to { transform: rotate(360deg); } }
 .acc-big { font-size: 50px; }
+.acc-preview .acc-btn { margin-top: 20px; text-decoration: none; } .acc-url { margin: 12px 0 0; font-weight: 800; font-size: 14px; user-select: all; color: var(--p-ink, #22223b); }
 .pf-acc.ghost { background: var(--p-field, #f2f1f8); color: var(--p-ink, #22223b); box-shadow: none; }
 .pf-email { font-weight: 800; color: var(--p-ink, #22223b); }
 .pf-sync[data-s="ok"] { color: #16a34a; font-weight: 700; } .pf-sync[data-s="wait"] { color: #d97706; font-weight: 700; } .pf-sync[data-s="bad"] { color: #e0475b; font-weight: 700; }
@@ -3119,7 +3120,7 @@ body.lp-on { overflow: hidden; }
   background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.32), transparent 65%); }
 .lp-feat .glare { background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--fc) 16%, transparent), transparent 65%); }
 .tilt:hover .glare { opacity: 1; }
-.lp-feat > :not(.glare), .hl-card > :not(.glare), .lp-libc > :not(.glare) { position: relative; z-index: 1; }
+.lp-feat > :not(.glare, .rpl), .hl-card > :not(.glare, .rpl), .lp-libc > :not(.glare, .rpl) { position: relative; z-index: 1; }
 /* idle motion: bubbles drift, icons float, arrows nudge */
 .hl-card::after { animation: bubble 7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.9s); }
 @keyframes bubble { to { translate: -14px 12px; } }
@@ -7069,13 +7070,19 @@ const LIB_CARD = {
 };
 let libKey = null, libTab = null, libTopic = null, libLastFocus = null;
 const LIB_DATA = {};
+const libWait = {};   // lists that are loading right now
 function libData(key) {
   if (LIB_DATA[key]) return Promise.resolve(LIB_DATA[key]);
-  return fetch(LIB[key].file).then(r => { if (!r.ok) throw new Error(key); return r.json(); }).then(t => {
+  if (libWait[key]) return libWait[key];
+  return libWait[key] = fetch(LIB[key].file).then(r => { if (!r.ok) throw new Error(key); return r.json(); }).then(t => {
     LIB_DATA[key] = key === 'topics' ? t.map(tp => ({ ...tp, items: tp.items.map(r => ({ ...dxRow(r), k: '', ex: r[8], use: r[9] })), more: (tp.more || []).map(r => ({ ...dxRow(r), k: '' })) })) : t;
-    return LIB_DATA[key];
-  });
+    delete libWait[key]; return LIB_DATA[key];
+  }).catch(e => { delete libWait[key]; throw e; });
 }
+// get a list ready before it is opened: when a card is pointed at or touched, and the three small lists once the page is quiet
+const libEarly = (key) => { (LIB[key].file ? libData(key) : dxData()).catch(() => {}); };
+['pointerover', 'touchstart', 'focusin'].forEach(t => document.addEventListener(t, ev => { const c = ev.target.closest && ev.target.closest('.hl-card, .lp-libc'); if (c && c.dataset.lib && !c._early) { c._early = true; libEarly(c.dataset.lib); } }, { passive: true }));
+setTimeout(() => { const n = navigator.connection; if (n && (n.saveData || /2g/.test(n.effectiveType || ''))) return; LIB_ORDER.filter(k => LIB[k].file).forEach(libEarly); }, 3500);
 const topicsData = () => libData('topics');
 function homeLibrary() {
   const sec = el('section', 'hl'), wrap = el('div', 'wrap'); sec.appendChild(wrap);
@@ -7084,7 +7091,7 @@ function homeLibrary() {
   const grid = el('div', 'hl-grid');
   LIB_ORDER.forEach((k, i) => {
     const L = LIB[k], [line, sample] = LIB_CARD[k];
-    const c = el('button', 'hl-card hl-' + k); c.type = 'button'; c.style.setProperty('--lc', L.color); c.style.setProperty('--i', i);
+    const c = el('button', 'hl-card hl-' + k); c.type = 'button'; c.style.setProperty('--lc', L.color); c.style.setProperty('--i', i); c.dataset.lib = k;
     c.innerHTML = `<span class="hl-ico" aria-hidden="true">${L.icon}</span><b></b><small></small><span class="hl-sample" aria-hidden="true"></span><span class="hl-go">Open →</span>`;
     $('b', c).textContent = L.name; $('small', c).textContent = line;
     sample.forEach(w => $('.hl-sample', c).appendChild(el('i', null, w)));
@@ -8219,7 +8226,7 @@ function accSignedIn() {
   setTimeout(() => clearInterval(wait), 20000);
 }
 function accOpen(tab) {
-  if (!ACC_ON) { toast('Accounts work on the real website: wordverse.github.io'); return; }
+  if (!ACC_ON) { accPreview(); return; }
   if (Acc.state === 'in') { openProfile(); return; }
   const box = accBuild(); box._view('choose'); box._tab(tab === 'login' ? 'login' : 'signup');
   if (tab === 'login') { box._view('email'); }
@@ -8227,6 +8234,15 @@ function accOpen(tab) {
   try { sessionStorage.setItem('vocab-acc-asked', '1'); } catch (e) {}
   if (!Acc._listening) { Acc._listening = true; accStart(); }   // load the login code in the background while they choose
   setTimeout(() => ($('.acc-view:not([hidden]) input', box) || $('.acc-google', box)).focus({ preventScroll: true }), 80);
+}
+function accPreview() {   // the preview page cannot sign anyone in (the login only accepts the real address)
+  if ($('.acc-preview')) return;
+  const d = el('div', 'acc acc-preview'), back = document.activeElement; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'accPvT');
+  d.innerHTML = `<div class="acc-panel"><div class="acc-big" aria-hidden="true">🔐</div><h2 id="accPvT">This is only the preview</h2><p class="acc-lead">Accounts work on the real website. Open it there to sign up or log in.</p><a class="acc-btn acc-main acc-go2" href="https://wordverse.github.io/" target="_blank" rel="noopener">Open the real website</a><p class="acc-url" data-noi18n>wordverse.github.io</p><button class="acc-later" type="button">Not now</button></div>`;
+  const done = () => { if (d.classList.contains('out')) return; document.removeEventListener('keydown', esc, true); d.classList.add('out'); setTimeout(() => { d.remove(); if (back && back.focus) back.focus({ preventScroll: true }); }, reduce ? 0 : 300); };
+  const esc = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); done(); } };
+  $('.acc-later', d).onclick = done; d.addEventListener('click', ev => { if (ev.target === d) done(); }); document.addEventListener('keydown', esc, true);
+  document.body.appendChild(d); Sound.play('open'); setTimeout(() => $('.acc-main', d).focus({ preventScroll: true }), 80);
 }
 function accClose() { const box = $('#acc'); if (!box || box.hidden || box.classList.contains('out')) return; box.classList.add('out'); setTimeout(() => { box.hidden = true; box.classList.remove('out'); }, reduce ? 0 : 320); }
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('#acc') && !$('#acc').hidden) { ev.preventDefault(); accClose(); } });
@@ -8325,7 +8341,7 @@ function accAsk() {
     'There is no account with this email. Choose Sign up instead.': 'Bu email bilan hisob yoʻq. Uning oʻrniga Roʻyxatdan oʻtish ni tanlang.', 'Too many tries. Please wait a minute and try again.': 'Urinishlar juda koʻp. Bir daqiqa kutib, qayta urining.',
     'No internet connection. Check it and try again.': 'Internet yoʻq. Tekshirib, qayta urining.', 'For your safety, please sign in again first, then try once more.': 'Xavfsizligingiz uchun avval qayta kiring, soʻng yana urining.',
     'This account has been turned off.': 'Bu hisob oʻchirilgan.', 'Something went wrong. Please try again.': 'Nimadir xato ketdi. Qayta urining.', 'Type your email first, then press this again.': 'Avval emailingizni yozing, soʻng buni yana bosing.',
-    'Accounts work on the real website: wordverse.github.io': 'Hisoblar haqiqiy saytda ishlaydi: wordverse.github.io', 'Create a free account': 'Bepul hisob ochish', 'Sign out': 'Chiqish', 'Your account': 'Hisobingiz', 'Delete my account and data': 'Hisobim va maʼlumotlarimni oʻchirish',
+    'This is only the preview': 'Bu faqat namuna sahifa', 'Accounts work on the real website. Open it there to sign up or log in.': 'Hisoblar haqiqiy saytda ishlaydi. Roʻyxatdan oʻtish yoki kirish uchun uni oching.', 'Open the real website': 'Haqiqiy saytni ochish', 'Create a free account': 'Bepul hisob ochish', 'Sign out': 'Chiqish', 'Your account': 'Hisobingiz', 'Delete my account and data': 'Hisobim va maʼlumotlarimni oʻchirish',
     'Connecting…': 'Ulanmoqda…', 'Not saved yet: no connection': 'Hali saqlanmadi: aloqa yoʻq', 'Saving…': 'Saqlanmoqda…', '☁️ Saved to your account': '☁️ Hisobingizda saqlandi',
     'Delete your account?': 'Hisobingiz oʻchirilsinmi?', 'Your account and every word, set, streak and star saved in it will be deleted forever. This cannot be undone.': 'Hisobingiz va undagi barcha soʻzlar, toʻplamlar, seriya va yulduzlar butunlay oʻchiriladi. Buni qaytarib boʻlmaydi.', 'Delete forever': 'Butunlay oʻchirish',
     'Your words are up to date on this device.': 'Soʻzlaringiz bu qurilmada yangilandi.', 'Your progress is saved to your account.': 'Natijalaringiz hisobingizda saqlanadi.', 'You are signed out. Your words are safe in your account.': 'Hisobdan chiqdingiz. Soʻzlaringiz hisobingizda xavfsiz saqlanadi.', 'Your account and its data were deleted.': 'Hisobingiz va maʼlumotlari oʻchirildi.',
