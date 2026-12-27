@@ -7948,8 +7948,9 @@ function enterApp() {
   Sound.play('open'); lp.classList.add('out');
   setTimeout(() => { lp.hidden = true; lp.classList.remove('out'); document.body.classList.remove('lp-on'); }, reduce ? 0 : 450);
 }
-// every new visit starts on the opening page; inside one visit, it does not come back
-(() => { let entered = false; try { entered = sessionStorage.getItem('vocab-entered') === '1'; } catch (e) {} if (!entered) showLanding(); })();
+// the opening page invites people to sign in: guests see it on every new visit (inside one visit it does not come back),
+// and a student who is logged in never sees it
+(() => { let entered = false; try { entered = sessionStorage.getItem('vocab-entered') === '1'; } catch (e) {} if (!entered && !lsGet('vocab-acc', null)) showLanding(); })();
 /* ---- more motion: a ripple on every tap, numbers that count up, rings that fill, confetti for a reached goal ---- */
 const RIPPLE_SEL = '.dx-go, .dx-other, .lp-start, .lp-login, .hl-card, .tp-card, .lp-libc, .sx-play, .lib-more, .pf-acc, .lp-chips button, .dx-chips button, .lib-tabs button, .pf-goals button, .pf-seg button, .dx-row, .dx-launch, .ns-show button, .sx-tr';
 document.addEventListener('pointerdown', ev => {
@@ -8151,14 +8152,19 @@ async function accStart() {
   const { auth, au } = Acc.fb;
   auth.onAuthStateChanged(au, async (user) => {
     Acc.user = user;
-    if (!user) { const had = lsGet(ACC_META, null); Acc.state = 'out'; if (had) { try { localStorage.removeItem(ACC_META); } catch (e) {} } accStatus(); return; }
+    if (!user) { const had = lsGet(ACC_META, null); Acc.state = 'out'; if (had) { try { localStorage.removeItem(ACC_META); } catch (e) {} } accStatus();
+      if (had && mode === 'home' && !panelOpen()) { try { sessionStorage.removeItem('vocab-entered'); } catch (e) {} showLanding(); }   // the login ended on its own: invite them back
+      return; }
     Acc.state = 'syncing'; accStatus();
+    try { sessionStorage.setItem('vocab-entered', '1'); } catch (e) {}
     try {
       const p = pfGet(); if (!p.name && user.displayName) { Acc.applying = true; pfSet({ ...p, name: user.displayName }); Acc.applying = false; }
       const changed = await accSyncIn();
       Acc.state = 'in'; accStatus(); accFlush();
       if (changed) { try { sessionStorage.setItem('vocab-acc-note', 'synced'); } catch (e) {} location.reload(); return; }
     } catch (e) { Acc.state = 'in'; Acc.err = true; accStatus(); }
+    enterApp();   // logged in from the opening page: go straight inside
+    let calm = 0; const ask = setInterval(() => { if (++calm > 150) clearInterval(ask); else if (!panelOpen()) { clearInterval(ask); whyAsk(); } }, 400);   // a brand-new student still gets the start question
     const note = (() => { try { const v = sessionStorage.getItem('vocab-acc-note'); sessionStorage.removeItem('vocab-acc-note'); return v; } catch (e) { return null; } })();
     if (note === 'synced') toast('Your words are up to date on this device.');
     if (note === 'welcome') toast(`Welcome${user.displayName ? ', ' + user.displayName.split(' ')[0] : ''}! Your progress is saved to your account.`);
@@ -8283,7 +8289,7 @@ async function accSignOut() {
   try { if (Acc.fb) await Acc.fb.auth.signOut(Acc.fb.au); } catch (e) {}
   // a shared computer: the next person should not see this student's words
   [...SYNC_KEYS, ACC_META, ACC_DIRTY, 'vocab-notebook-current'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
-  try { sessionStorage.setItem('vocab-acc-note', 'out'); sessionStorage.setItem('vocab-acc-asked', '1'); } catch (e) {}
+  try { sessionStorage.setItem('vocab-acc-note', 'out'); sessionStorage.setItem('vocab-acc-asked', '1'); sessionStorage.removeItem('vocab-entered'); } catch (e) {}
   location.reload();
 }
 async function accDelete() {
@@ -8295,7 +8301,7 @@ async function accDelete() {
     await Acc.user.delete();
   } catch (e) { toast(accErr(e)); return; }
   [...SYNC_KEYS, ACC_META, ACC_DIRTY, 'vocab-notebook-current'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
-  try { sessionStorage.setItem('vocab-acc-note', 'deleted'); sessionStorage.setItem('vocab-acc-asked', '1'); } catch (e) {}
+  try { sessionStorage.setItem('vocab-acc-note', 'deleted'); sessionStorage.setItem('vocab-acc-asked', '1'); sessionStorage.removeItem('vocab-entered'); } catch (e) {}
   location.reload();
 }
 function accConfirm(title, text, yes) {
