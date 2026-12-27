@@ -3104,6 +3104,36 @@ body.lp-on { overflow: hidden; }
 #pfBtn { position: relative; } #pfBtn.signed::after { content: ""; position: absolute; right: 4px; top: 4px; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 2px var(--bar-bg, #ff6b35); }
 @media (max-width: 520px) { .acc { place-items: end center; padding: 0; } .acc-panel { width: 100%; border-radius: 26px 26px 0 0; max-height: 92dvh; animation-name: accUp; } @keyframes accUp { from { transform: translateY(100%); } } .acc.out .acc-panel { animation: accDown .3s ease-in both; } @keyframes accDown { to { transform: translateY(100%); } } }
 @media (prefers-reduced-motion: reduce) { .acc, .acc-panel, .acc-cloud, .acc-art i, .acc-perks li { animation: none !important; } }
+/* ---- a personal start: one question, three suggestions, five first steps ---- */
+.wv-ask .acc-panel { width: min(520px, 100%); padding: 30px 26px 18px; }
+.why-list { display: grid; gap: 9px; margin: 18px 0 6px; }
+.why { position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 62px; padding: 9px 14px; border-radius: 18px; border: 1.5px solid color-mix(in srgb, var(--lc) 35%, transparent); background: color-mix(in srgb, var(--lc) 9%, var(--p-bg, var(--card))); color: var(--p-ink, var(--ink)); font: inherit; text-align: left; cursor: pointer; transition: transform .3s var(--ease-back), background .25s, border-color .25s; animation: hlIn .5s var(--ease-out) both; animation-delay: calc(var(--i) * 60ms + 120ms); }
+.why:hover { transform: translateX(5px); border-color: var(--lc); } .why:focus-visible, .fy:focus-visible, .st-go:focus-visible, .hs-mini:focus-visible { outline: 3px solid var(--lc, #6366f1); outline-offset: 2px; }
+.why > span:first-child { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 23px; background: var(--lc); }
+.why b { display: block; font-size: 16.5px; font-weight: 900; } .why small { display: block; margin-top: 1px; font-size: 13px; color: var(--p-muted, var(--muted)); }
+.why.on { background: var(--lc); color: #fff; transform: scale(1.02); } .why.on small { color: rgba(255,255,255,.9); }
+.hs { padding: 34px 0 0; scroll-margin-top: 70px; } .hs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; } .hs-grid.one { grid-template-columns: 1fr; }
+.hs-box { position: relative; overflow: hidden; padding: 20px; border-radius: 26px; background: var(--card); color: var(--ink); box-shadow: 0 10px 30px var(--shadow); }
+.hs-top { display: flex; align-items: center; gap: 12px; min-height: 40px; } .hs-top h2 { flex: 1; font-size: clamp(20px, 2.6vw, 25px); line-height: 1.2; }
+.hs-mini { flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); background: none; color: var(--ink); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.hs-mini:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.hs-sub { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.fy-list { display: grid; gap: 10px; margin-top: 14px; } .fy-list.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.fy { position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 78px; padding: 12px 16px; border: 0; border-radius: 20px; color: #fff; font: inherit; text-align: left; cursor: pointer; background: linear-gradient(120deg, var(--lc), color-mix(in srgb, var(--lc) 72%, #000)); box-shadow: 0 10px 22px color-mix(in srgb, var(--lc) 28%, transparent); transition: transform .35s var(--ease-back); animation: hlIn .6s var(--ease-out) both; animation-delay: calc(var(--i) * 90ms + 80ms); }
+.fy:hover { transform: translateY(-3px); } .fy > span:first-child { flex: none; width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font-size: 25px; background: rgba(255,255,255,.22); }
+.fy > div { flex: 1; min-width: 0; } .fy b { display: block; font-size: 17px; font-weight: 900; line-height: 1.25; } .fy small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; opacity: .95; } .fy > i { font-style: normal; font-weight: 900; font-size: 20px; transition: transform .3s; } .fy:hover > i { transform: translateX(4px); }
+.st-bar { height: 9px; margin: 12px 0 6px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; } .st-bar i { display: block; height: 100%; width: var(--w); border-radius: 9px; background: linear-gradient(90deg, #14b8a6, #16a34a); transition: width .9s var(--ease-out); }
+.st-list { list-style: none; margin: 0; padding: 0; } .st-list li + li { border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); }
+.st-go { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 7px 4px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.st-go:hover:not(:disabled) b { text-decoration: underline; text-underline-offset: 3px; }
+.st-tick { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 2px solid color-mix(in srgb, var(--ink) 25%, transparent); font-size: 13px; font-weight: 900; color: var(--muted); }
+.st-go > div { flex: 1; min-width: 0; } .st-go b { display: block; font-size: 15.5px; font-weight: 800; line-height: 1.3; } .st-go small { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); } .st-go > i { font-style: normal; font-weight: 900; color: var(--muted); }
+.done > .st-go { cursor: default; } .done .st-tick { border-color: #16a34a; background: #16a34a; color: #fff; } .done b { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; } .done small, .done .st-go > i { display: none; }
+.st-new .st-tick { animation: stPop .8s var(--ease-back) both; } @keyframes stPop { 0% { transform: scale(0) rotate(-90deg); } 60% { transform: scale(1.35); } 100% { transform: none; } }
+.hs-end { text-align: center; padding: 26px 20px; } .hs-end > span { display: block; font-size: 46px; animation: stPop .9s var(--ease-back) both; } .hs-end h2 { margin-top: 6px; } .hs-end .hs-mini { margin-top: 14px; }
+@media (max-width: 820px) { .hs-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .wv-ask .acc-panel { padding: 24px 16px 12px; } .why { min-height: 56px; padding: 7px 12px; } .why-list { gap: 7px; margin-top: 14px; } .hs-box { padding: 18px 16px; } }
+@media (prefers-reduced-motion: reduce) { .why, .fy, .st-new .st-tick, .hs-end > span { animation: none !important; } .st-bar i { transition: none; } }
 /* ---- smooth motion, round 2 ---- */
 /* things rise softly into view as you scroll, one after another */
 :root { --ease-soft: cubic-bezier(.16, 1, .3, 1); }
@@ -4132,6 +4162,7 @@ function renderHome(opts = {}) {
   if (fc) closeFlash();
   if (io) io.disconnect();
   main.innerHTML = ''; pager.innerHTML = ''; cards = []; pages = []; active = -1;
+  if (window.startReady) main.appendChild(homeStart());
   if (window.libReady) main.appendChild(homeLibrary());   // the library code loads later in the page; the first home screen gets it below
   const sets = allSets(), total = sets.reduce((a, s) => a + setCount(s), 0);
   const doneAll = sets.reduce((a, s) => a + setMastered(s), 0);
@@ -5780,7 +5811,7 @@ const MATCH_R = { short: 3, long: 6, all: Infinity };
 // which words this student has already seen in this set's games, so new ones come first next time
 const SEEN_KEY = 'vocab-games-seen';
 function gmSeen() { return (lsGet(SEEN_KEY, {})[cur.id]) || {}; }
-function markSeen(list) { logStudy(list.map(mkey)); const all = lsGet(SEEN_KEY, {}), m = all[cur.id] || (all[cur.id] = {}), t = Date.now(); list.forEach(e => { m[e.n] = t; }); lsSet(SEEN_KEY, all); }
+function markSeen(list) { if (G) stepDone('game'); logStudy(list.map(mkey)); const all = lsGet(SEEN_KEY, {}), m = all[cur.id] || (all[cur.id] = {}), t = Date.now(); list.forEach(e => { m[e.n] = t; }); lsSet(SEEN_KEY, all); }
 const soundOn = () => { try { return localStorage.getItem('vocab-notebook-sound') !== 'off'; } catch (e) { return true; } };
 let G = null;
 function openGames() {
@@ -6787,7 +6818,7 @@ function drawCard(anim) {
   if (anim && !reduce) { drag.classList.add(anim); drag.addEventListener('animationend', function f(ev) { if (ev.target === drag) { drag.classList.remove(anim); drag.removeEventListener('animationend', f); } }); }
   renderFc();
 }
-function flip() { const f = $('.flip', fc.ov); if (!f) return; Sound.play('flip'); fc.flipped = !fc.flipped; f.classList.toggle('flipped', fc.flipped); }
+function flip() { const f = $('.flip', fc.ov); if (!f) return; stepDone('flash'); Sound.play('flip'); fc.flipped = !fc.flipped; f.classList.toggle('flipped', fc.flipped); }
 function go(d) {
   if (!fc.deck.length) return;
   const g = $('.drag', fc.ov);
@@ -6940,7 +6971,7 @@ function dxToggle(it, quiet) {
   dxOpenItem = open ? it : null;
   if (open) {
     if (!it._filled) { dxFill(it._body, it._x); it._filled = true; }
-    dxRemember(it._x.word);
+    dxRemember(it._x.word); if (it.closest('#dxList')) stepDone('search');
     if (!quiet) Sound.play('flip');
     const box = it.closest('.dx-list, .lib-body');
     setTimeout(() => { if (!box) return; const r = it.getBoundingClientRect(), L = box.getBoundingClientRect(); if (r.bottom > L.bottom) box.scrollBy({ top: Math.min(r.bottom - L.bottom + 12, r.top - L.top - 8), behavior: reduce ? 'auto' : 'smooth' }); }, 380);
@@ -6985,7 +7016,7 @@ function dxAdder(getWords, many) {
     go.disabled = true; go.textContent = 'Saving…';
     try {
       const set = cfg ? await createShowSet(cfg, list) : await saveWordList(list, targetId);
-      lsSet('vocab-dx-last', set.id); dxDirty = true;
+      lsSet('vocab-dx-last', set.id); dxDirty = true; stepDone('save');
       go.textContent = many ? `✓ Added ${list.length} words to ${setName(set)}` : `✓ Added to ${setName(set)}`; go.classList.add('done');
       Sound.play(many ? 'cheer' : 'star'); renderSetList(); fillSetSelect(true);
       pick.classList.remove('open');
@@ -7813,7 +7844,7 @@ function paintProfile() {
     <div class="pf-goals" role="group" aria-label="Daily goal"><span class="pf-glbl">Goal:</span></div>`;
   $('.pf-gmsg', gl).textContent = msg;
   [5, 10, 20, 30, 50].forEach(g => { const b = el('button', null, String(g)); b.type = 'button'; b.setAttribute('aria-pressed', g === goal); b.title = `${g} words a day`;
-    b.onclick = () => { const p = pfGet(); p.goal = g; pfSet(p); Sound.play('flip'); paintProfile(); }; $('.pf-goals', gl).appendChild(b); });
+    b.onclick = () => { const p = pfGet(); p.goal = g; pfSet(p); Sound.play('flip'); paintProfile(); stepDone('goal'); }; $('.pf-goals', gl).appendChild(b); });
   row.appendChild(gl); body.appendChild(row);
   // numbers
   const stats = el('section', 'pf-stats');
@@ -7900,6 +7931,7 @@ function buildLanding() {
     enterApp();
     if (t.hasAttribute('data-search')) setTimeout(() => openDx(), reduce ? 0 : 450);
     else if (t.dataset.lib) setTimeout(() => openLib(t.dataset.lib), reduce ? 0 : 450);
+    else setTimeout(whyAsk, reduce ? 0 : 500);
   });
   lp.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => switchLang(b)));
   lp.querySelectorAll('.lp-q').forEach(smoothDetails);
@@ -8297,16 +8329,15 @@ function accStatus() {
   const t = Acc.state === 'syncing' || Acc.state === 'loading' ? ['Connecting…', 'wait'] : Acc.err ? ['Not saved yet: no connection', 'bad'] : Acc.saving || lsGet(ACC_DIRTY, []).length ? ['Saving…', 'wait'] : ['☁️ Saved to your account', 'ok'];
   s.textContent = t[0]; s.dataset.s = t[1];
 }
-// on every visit: a gentle "Save your progress" window for guests (Not now closes it until the next visit)
+// once in every visit: a gentle "Save your progress" window for guests who already have words (new visitors first see the start question)
 function accAsk() {
   if (!ACC_ON || Acc.state !== 'out') return;
-  try { if (sessionStorage.getItem('vocab-acc-asked')) return; } catch (e) {}
-  let tries = 0;
+  let calm = 0;
   const t = setInterval(() => {
-    if (++tries > 120 || Acc.state !== 'out') { clearInterval(t); return; }
-    const busy = !$('#lp').hidden || document.querySelector('.gm, .fc') || !$('#pf').hidden || ($('#dx') && !$('#dx').hidden) || ($('#lib') && !$('#lib').hidden) || ($('#acc') && !$('#acc').hidden);
-    if (busy) { tries = Math.min(tries, 100); return; }
-    if (tries < 3) return;   // a short moment after the page is ready
+    try { if (sessionStorage.getItem('vocab-acc-asked')) { clearInterval(t); return; } } catch (e) {}
+    if (Acc.state !== 'out') { clearInterval(t); return; }
+    if (!userSets.some(x => setCount(x) > 0) || panelOpen()) { calm = 0; return; }
+    if (++calm < 6) return;   // a few quiet seconds, so it never lands on top of something else
     clearInterval(t); accOpen('signup');
   }, 1000);
 }
@@ -8317,6 +8348,125 @@ function accAsk() {
   if (ACC_ON && lsGet(ACC_META, null)) { Acc._listening = true; accStart(); }
   accAsk();
 })();
+
+/* ---- a personal start: "Why are you learning English?", three suggestions, and five first steps ----
+   Everything is kept inside the profile (why, whyAsked, s_search … s_goal, stepsOff), so it also follows the student's account. */
+const WHY = {
+  sat: { icon: '🎯', color: '#e0475b', name: 'SAT', line: 'Words for Reading and Writing', head: 'For the SAT', go: ['sat', 'topics', 'game'] },
+  ielts: { icon: '🌐', color: '#2563eb', name: 'IELTS', line: 'Academic words, Speaking and Writing', head: 'For IELTS', go: ['ielts', 'speaking', 'game'] },
+  speaking: { icon: '🗣️', color: '#0ea5e9', name: 'Speaking', line: 'Talk more naturally', head: 'For speaking', go: ['speaking', 'phrases', 'game'] },
+  everyday: { icon: '☕', color: '#16a34a', name: 'Everyday English', line: 'Common words, from level A1', head: 'For everyday English', go: ['cefr', 'topics', 'game'] },
+  look: { icon: '👀', color: '#7c3aed', name: 'Just looking', line: 'Show me the best parts', head: 'A good place to start', go: ['search', 'topics', 'game'] },
+};
+const STEPS = [
+  ['search', 'Search for a word', 'In English or Uzbek. Try: muhim'],
+  ['save', 'Save words to a set', 'Open a list and press “Add all 25”'],
+  ['flash', 'Flip a flashcard', 'See the word, say what it means'],
+  ['game', 'Play a game', 'Throw words at their meanings'],
+  ['goal', 'Choose a daily goal', 'Even 5 words a day is enough'],
+];
+const panelOpen = () => !$('#lp').hidden || !!document.querySelector('.gm, .fc, .wv-ask, .acc-confirm') || ['#pf', '#dx', '#lib', '#acc', '#ns'].some(q => $(q) && !$(q).hidden);
+const stepGot = (P, k) => !!P['s_' + k] || (k === 'save' && userSets.some(x => setCount(x) > 0));
+const wordSet = (min) => { const ok = userSets.filter(x => setCount(x) >= min), last = lsGet('vocab-dx-last', ''); return ok.find(x => x.id === last) || ok[ok.length - 1]; };
+const firstList = () => { const w = WHY[pfGet().why]; return w && w.go[0] !== 'search' && w.go[0] !== 'speaking' ? w.go[0] : 'cefr'; };
+let stepNew = new Set(), stepTimer = 0;
+function stepDone(k) {
+  const P = pfGet(); if (P['s_' + k]) return;
+  P['s_' + k] = 1; pfSet(P); if (P.stepsOff) return;
+  stepNew.add(k); clearInterval(stepTimer);
+  stepTimer = setInterval(() => {   // the tick is shown when the student is back, not in the middle of a game or a list
+    if (panelOpen()) return;
+    clearInterval(stepTimer); const n = STEPS.filter(([x]) => stepGot(pfGet(), x)).length;
+    if (mode === 'home') paintStart();
+    toast(n === STEPS.length ? 'All 5 first steps done!' : `First steps: ${n} of 5 done`); Sound.play('star');
+  }, 400);
+}
+async function withWords(min, then) {   // flashcards need 1 word, games need 4; without them, show where to get some
+  const set = wordSet(min);
+  if (!set) { openLib(firstList()); toast(min > 1 ? 'Save at least 4 words first, then play.' : 'Save a few words first.'); return; }
+  if (cur !== set || mode !== 'set') await openSet(set);
+  setTimeout(then, reduce ? 0 : 500);
+}
+function startGo(k) {
+  if (k === 'search') openDx();
+  else if (k === 'save') openLib(firstList());
+  else if (k === 'flash') withWords(1, () => openFlash());
+  else if (k === 'game') withWords(4, () => openGames());
+  else if (k === 'goal') { openProfile(); setTimeout(() => { const g = $('.pf-goal'); if (g) g.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }, 420); }
+  else openLib(k);
+}
+function whyButtons(onPick) {
+  const box = el('div', 'why-list');
+  Object.entries(WHY).forEach(([k, w], i) => { const b = el('button', 'why'); b.type = 'button'; b.dataset.why = k; b.style.setProperty('--lc', w.color); b.style.setProperty('--i', i);
+    b.innerHTML = `<span aria-hidden="true">${w.icon}</span><span><b></b><small></small></span>`; $('b', b).textContent = w.name; $('small', b).textContent = w.line; b.onclick = () => onPick(k, b); box.appendChild(b); });
+  return box;
+}
+function whyOpen() {
+  if ($('.wv-ask')) return;
+  const d = el('div', 'acc wv-ask'), back = document.activeElement, over = document.body.style.overflow; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'whyT');
+  d.innerHTML = '<div class="acc-panel"><h2 id="whyT">Why are you learning English?</h2><p class="acc-lead">Choose one, and we will show you where to start. You can change it later.</p><button class="acc-later" type="button">Skip</button></div>';
+  const done = (k) => { if (d.classList.contains('out')) return; document.removeEventListener('keydown', key, true); const P = pfGet(); P.whyAsked = 1; if (k) P.why = k; pfSet(P);
+    d.classList.add('out'); document.body.style.overflow = over; setTimeout(() => { d.remove(); if (!k && back && back.isConnected) back.focus({ preventScroll: true }); }, reduce ? 0 : 300);
+    if (k) { Sound.play('cheer'); if (mode === 'home') { paintStart(); const h = $('.hs'); if (h) { h.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); const f = $('.fy', h); if (f) f.focus({ preventScroll: true }); } } } };
+  const key = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); done(); return; }
+    if (ev.key !== 'Tab') return; const f = [...d.querySelectorAll('button')], a = f.indexOf(document.activeElement); if (ev.shiftKey ? a <= 0 : a === f.length - 1 || a < 0) { ev.preventDefault(); f[ev.shiftKey ? f.length - 1 : 0].focus(); } };
+  $('.acc-later', d).before(whyButtons((k, b) => { d.querySelectorAll('.why').forEach(x => { x.disabled = true; }); b.classList.add('on'); Sound.play('flip'); setTimeout(() => done(k), reduce ? 0 : 420); }));
+  $('.acc-later', d).onclick = () => done(); d.addEventListener('click', ev => { if (ev.target === d) done(); }); document.addEventListener('keydown', key, true);
+  document.body.appendChild(d); document.body.style.overflow = 'hidden'; Sound.play('open'); setTimeout(() => { const f = $('.why', d); if (f) f.focus({ preventScroll: true }); }, 80);
+}
+// only for new visitors: someone who already has words, or already answered or skipped, is not asked again
+function whyAsk() { const P = pfGet(); if (P.why || P.whyAsked || mode !== 'home' || allSets().some(x => setCount(x) > 0)) return; whyOpen(); }
+function homeStart() {
+  const sec = el('section', 'hl hs'), wrap = el('div', 'wrap'), P = pfGet(), w = WHY[P.why]; sec.appendChild(wrap);
+  const grid = el('div', 'hs-grid' + (P.stepsOff ? ' one' : '')); wrap.appendChild(grid);
+  // left: the question, or three suggestions
+  const box = el('div', 'hs-box'); grid.appendChild(box);
+  const top = el('div', 'hs-top'); top.appendChild(el('h2', null, w ? w.head : 'Why are you learning English?')); box.appendChild(top);
+  if (w) {
+    const ch = el('button', 'hs-mini', 'Change'); ch.type = 'button'; ch.setAttribute('aria-label', 'Change why you are learning English'); ch.onclick = whyOpen; top.appendChild(ch);
+    const list = el('div', 'fy-list' + (P.stepsOff ? ' wide' : '')); box.appendChild(list);
+    w.go.forEach((k, i) => { const L = LIB[k], [ic, col, t, sub] = L ? [L.icon, L.color, L.name, k === 'phrases' ? LIB_CARD[k][1].join(', ') : LIB_CARD[k][0]] : k === 'search' ? ['🔎', '#14b8a6', 'Word search', 'In English or Uzbek'] : ['🎮', '#f97316', 'Word Launch', wordSet(4) ? 'Throw words at their meanings' : 'Save 4 words first, then play'];
+      const b = el('button', 'fy'); b.type = 'button'; b.style.setProperty('--lc', col); b.style.setProperty('--i', i); if (L) b.dataset.lib = k;
+      b.innerHTML = `<span aria-hidden="true">${ic}</span><div><b></b><small></small></div><i aria-hidden="true">→</i>`; $('b', b).textContent = t; $('small', b).textContent = sub; b.onclick = () => { Sound.play('card'); startGo(k); }; list.appendChild(b); });
+  } else {
+    box.appendChild(el('p', 'hs-sub', 'Choose one, and we will show you where to start.'));
+    box.appendChild(whyButtons((k, b) => { b.classList.add('on'); const q = pfGet(); q.why = k; q.whyAsked = 1; pfSet(q); Sound.play('cheer'); setTimeout(() => { paintStart(); const f = $('.fy'); if (f) f.focus({ preventScroll: true }); }, reduce ? 0 : 380); }));
+  }
+  if (P.stepsOff) return sec;
+  // right: five first steps
+  const n = STEPS.filter(([k]) => stepGot(P, k)).length, st = el('div', 'hs-box st'); grid.appendChild(st);
+  const hide = () => { const q = pfGet(); q.stepsOff = 1; pfSet(q); Sound.play('flip'); paintStart(); };
+  if (n === STEPS.length) {
+    st.classList.add('hs-end'); const bye = el('button', 'hs-mini', 'Close'); bye.type = 'button'; bye.onclick = hide;
+    const ic = el('span', null, '🎉'); ic.setAttribute('aria-hidden', 'true'); st.append(ic, el('h2', null, 'You know WordVerse now!'), el('p', 'hs-sub', 'All 5 first steps are done. Come back tomorrow to keep your streak going.'), bye);
+    if (stepNew.size) { stepNew.clear(); setTimeout(() => { if (st.isConnected) confetti(st, st.offsetWidth / 2, 60, 60); }, 350); }
+    return sec;
+  }
+  const t2 = el('div', 'hs-top'); t2.appendChild(el('h2', null, 'First steps')); const x = el('button', 'hs-mini', 'Hide'); x.type = 'button'; x.setAttribute('aria-label', 'Hide first steps'); x.onclick = hide; t2.appendChild(x); st.appendChild(t2);
+  const bar = el('div', 'st-bar'), fill = el('i'), was = n - [...stepNew].filter(k => stepGot(P, k)).length; fill.style.setProperty('--w', was * 20 + '%'); bar.appendChild(fill); st.appendChild(bar);
+  requestAnimationFrame(() => requestAnimationFrame(() => fill.style.setProperty('--w', n * 20 + '%')));
+  st.appendChild(el('p', 'hs-sub', `${n} of 5 done`));
+  const ol = el('ol', 'st-list'); st.appendChild(ol);
+  STEPS.forEach(([k, t, hint], i) => { const ok = stepGot(P, k), li = el('li', ok ? 'done' + (stepNew.has(k) ? ' st-new' : '') : ''), b = el('button', 'st-go'); b.type = 'button'; b.disabled = ok; b.dataset.step = k;
+    b.innerHTML = `<span class="st-tick" aria-hidden="true">${ok ? '✓' : i + 1}</span><div><b></b><small></small></div><i aria-hidden="true">→</i>`; $('b', b).textContent = t; $('small', b).textContent = hint; b.onclick = () => { Sound.play('card'); startGo(k); }; li.appendChild(b); ol.appendChild(li); });
+  stepNew.clear(); return sec;
+}
+function paintStart() { const old = main.querySelector('.hs'); if (mode !== 'home') return; const s = homeStart(); if (old) old.replaceWith(s); else main.prepend(s); }
+window.startReady = true;
+if (mode === 'home') paintStart();
+Object.assign(UZ, {
+  'Why are you learning English?': 'Ingliz tilini nima uchun oʻrganyapsiz?', 'Choose one, and we will show you where to start. You can change it later.': 'Birini tanlang, qayerdan boshlashni koʻrsatamiz. Keyin oʻzgartirishingiz mumkin.',
+  'Choose one, and we will show you where to start.': 'Birini tanlang, qayerdan boshlashni koʻrsatamiz.', 'Skip': 'Oʻtkazib yuborish', 'Change': 'Oʻzgartirish', 'Hide': 'Yashirish', 'Hide first steps': 'Birinchi qadamlarni yashirish',
+  'Change why you are learning English': 'Ingliz tilini oʻrganish sababini oʻzgartirish', 'Words for Reading and Writing': 'Reading va Writing uchun soʻzlar', 'Academic words, Speaking and Writing': 'Akademik soʻzlar, Speaking va Writing',
+  'Talk more naturally': 'Tabiiyroq gapirish uchun', 'Everyday English': 'Kundalik ingliz tili', 'Common words, from level A1': 'Eng kerakli soʻzlar, A1 darajadan', 'Just looking': 'Shunchaki koʻryapman', 'Show me the best parts': 'Eng qiziq joylarini koʻrsating',
+  'For the SAT': 'SAT uchun', 'For IELTS': 'IELTS uchun', 'For speaking': 'Speaking uchun', 'For everyday English': 'Kundalik ingliz tili uchun', 'A good place to start': 'Shu yerdan boshlang', 'In English or Uzbek': 'Inglizcha yoki oʻzbekcha',
+  'Throw words at their meanings': 'Soʻzlarni maʼnosiga oting', 'Save 4 words first, then play': 'Avval 4 ta soʻz saqlang, keyin oʻynang', 'First steps': 'Birinchi qadamlar', 'Search for a word': 'Biror soʻzni qidiring', 'In English or Uzbek. Try: muhim': 'Inglizcha yoki oʻzbekcha. Masalan: muhim',
+  'Save words to a set': 'Soʻzlarni toʻplamga saqlang', 'Open a list and press “Add all 25”': 'Roʻyxatni oching va 25 ta soʻzni birdan qoʻshing', 'Flip a flashcard': 'Kartochkani aylantiring',
+  'Play a game': 'Oʻyin oʻynang', 'Choose a daily goal': 'Kunlik maqsad tanlang', 'Even 5 words a day is enough': 'Kuniga 5 ta soʻz ham yetarli', 'You know WordVerse now!': 'Endi WordVerse’ni bilasiz!',
+  'All 5 first steps are done. Come back tomorrow to keep your streak going.': '5 ta birinchi qadam bajarildi. Seriyani davom ettirish uchun ertaga ham keling.', 'All 5 first steps done!': '5 ta birinchi qadam bajarildi!',
+  'Save at least 4 words first, then play.': 'Avval kamida 4 ta soʻz saqlang, keyin oʻynang.', 'Save a few words first.': 'Avval bir nechta soʻz saqlang.',
+});
+UZ_RE.push([/^(\d) of 5 done$/, (m, a) => `5 tadan ${a} tasi bajarildi`], [/^First steps: (\d) of 5 done$/, (m, a) => `Birinchi qadamlar: 5 tadan ${a} tasi bajarildi`]);
 
 /* ---- Word Launch in Uzbek ---- */
 (() => {
