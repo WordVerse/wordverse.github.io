@@ -4698,7 +4698,8 @@ const Store = (() => {
           await db.doc('sets/' + set.id).update({ count: words.length, chunks: k1 + 1, ...extra });
         } else {
           const list = localAll(); const it = list.find(s => s.meta.id === set.id);
-          if (it) { it.words = words; it.meta.count = words.length; Object.assign(it.meta, extra); localSave(list); }
+          if (it) { it.words = words; it.meta.count = words.length; Object.assign(it.meta, extra); } else list.push({ meta: { ...setMeta(set), ...extra, count: words.length }, words });
+          localSave(list);
         }
       });
     },
@@ -4856,7 +4857,7 @@ async function deleteSetFlow(s, box) {
     if (s.builtin) { hiddenBuiltins.add(s.id); await Store.savePrefs(prefsNow()); }
     else {
       if (!s.words || s.words.length < s.count) s.words = await Store.loadWords(s);
-      snapshot = { meta: { id: s.id, date: s.date, createdAt: s.createdAt }, words: s.words };
+      snapshot = { meta: setMeta(s), words: s.words };
       await Store.deleteSet(s);
       userSets = userSets.filter(x => x !== s);
     }
@@ -8083,69 +8084,165 @@ async function fbLoad() {
   return Acc.fb;
 }
 const kvDoc = (key, i) => Acc.fb.fs.doc(Acc.fb.db, 'users', Acc.user.uid, 'kv', `${key}.${i}`);
-async function cloudAll() {
-  const { fs, db } = Acc.fb, snap = await fs.getDocs(fs.collection(db, 'users', Acc.user.uid, 'kv')), parts = {};
-  snap.forEach(d => { const m = /^(.+)\.(\d+)$/.exec(d.id); if (!m) return; (parts[m[1]] = parts[m[1]] || [])[+m[2]] = d.data(); });
-  const out = {};
-  Object.entries(parts).forEach(([k, arr]) => { const n = (arr[0] && arr[0].n) || arr.length; Acc.parts[k] = arr.length;
-    if (arr.slice(0, n).some(x => !x)) return; try { out[k] = JSON.parse(arr.slice(0, n).map(x => x.p).join('')); } catch (e) {} });
+/* ---- joining two devices ----
+   A device never writes its own list over the account's list. It compares three versions: the one the account had when this
+   device last looked ("base"), the one here now, and the one in the account now. New things from both sides are kept, and
+   something that was deleted on one side stays deleted. <account-merge> (tested on its own) */
+const ACC_BASE = 'vocab-acc-base', K_SETS = 'vocab-notebook-sets', K_STARS = 'vocab-notebook-mastered-v2', K_SEEN = 'vocab-games-seen', K_DAYS = 'vocab-activity';
+const sameJ = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const hashOf = (v) => { const t = JSON.stringify(v); let a = 0x811c9dc5, b = 5381; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) ^ c; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
+const wordId = (w) => [w.word, w.en || w.uz || w.syn || ''].map(t => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim()).join('|');
+const setMeta = (x) => { const { words, chunks, loading, preview, ...m } = x; return m; };
+// what this device remembers about the account's version (sets are remembered as a length and a fingerprint, to save space)
+function baseOf(k, v) {
+  if (k === K_SETS) { const o = {}; (v || []).forEach(x => { o[x.meta.id] = [(x.words || []).length, hashOf(x)]; }); return o; }
+  return [K_DAYS, K_SEEN, 'vocab-games-best', 'vocab-launch'].includes(k) ? 1 : v;   // these only grow, so nothing needs remembering
+}
+// both devices added words to the same set: the account's words first, then this device's new words with new numbers
+function joinSet(L, C, n, moved) {
+  const have = new Map(C.words.map(w => [wordId(w), w.n])), known = n != null && C.words.length >= n && L.words.length >= n;
+  const add = [], map = {}, words = C.words.slice(), meta = { ...L.meta, ...C.meta };
+  (known ? L.words.slice(n) : L.words).forEach(w => { const h = have.get(wordId(w)); if (h != null) { if (h !== w.n) map[w.n] = h; } else add.push(w); });
+  let top = words.reduce((m, w) => Math.max(m, w.n), 0); const parts = (C.meta.parts || []).slice(), partNo = {};
+  if (add.some(w => w.part) && !parts.length) parts.push({ n: 1, title: (C.meta.look && C.meta.look.title) || '', count: words.length, thead: (C.meta.look && C.meta.look.ink) || '#25282f' });
+  add.forEach(w => {
+    const x = { ...w, n: ++top }; if (x.n !== w.n) map[w.n] = x.n;
+    if (w.part) {
+      if (!partNo[w.part]) { const o = (L.meta.parts || []).find(q => q.n === w.part) || {}; partNo[w.part] = parts.length + 1; parts.push({ ...o, n: parts.length + 1, count: add.filter(q => q.part === w.part).length }); }
+      x.part = partNo[w.part]; x.page = x.part * 1000 + (w.page - w.part * 1000);
+    } else if (w.m) x.page = (words.some(q => !q.m) ? 1000 : 1) + Math.floor(words.filter(q => q.m).length / 10);
+    words.push(x);
+  });
+  if (parts.length) meta.parts = parts;
+  meta.count = words.length; if (Object.keys(map).length) moved[L.meta.id] = map;
+  return { meta, words };
+}
+function joinSets(b, l, c, moved) {
+  const L = new Map(l.map(x => [x.meta.id, x])), C = new Map(c.map(x => [x.meta.id, x])), out = [];
+  [...new Set([...C.keys(), ...L.keys()])].forEach(id => {
+    const x = L.get(id), y = C.get(id), o = b && b[id], hx = x && hashOf(x), hy = y && hashOf(y);
+    if (x && y) out.push(hx === hy || (o && o[1] === hx) ? y : o && o[1] === hy ? x : joinSet({ ...x, words: x.words || [] }, { ...y, words: y.words || [] }, o ? o[0] : null, moved));
+    else if (x ? !(o && o[1] === hx) : !(o && o[1] === hy)) out.push(x || y);   // missing on one side: deleted there, unless it is new or was changed since
+  });
   return out;
 }
-async function cloudPut(key, value) {
-  const { fs, db } = Acc.fb, str = JSON.stringify(value === undefined ? null : value), n = Math.max(1, Math.ceil(str.length / PART)), t = Date.now(), b = fs.writeBatch(db);
-  for (let i = 0; i < n; i++) b.set(kvDoc(key, i), { p: str.slice(i * PART, (i + 1) * PART), n, t });
-  for (let i = n; i < (Acc.parts[key] || 0); i++) b.delete(kvDoc(key, i));
-  await b.commit(); Acc.parts[key] = n;
+const joinList = (b, l, c) => { const B = new Set(b || []), L = new Set(l), C = new Set(c); return [...c.filter(x => L.has(x) || !B.has(x)), ...l.filter(x => !C.has(x) && !B.has(x))]; };
+// one kind of data: b = remembered, l = here, c = in the account; mine = this device has unsaved changes
+function join1(k, b, l, c, mine, moved) {
+  if (c === undefined || (c === null && k !== 'vocab-theme')) return l;
+  if (l === undefined || l === null && k !== 'vocab-theme') return c;
+  if (sameJ(l, c)) return c;
+  if (k === K_SETS) return joinSets(b, l, c, moved);
+  if (k === K_STARS) return joinList(b, l, c);
+  if (k === K_DAYS) { const o = { ...c }; Object.entries(l).forEach(([d, v]) => { o[d] = [...new Set([...(o[d] || []), ...v])]; }); const days = Object.keys(o).sort(); while (days.length > 120) delete o[days.shift()]; return o; }
+  if (k === K_SEEN) { const o = JSON.parse(JSON.stringify(c)); Object.entries(l).forEach(([id, m]) => { const t = o[id] = o[id] || {}; Object.entries(m || {}).forEach(([n, v]) => { t[n] = Math.max(t[n] || 0, v); }); }); return o; }
+  if (k === 'vocab-games-best') { const o = { ...c }; Object.entries(l).forEach(([g, v]) => { o[g] = o[g] == null ? v : /:match/.test(g) ? Math.min(o[g], v) : Math.max(o[g], v); }); return o; }   // Match counts time: less is better
+  if (k === 'vocab-launch') { const o = JSON.parse(JSON.stringify(c));
+    Object.entries(l).forEach(([sid, modes]) => Object.entries(modes || {}).forEach(([md, v]) => { const t = ((o[sid] = o[sid] || {})[md] = o[sid][md] || { stars: {}, best: {} });
+      ['stars', 'best'].forEach(f => Object.entries((v && v[f]) || {}).forEach(([lv, n]) => { t[f] = t[f] || {}; t[f][lv] = Math.max(t[f][lv] || 0, n); })); })); return o; }
+  if (k === 'vocab-dx-recent') return b && sameJ(b, l) ? c : [...new Set([...joinList(b, l, c)].sort((x, y) => (l.indexOf(x) + 1 || 99) - (l.indexOf(y) + 1 || 99)))].slice(0, 8);
+  if (k === 'vocab-profile') { const o = { ...l, ...c };
+    Object.keys(l).forEach(f => { if (c[f] === undefined || (/^s_/.test(f) && l[f]) || (b ? !sameJ(l[f], b[f]) : mine)) o[f] = l[f]; });
+    if (!o.name) o.name = l.name || c.name || ''; return o; }
+  return b !== undefined ? (sameJ(l, b) ? c : l) : mine ? l : c;   // hidden lists and the theme: the side that changed wins
 }
-async function accFlush() {
-  if (Acc.state !== 'in' || Acc.saving) return;
-  const keys = lsGet(ACC_DIRTY, []); if (!keys.length) return;
-  Acc.saving = true; accStatus();
-  try {
-    for (const k of keys) await cloudPut(k, lsGet(k, null));
-    const left = lsGet(ACC_DIRTY, []).filter(k => !keys.includes(k)); localStorage.setItem(ACC_DIRTY, JSON.stringify(left));
-    Acc.err = false;
-  } catch (e) { Acc.err = true; setTimeout(accFlush, 30000); }
-  Acc.saving = false; accStatus();
-  if (lsGet(ACC_DIRTY, []).length && !Acc.err) accFlush();
-}
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') accFlush(); });
-// joining a guest's words with an account's words, the first time they sign in on this device
-const byId = (list) => new Map((list || []).map(s => [s.meta && s.meta.id, s]));
-const MERGE = {
-  'vocab-notebook-sets': (l, c) => { const m = byId(c); (l || []).forEach(s => { const o = m.get(s.meta.id); if (!o || (s.words || []).length > (o.words || []).length) m.set(s.meta.id, s); }); return [...m.values()]; },
-  'vocab-notebook-mastered-v2': (l, c) => [...new Set([...(c || []), ...(l || [])])],
-  'vocab-activity': (l, c) => { const o = { ...c }; Object.entries(l || {}).forEach(([d, v]) => { o[d] = [...new Set([...(o[d] || []), ...v])]; }); return o; },
-  'vocab-profile': (l, c) => ({ ...l, ...c, name: (c && c.name) || (l && l.name) || '' }),
-  'vocab-games-seen': (l, c) => { const o = { ...l }; Object.entries(c || {}).forEach(([k, v]) => { o[k] = { ...(o[k] || {}), ...v }; }); return o; },
-  'vocab-games-best': (l, c) => ({ ...l, ...c }),
-  'vocab-launch': (l, c) => { const o = JSON.parse(JSON.stringify(c || {}));
-    Object.entries(l || {}).forEach(([sid, modes]) => Object.entries(modes || {}).forEach(([md, v]) => { const t = ((o[sid] = o[sid] || {})[md] = o[sid][md] || { stars: {}, best: {} });
-      ['stars', 'best'].forEach(f => Object.entries((v && v[f]) || {}).forEach(([L, n]) => { t[f] = t[f] || {}; t[f][L] = Math.max(t[f][L] || 0, n); })); })); return o; },
-  'vocab-dx-recent': (l, c) => [...new Set([...(c || []), ...(l || [])])].slice(0, 8),
-};
-// bring the account's data onto this device; returns true when the page needs to reload to show it
-async function accSyncIn() {
-  const meta = lsGet(ACC_META, null), first = !meta || meta.uid !== Acc.user.uid, cloud = await cloudAll();
-  const dirty = new Set(first ? [] : lsGet(ACC_DIRTY, [])), push = new Set(dirty);
-  let changed = false;
-  Acc.applying = true;
-  try {
-    for (const k of SYNC_KEYS) {
-      const has = lsHas(k), local = lsGet(k, undefined), c = cloud[k];
-      let v;
-      if (c === undefined || c === null) { if (has) push.add(k); continue; }
-      if (!has) v = c;
-      else if (first) v = MERGE[k] ? MERGE[k](local, c) : c;
-      else v = dirty.has(k) ? local : c;   // changed here since the last save: this device wins; otherwise the account does
-      if (JSON.stringify(v) !== JSON.stringify(c)) push.add(k);
-      if (JSON.stringify(v) !== JSON.stringify(local)) { lsSet(k, v); changed = true; }
+// everything together; words that got a new number take their stars and history with them
+function joinAll(keys, base, here, cloud, mine) {
+  const moved = {}, out = {}, re = (x) => { const m = /^(.*):(\d+)$/.exec(x), t = m && moved[m[1]]; return t && t[m[2]] ? m[1] + ':' + t[m[2]] : x; };
+  SYNC_KEYS.filter(k => keys.includes(k)).forEach(k => {
+    let l = here(k);
+    if (l && Object.keys(moved).length) {
+      if (k === K_STARS) l = l.map(re);
+      if (k === K_DAYS) l = Object.fromEntries(Object.entries(l).map(([d, v]) => [d, v.map(re)]));
+      if (k === K_SEEN) l = Object.fromEntries(Object.entries(l).map(([id, m]) => [id, moved[id] ? Object.fromEntries(Object.entries(m).map(([n, v]) => [moved[id][n] || n, v])) : m]));
     }
-  } finally { Acc.applying = false; }
-  lsSet(ACC_META, { uid: Acc.user.uid, email: Acc.user.email || '', name: Acc.user.displayName || '' });
-  localStorage.setItem(ACC_DIRTY, JSON.stringify([...push]));
+    out[k] = join1(k, base(k), l, cloud(k), mine(k), moved);
+  });
+  return out;
+}
+/* </account-merge> */
+let accChain = Promise.resolve();
+const accQueue = (fn) => (accChain = accChain.then(fn, fn));   // one conversation with the account at a time
+// read the account, join, save the result there and here. all = look at everything; otherwise only what changed on this device
+async function accJoin(all) {
+  if (!Acc.fb || !Acc.user) return [];
+  const { fs, db } = Acc.fb, uid = Acc.user.uid, meta = lsGet(ACC_META, null), first = !meta || meta.uid !== uid, dirty = new Set(first ? [] : lsGet(ACC_DIRTY, []));
+  const keys = all || first ? SYNC_KEYS.slice() : SYNC_KEYS.filter(k => dirty.has(k) || (dirty.has(K_SETS) && [K_STARS, K_SEEN, K_DAYS].includes(k)));
+  if (!keys.length) return [];
+  const mem = lsGet(ACC_BASE, null), base = mem && mem.uid === uid ? mem.d : {}, here = (k) => (lsHas(k) ? lsGet(k, undefined) : undefined);
+  let was, now;
+  await fs.runTransaction(db, async (tx) => {   // if another device saves at the same moment, Firestore runs this again with the newer data
+    const heads = await Promise.all(keys.map(k => tx.get(kvDoc(k, 0)))), cloud = {}, size = {}, old = {};
+    await Promise.all(keys.map(async (k, i) => {
+      if (!heads[i].exists()) return; const h = heads[i].data(); size[k] = h.n || 1; old[k] = h.v !== 2;
+      const rest = await Promise.all(Array.from({ length: size[k] - 1 }, (_, q) => tx.get(kvDoc(k, q + 1))));
+      if (rest.some(r => !r.exists())) return; try { cloud[k] = JSON.parse(h.p + rest.map(r => r.data().p).join('')); } catch (e) {}
+    }));
+    was = {}; keys.forEach(k => { was[k] = here(k); });
+    // an older copy of this page wrote it: something missing there may never have been seen by it, so nothing counts as deleted
+    const b = (k) => (old[k] && [K_SETS, K_STARS].includes(k) ? undefined : base[k]);
+    now = joinAll(keys, b, k => (base[k] === undefined && !first && !dirty.has(k) && cloud[k] !== undefined ? cloud[k] : was[k]), k => cloud[k], k => dirty.has(k));
+    keys.forEach(k => {
+      if (now[k] === undefined || (cloud[k] !== undefined && !old[k] && sameJ(now[k], cloud[k]))) return;
+      const str = JSON.stringify(now[k]), n = Math.max(1, Math.ceil(str.length / PART)), t = Date.now();
+      for (let i = 0; i < n; i++) tx.set(kvDoc(k, i), { p: str.slice(i * PART, (i + 1) * PART), n, t, v: 2 });
+      for (let i = n; i < (size[k] || 0); i++) tx.delete(kvDoc(k, i));
+    });
+  });
+  // bring the result here; if the student added something while it was being saved, that is joined in too and saved next
+  const live = {}; keys.forEach(k => { live[k] = here(k); });
+  const moving = keys.some(k => !sameJ(live[k], was[k])), fin = moving ? joinAll(keys, k => baseOf(k, was[k]), k => live[k], k => now[k], k => !sameJ(live[k], was[k])) : now;
+  const changed = keys.filter(k => fin[k] !== undefined && !sameJ(fin[k], live[k]));
+  Acc.applying = true; try { changed.forEach(k => lsSet(k, fin[k])); } finally { Acc.applying = false; }
+  const left = keys.filter(k => !sameJ(fin[k], now[k]));
+  try { localStorage.setItem(ACC_DIRTY, JSON.stringify([...new Set([...lsGet(ACC_DIRTY, []).filter(k => !keys.includes(k)), ...left])])); } catch (e) {}
+  keys.forEach(k => { base[k] = baseOf(k, now[k]); });
+  try { localStorage.setItem(ACC_BASE, JSON.stringify({ uid, d: base })); } catch (e) { try { localStorage.removeItem(ACC_BASE); } catch (x) {} }
+  lsSet(ACC_META, { uid, email: Acc.user.email || '', name: Acc.user.displayName || '' });
+  if (changed.length) accShow(changed);
   return changed;
 }
+// put what came from another device on the screen: the data at once, the drawing when nothing is open on top
+let accShowT = 0; const accShowKeys = new Set();
+function accShow(keys) {
+  keys.forEach(k => accShowKeys.add(k));
+  if (keys.includes(K_STARS)) { const v = lsGet(K_STARS, []); mastered.clear(); v.forEach(x => mastered.add(x)); }
+  if (keys.includes('vocab-notebook-prefs')) hiddenBuiltins = hiddenFrom(lsGet('vocab-notebook-prefs', {}));
+  if (keys.includes('vocab-theme')) applyTheme(lsGet('vocab-theme', null));
+  let redraw = false;
+  if (keys.includes(K_SETS)) lsGet(K_SETS, []).forEach(it => {   // open sets keep their word objects, so a running game or card stack is not disturbed
+    const x = userSets.find(q => q.id === it.meta.id); if (!x || sameJ(x.words, it.words)) return;
+    const mine = new Map((x.words || []).map(w => [wordId(w), w])); if (x === cur) redraw = true;
+    const words = it.words.map(w => { const id = wordId(w), o = mine.get(id); mine.delete(id); return o ? Object.assign(o, w) : w; }); Object.assign(x, it.meta, { words, count: words.length });
+  });
+  if (redraw) accShowKeys.add('open set');
+  clearInterval(accShowT);
+  const draw = () => {
+    const a = document.activeElement; if (panelOpen() || sheetOpen || (a && /^(INPUT|TEXTAREA)$/.test(a.tagName))) return;
+    clearInterval(accShowT); const has = (k) => accShowKeys.has(k), again = has('open set') && mode === 'set';
+    if (has(K_SETS)) applySets(lsGet(K_SETS, []).map(x => ({ ...x.meta, words: x.words })));
+    else if (mode === 'home' && (has(K_STARS) || has('vocab-notebook-prefs'))) renderHome({ update: true });
+    else if (mode === 'home' && has('vocab-profile')) paintStart();
+    if (again && mode === 'set') openSet(cur, { keep: true }); else if (mode === 'set' && has(K_STARS)) renderMastered(false);
+    accShowKeys.clear();
+  };
+  accShowT = setInterval(draw, 500); draw();
+}
+function accFlush() {   // save what changed on this device
+  return accQueue(async () => {
+    if (Acc.state !== 'in' || !lsGet(ACC_DIRTY, []).length) return;
+    Acc.saving = true; accStatus();
+    try { await accJoin(false); Acc.err = false; } catch (e) { Acc.err = true; clearTimeout(Acc.timer); Acc.timer = setTimeout(accFlush, 30000); }
+    Acc.saving = false; Acc.seen = Date.now(); accStatus();
+    if (lsGet(ACC_DIRTY, []).length && !Acc.err) { clearTimeout(Acc.timer); Acc.timer = setTimeout(accFlush, 1500); }
+  });
+}
+function accPull() {   // coming back to an open tab: another device may have added something
+  if (Acc.state !== 'in' || Date.now() - (Acc.seen || 0) < 15000) return;
+  Acc.seen = Date.now(); accQueue(async () => { try { await accJoin(true); Acc.err = false; } catch (e) {} accStatus(); });
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') accFlush(); else accPull(); });
+addEventListener('focus', accPull); addEventListener('pageshow', accPull); addEventListener('online', () => { Acc.seen = 0; accPull(); });
 async function accStart() {
   if (!ACC_ON) return;
   try { await fbLoad(); } catch (e) { Acc.state = lsGet(ACC_META, null) ? 'in-offline' : 'out'; accStatus(); return; }
@@ -8159,14 +8256,13 @@ async function accStart() {
     try { sessionStorage.setItem('vocab-entered', '1'); } catch (e) {}
     try {
       const p = pfGet(); if (!p.name && user.displayName) { Acc.applying = true; pfSet({ ...p, name: user.displayName }); Acc.applying = false; }
-      const changed = await accSyncIn();
-      Acc.state = 'in'; accStatus(); accFlush();
-      if (changed) { try { sessionStorage.setItem('vocab-acc-note', 'synced'); } catch (e) {} location.reload(); return; }
-    } catch (e) { Acc.state = 'in'; Acc.err = true; accStatus(); }
+      const had = !!lsGet(ACC_META, null), changed = await accQueue(() => accJoin(true));
+      Acc.state = 'in'; Acc.err = false; Acc.seen = Date.now(); accStatus(); accFlush();
+      if (had && changed.includes(K_SETS)) toast('Your words are up to date on this device.');
+    } catch (e) { Acc.state = 'in'; Acc.err = true; accStatus(); clearTimeout(Acc.timer); Acc.timer = setTimeout(() => { Acc.seen = 0; accPull(); }, 30000); }
     enterApp();   // logged in from the opening page: go straight inside
     let calm = 0; const ask = setInterval(() => { if (++calm > 150) clearInterval(ask); else if (!panelOpen()) { clearInterval(ask); whyAsk(); } }, 400);   // a brand-new student still gets the start question
     const note = (() => { try { const v = sessionStorage.getItem('vocab-acc-note'); sessionStorage.removeItem('vocab-acc-note'); return v; } catch (e) { return null; } })();
-    if (note === 'synced') toast('Your words are up to date on this device.');
     if (note === 'welcome') toast(`Welcome${user.displayName ? ', ' + user.displayName.split(' ')[0] : ''}! Your progress is saved to your account.`);
   });
 }
@@ -8286,9 +8382,10 @@ function accClose() { const box = $('#acc'); if (!box || box.hidden || box.class
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('#acc') && !$('#acc').hidden) { ev.preventDefault(); accClose(); } });
 async function accSignOut() {
   try { await accFlush(); } catch (e) {}
+  if (lsGet(ACC_DIRTY, []).length && !(await accConfirm('Some changes are not saved yet', 'This device could not reach your account. If you sign out now, the newest changes on this device will be lost.', 'Sign out anyway'))) return;
   try { if (Acc.fb) await Acc.fb.auth.signOut(Acc.fb.au); } catch (e) {}
   // a shared computer: the next person should not see this student's words
-  [...SYNC_KEYS, ACC_META, ACC_DIRTY, 'vocab-notebook-current'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  [...SYNC_KEYS, ACC_META, ACC_DIRTY, ACC_BASE, 'vocab-notebook-current'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
   try { sessionStorage.setItem('vocab-acc-note', 'out'); sessionStorage.setItem('vocab-acc-asked', '1'); sessionStorage.removeItem('vocab-entered'); } catch (e) {}
   location.reload();
 }
@@ -8300,7 +8397,7 @@ async function accDelete() {
     snap.forEach(d => b.delete(d.ref)); await b.commit();
     await Acc.user.delete();
   } catch (e) { toast(accErr(e)); return; }
-  [...SYNC_KEYS, ACC_META, ACC_DIRTY, 'vocab-notebook-current'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  [...SYNC_KEYS, ACC_META, ACC_DIRTY, ACC_BASE, 'vocab-notebook-current'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
   try { sessionStorage.setItem('vocab-acc-note', 'deleted'); sessionStorage.setItem('vocab-acc-asked', '1'); sessionStorage.removeItem('vocab-entered'); } catch (e) {}
   location.reload();
 }
@@ -8500,6 +8597,7 @@ UZ_RE.push([/^(\d) of 5 done$/, (m, a) => `5 tadan ${a} tasi bajarildi`], [/^Fir
     'This is only the preview': 'Bu faqat namuna sahifa', 'Accounts work on the real website. Open it there to sign up or log in.': 'Hisoblar haqiqiy saytda ishlaydi. Roʻyxatdan oʻtish yoki kirish uchun uni oching.', 'Open the real website': 'Haqiqiy saytni ochish', 'Create a free account': 'Bepul hisob ochish', 'Sign out': 'Chiqish', 'Your account': 'Hisobingiz', 'Delete my account and data': 'Hisobim va maʼlumotlarimni oʻchirish',
     'Connecting…': 'Ulanmoqda…', 'Not saved yet: no connection': 'Hali saqlanmadi: aloqa yoʻq', 'Saving…': 'Saqlanmoqda…', '☁️ Saved to your account': '☁️ Hisobingizda saqlandi',
     'Delete your account?': 'Hisobingiz oʻchirilsinmi?', 'Your account and every word, set, streak and star saved in it will be deleted forever. This cannot be undone.': 'Hisobingiz va undagi barcha soʻzlar, toʻplamlar, seriya va yulduzlar butunlay oʻchiriladi. Buni qaytarib boʻlmaydi.', 'Delete forever': 'Butunlay oʻchirish',
+    'Some changes are not saved yet': 'Baʼzi oʻzgarishlar hali saqlanmadi', 'This device could not reach your account. If you sign out now, the newest changes on this device will be lost.': 'Bu qurilma hisobingizga ulana olmadi. Hozir chiqsangiz, shu qurilmadagi eng yangi oʻzgarishlar yoʻqoladi.', 'Sign out anyway': 'Baribir chiqish',
     'Your words are up to date on this device.': 'Soʻzlaringiz bu qurilmada yangilandi.', 'Your progress is saved to your account.': 'Natijalaringiz hisobingizda saqlanadi.', 'You are signed out. Your words are safe in your account.': 'Hisobdan chiqdingiz. Soʻzlaringiz hisobingizda xavfsiz saqlanadi.', 'Your account and its data were deleted.': 'Hisobingiz va maʼlumotlari oʻchirildi.',
     'No. You can use everything without an account. A free account keeps your words, streak and game stars on every device.': 'Yoʻq. Hammasidan hisobsiz foydalanishingiz mumkin. Bepul hisob soʻzlaringiz, seriyangiz va oʻyin yulduzlaringizni har bir qurilmada saqlaydi.',
     'Without an account, in this browser on this device. With a free account, they are also saved in your account, so you can open them on any phone or computer.': 'Hisobsiz — shu qurilmadagi brauzerda. Bepul hisob bilan ular hisobingizda ham saqlanadi, shuning uchun istalgan telefon yoki kompyuterda ochishingiz mumkin.',
