@@ -3540,6 +3540,7 @@ const SKINS = {
     tile: { pri: '#89bd55', sec: '#bd9355' }, wipe: ['#faf6ea', '#89bd55'] },
 };
 const SKIN_ORDER = ['notebook', 'index', 'wave', 'sticky', 'soft', 'atlas', 'spectrum', 'garden', 'lagoon', 'meadow'];
+const SHOW_LABEL = { en: 'MEANING', syn: 'SYNONYM', uz: 'UZBEK' };   // stays up here: a refresh inside a set draws the set before the code further down has run
 const skinName = (s) => s.skin || SKIN_ORDER[(BUILTIN_SETS.length + Math.max(0, userSets.indexOf(s))) % SKIN_ORDER.length];
 // a set made from an uploaded table PDF: the Meadow layout, painted in that PDF's own colours
 function sheetSkin(look) {
@@ -7289,7 +7290,6 @@ document.addEventListener('keydown', ev => {
   if (ev.key === '/' && !ev.ctrlKey && !ev.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable && !document.querySelector('.gm, .sheet:not([hidden])')) { ev.preventDefault(); openDx(); }
 }, true);
 /* ---- each set chooses what goes beside its words: the English meaning, an English synonym, or the Uzbek meaning ---- */
-const SHOW_LABEL = { en: 'MEANING', syn: 'SYNONYM', uz: 'UZBEK' };
 const SHOW_NAME = { en: 'English meaning', syn: 'English synonym', uz: 'Uzbek meaning' };
 // the words as the set shows them: the chosen meaning beside each word, and the moving scene (no synonym text) in the last box
 function showView(set, words) {
