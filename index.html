@@ -3121,6 +3121,8 @@ main.cv .card { content-visibility: auto; }
 .acc-perks li:nth-child(2) { animation-delay: .08s; } .acc-perks li:nth-child(3) { animation-delay: .16s; }
 .acc-btn { width: 100%; height: 50px; margin-top: 10px; border-radius: 16px; border: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font: inherit; font-size: 15.5px; font-weight: 800; cursor: pointer; transition: transform .3s var(--ease-back), box-shadow .3s, background .2s; }
 .acc-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.acc-google:disabled { opacity: .6; cursor: progress; } .acc-gmsg { margin: 10px 4px 2px; font-size: 14px; line-height: 1.45; font-weight: 700; color: #b4321f; } .acc-gmsg[hidden] { display: none; } :root[data-theme="dark"] .acc-gmsg { color: #ffab9a; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .acc-gmsg { color: #ffab9a; } }
+.acc-or { display: flex; align-items: center; gap: 12px; margin: 14px 0 12px; font-size: 13px; font-weight: 700; color: var(--p-muted); } .acc-or::before, .acc-or::after { content: ""; flex: 1; height: 1px; background: var(--p-line); }
 .acc-google { background: #fff; color: #22223b; border: 1.5px solid #dadce0; box-shadow: 0 4px 12px rgba(0,0,0,.06); }
 .acc-mail, .acc-go, .acc-go2 { background: linear-gradient(135deg, #ff6b35, #ec4899); color: #fff; box-shadow: 0 10px 22px rgba(236, 72, 153, .3); }
 .acc-danger { background: #e0475b; color: #fff; }
@@ -8330,8 +8332,9 @@ window.__accPush = (k) => {
   const d = new Set(lsGet(ACC_DIRTY, [])); if (!d.has(k)) { d.add(k); localStorage.setItem(ACC_DIRTY, JSON.stringify([...d])); }
   if (Acc.state === 'in') { clearTimeout(Acc.timer); Acc.timer = setTimeout(accFlush, 1500); }
 };
-async function fbLoad() {
-  if (Acc.fb) return Acc.fb;
+let fbWait = null;   // loaded once, also when two places ask at the same moment
+const fbLoad = () => Acc.fb ? Promise.resolve(Acc.fb) : (fbWait = fbWait || fbLoad1().catch(e => { fbWait = null; throw e; }));
+async function fbLoad1() {
   const [app, auth, fs] = await Promise.all(['app', 'auth', 'firestore'].map(m => import(FB_URL + m + '.js')));
   const a = app.initializeApp(FB_CONFIG);
   Acc.fb = { auth, fs, au: auth.getAuth(a), db: fs.getFirestore(a) };
@@ -8526,11 +8529,14 @@ const ACC_ERR = {
   'auth/invalid-email': 'Please check the email address.', 'auth/missing-email': 'Please type your email.',
   'auth/missing-password': 'Please type a password.', 'auth/weak-password': 'The password needs at least 6 characters.',
   'auth/email-already-in-use': 'This email already has an account. Choose Log in instead.',
-  'auth/invalid-credential': 'The email or password is not right.', 'auth/wrong-password': 'The email or password is not right.', 'auth/user-not-found': 'There is no account with this email. Choose Sign up instead.',
+  'auth/invalid-credential': 'The email or password is not right. If you joined with Google, press “Continue with Google”.', 'auth/wrong-password': 'The email or password is not right. If you joined with Google, press “Continue with Google”.', 'auth/user-not-found': 'There is no account with this email. Choose Sign up instead.',
   'auth/too-many-requests': 'Too many tries. Please wait a minute and try again.', 'auth/network-request-failed': 'No internet connection. Check it and try again.',
   'auth/requires-recent-login': 'For your safety, please sign in again first, then try once more.', 'auth/user-disabled': 'This account has been turned off.',
 };
 const accErr = (e) => ACC_ERR[e && e.code] || 'Something went wrong. Please try again.';
+// Google refuses logins inside the small browsers of Telegram, Instagram and Facebook
+const G_INAPP = 'Google login does not work inside Telegram or Instagram. Open wordverse.github.io in Chrome or Safari, or use your email below.';
+const inAppBrowser = () => !!(window.TelegramWebview || window.TelegramWebviewProxy || window.TelegramWebviewProxyProto) || /FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent) || (/iPhone|iPad/.test(navigator.userAgent) && !/Safari\//.test(navigator.userAgent) && !navigator.standalone);
 let accTab = 'signup';
 function accBuild() {
   let box = $('#acc'); if (box) return box;
@@ -8543,12 +8549,16 @@ function accBuild() {
       <p class="acc-lead">Create a free account to keep your words, streak and game stars on every device.</p>
       <ul class="acc-perks"><li><span aria-hidden="true">📱</span>Your sets on your phone and computer</li><li><span aria-hidden="true">🔥</span>Never lose your streak</li><li><span aria-hidden="true">⭐</span>Keep your Word Launch stars</li></ul>
       <button class="acc-btn acc-google" type="button">${G_LOGO}<span>Continue with Google</span></button>
+      <p class="acc-gmsg" role="alert" hidden></p>
       <button class="acc-btn acc-mail" type="button"><span aria-hidden="true">✉️</span><span>Continue with email</span></button>
       <button class="acc-later" type="button">Not now</button>
       <p class="acc-note">Free forever. No payments, no ads.</p><a class="acc-priv" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>
     </div>
     <div class="acc-view" data-v="email" hidden>
-      <h2>Continue with email</h2>
+      <h2 class="acc-eh">Create your account</h2>
+      <button class="acc-btn acc-google" type="button">${G_LOGO}<span>Continue with Google</span></button>
+      <p class="acc-gmsg" role="alert" hidden></p>
+      <div class="acc-or"><span>or with email</span></div>
       <div class="acc-tabs" role="group" aria-label="Sign up or log in"><button type="button" data-t="signup">Sign up</button><button type="button" data-t="login">Log in</button></div>
       <form class="acc-form" novalidate>
         <label class="acc-f acc-name"><span>Your name</span><input name="name" autocomplete="name" maxlength="40" placeholder="Optional"></label>
@@ -8558,7 +8568,7 @@ function accBuild() {
         <button class="acc-btn acc-go" type="submit">Create my account</button>
         <button class="acc-link acc-forgot" type="button">Forgot your password?</button>
       </form>
-      <button class="acc-link acc-back" type="button">← Other ways to sign in</button>
+      <button class="acc-link acc-back" type="button" hidden>← Other ways to sign in</button>
     </div>
     <div class="acc-view" data-v="busy" hidden><div class="acc-spin" aria-hidden="true"></div><h2>Signing you in…</h2><p class="acc-lead">Bringing your words to this device.</p></div>
     <div class="acc-view" data-v="sent" hidden><div class="acc-big" aria-hidden="true">📬</div><h2>Check your email</h2><p class="acc-lead acc-sentmsg"></p><button class="acc-btn acc-go2" type="button">Back to log in</button></div>
@@ -8568,7 +8578,7 @@ function accBuild() {
   box._view = view;
   const form = $('.acc-form', box), err = $('.acc-err', box);
   const tab = (t) => { accTab = t; box.querySelectorAll('.acc-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
-    $('.acc-name', box).hidden = t !== 'signup'; $('.acc-go', box).textContent = t === 'signup' ? 'Create my account' : 'Log in'; $('.acc-forgot', box).hidden = t === 'signup';
+    $('.acc-name', box).hidden = t !== 'signup'; $('.acc-go', box).textContent = t === 'signup' ? 'Create my account' : 'Log in'; $('.acc-forgot', box).hidden = t === 'signup'; $('.acc-eh', box).textContent = t === 'signup' ? 'Create your account' : 'Log in to WordVerse';
     form.pw.autocomplete = t === 'signup' ? 'new-password' : 'current-password'; err.textContent = ''; };
   box._tab = tab;
   box.addEventListener('click', ev => { if (ev.target === box) accClose(); });
@@ -8577,13 +8587,22 @@ function accBuild() {
   $('.acc-back', box).onclick = () => view('choose');
   box.querySelectorAll('.acc-tabs button').forEach(b => b.onclick = () => { tab(b.dataset.t); Sound.play('flip'); });
   $('.acc-go2', box).onclick = () => { view('email'); tab('login'); };
-  $('.acc-google', box).onclick = async () => {
-    err.textContent = '';
-    try { const { auth, au } = await fbLoad(); const pr = new auth.GoogleAuthProvider(); pr.setCustomParameters({ prompt: 'select_account' });
-      try { await auth.signInWithPopup(au, pr); } catch (e) { if (e && e.code === 'auth/popup-blocked') { await auth.signInWithRedirect(au, pr); return; } throw e; }
-      accSignedIn();
-    } catch (e) { if (['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(e && e.code)) return; view('choose'); toast(accErr(e)); }
-  };
+  // Google: the window must open at once, inside the press itself. So the login code is loaded first (the button waits for it), and there is no
+  // "redirect" fallback: today's browsers lose that login on the way back, because the login page has another address than ours.
+  const gb = [...box.querySelectorAll('.acc-google')], gm = [...box.querySelectorAll('.acc-gmsg')];
+  const gSay = (t) => gm.forEach(m => { m.hidden = !t; m.textContent = t ? wlTr(t) : ''; });
+  const gWait = (on) => gb.forEach(b => { b.disabled = on; b.classList.toggle('busy', on); });
+  const gReady = () => { if (Acc.fb) return Promise.resolve(); gWait(true); return fbLoad().finally(() => gWait(false)); };
+  box._google = () => { gSay(inAppBrowser() ? G_INAPP : ''); gReady().catch(() => {}); };
+  gb.forEach(b => b.onclick = async () => {
+    err.textContent = ''; gSay('');
+    if (inAppBrowser()) { gSay(G_INAPP); return; }
+    if (!Acc.fb) { try { await gReady(); gSay('Ready. Press the Google button again.'); } catch (e) { gSay('No internet connection. Check it and try again.'); } return; }
+    const { auth, au } = Acc.fb, pr = new auth.GoogleAuthProvider(); pr.setCustomParameters({ prompt: 'select_account' });
+    try { await auth.signInWithPopup(au, pr); accSignedIn(); }
+    catch (e) { const c = e && e.code; if (c === 'auth/cancelled-popup-request') return;
+      gSay(c === 'auth/popup-blocked' ? 'Your browser blocked the Google window. Allow pop-ups for this website, then press again.' : c === 'auth/popup-closed-by-user' ? 'The Google window was closed before the login was finished. Press again to try once more.' : accErr(e)); }
+  });
   form.addEventListener('submit', async ev => {
     ev.preventDefault(); err.textContent = '';
     const email = form.email.value.trim(), pw = form.pw.value, name = form.name.value.trim();
@@ -8621,6 +8640,7 @@ function accOpen(tab) {
   box.hidden = false; box.classList.remove('out'); Sound.play('open');
   try { sessionStorage.setItem('vocab-acc-asked', '1'); } catch (e) {}
   if (!Acc._listening) { Acc._listening = true; accStart(); }   // load the login code in the background while they choose
+  box._google();
   setTimeout(() => ($('.acc-view:not([hidden]) input', box) || $('.acc-google', box)).focus({ preventScroll: true }), 80);
 }
 function accPreview() {   // the preview page cannot sign anyone in (the login only accepts the real address)
@@ -8850,6 +8870,11 @@ UZ_RE.push([/^(\d) of 5 done$/, (m, a) => `5 tadan ${a} tasi bajarildi`], [/^Fir
     'Clear all': 'Hammasini tozalash', 'Remove': 'Olib tashlash', 'Privacy policy': 'Maxfiylik siyosati',
     'Save your progress': 'Natijalaringizni saqlang', 'Create a free account to keep your words, streak and game stars on every device.': 'Soʻzlaringiz, seriyangiz va oʻyin yulduzlaringiz har bir qurilmada saqlanishi uchun bepul hisob oching.',
     'Your sets on your phone and computer': 'Toʻplamlaringiz telefon va kompyuteringizda', 'Never lose your streak': 'Seriyangizni hech qachon yoʻqotmang', 'Keep your Word Launch stars': 'Soʻz otish yulduzlaringizni saqlang',
+    'Create your account': 'Hisob yarating', 'Log in to WordVerse': 'WordVerse’ga kirish', 'or with email': 'yoki email orqali', 'Ready. Press the Google button again.': 'Tayyor. Google tugmasini yana bir marta bosing.',
+    'Your browser blocked the Google window. Allow pop-ups for this website, then press again.': 'Brauzeringiz Google oynasini toʻsib qoʻydi. Bu sayt uchun qalqib chiquvchi oynalarga ruxsat bering va yana bosing.',
+    'The Google window was closed before the login was finished. Press again to try once more.': 'Google oynasi kirish tugamasdan yopildi. Yana urinib koʻrish uchun tugmani bosing.',
+    'Google login does not work inside Telegram or Instagram. Open wordverse.github.io in Chrome or Safari, or use your email below.': 'Google orqali kirish Telegram yoki Instagram ichida ishlamaydi. wordverse.github.io saytini Chrome yoki Safari’da oching yoki quyida emailingizdan foydalaning.',
+    'The email or password is not right. If you joined with Google, press “Continue with Google”.': 'Email yoki parol notoʻgʻri. Agar Google orqali roʻyxatdan oʻtgan boʻlsangiz, “Google orqali davom etish” tugmasini bosing.',
     'Continue with Google': 'Google orqali davom etish', 'Continue with email': 'Email orqali davom etish', 'Not now': 'Hozir emas', 'Free forever. No payments, no ads.': 'Doim bepul. Toʻlovlar ham, reklama ham yoʻq.',
     'Sign up': 'Roʻyxatdan oʻtish', 'Log in': 'Kirish', 'Sign up or log in': 'Roʻyxatdan oʻting yoki kiring', 'Your name': 'Ismingiz', 'Optional': 'Ixtiyoriy', 'Email': 'Email', 'Password': 'Parol', 'At least 6 characters': 'Kamida 6 ta belgi',
     'Create my account': 'Hisobimni ochish', 'Forgot your password?': 'Parolni unutdingizmi?', '← Other ways to sign in': '← Kirishning boshqa yoʻllari', 'Signing you in…': 'Kirilmoqda…', 'Bringing your words to this device.': 'Soʻzlaringiz shu qurilmaga olib kelinmoqda.',
