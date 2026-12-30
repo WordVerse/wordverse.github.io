@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="WordVerse: free English vocabulary for Uzbek learners. Search 17,000+ words in English or Uzbek, learn SAT, IELTS and CEFR word lists, speaking and writing phrases, and play vocabulary games. No payments, no premium.">
+<meta name="description" content="WordVerse: free English vocabulary for Uzbek learners. Search any word in English or Uzbek, learn SAT, IELTS and CEFR word lists, speaking and writing phrases, and play vocabulary games. No payments, no premium.">
 <meta name="theme-color" content="#ff6b35">
 <meta property="og:title" content="WordVerse: free English vocabulary">
-<meta property="og:description" content="WordVerse: free English vocabulary for Uzbek learners. Search 17,000+ words in English or Uzbek, learn SAT, IELTS and CEFR word lists, speaking and writing phrases, and play vocabulary games. No payments, no premium.">
+<meta property="og:description" content="WordVerse: free English vocabulary for Uzbek learners. Search any word in English or Uzbek, learn SAT, IELTS and CEFR word lists, speaking and writing phrases, and play vocabulary games. No payments, no premium.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wordverse.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6b35'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='900' font-size='36' text-anchor='middle' fill='%23ffd23f'%3EW%3C/text%3E%3C/svg%3E">
@@ -597,6 +597,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding-block
 .brand { cursor: pointer; }
 .mode-home #homeBtn, .mode-home .range, .mode-home .mastered, .mode-home #quizBtn, .mode-home #fcBtn, .mode-home #search, .mode-home .pager { display: none; }
 .mode-home .ico-set, .mode-set .ico-home { display: none; }
+.mode-page #homeBtn { display: inline-flex; } .mode-page .cover, .mode-page .lang-float { display: none; }
 main.view-in { animation: viewIn .55s var(--ease-out); }
 @keyframes viewIn { from { opacity: 0; transform: translateY(18px); } }
 .cover.alt .title .ch { animation-name: drop2; }
@@ -2561,10 +2562,10 @@ main, .cover-bottom, .bar .wrap, .gm-stage, .dx-panel, .ns-panel { transition: o
 body.lang-fade main, body.lang-fade .cover-bottom, body.lang-fade .bar .wrap, body.lang-fade .gm-stage, body.lang-fade .dx-panel, body.lang-fade .ns-panel { opacity: .25; }
 
 /* ---- panels have their own colours, so they look right in light and dark mode ---- */
-.dx, .ns, .lib, .acc, .dx-launch { --p-bg: #ffffff; --p-ink: #22223b; --p-muted: #676b82; --p-field: #f2f1f8; --p-line: rgba(34, 34, 59, .13); --p-soft: #f7f6fc; --p-shadow: rgba(34, 34, 59, .1); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dx, :root:not([data-theme="light"]) .ns, :root:not([data-theme="light"]) .lib, :root:not([data-theme="light"]) .acc {
+.dx, .ns, .lib, .acc, .dx-launch, .mv-card, .ar-pop, .ar-words { --p-bg: #ffffff; --p-ink: #22223b; --p-muted: #676b82; --p-field: #f2f1f8; --p-line: rgba(34, 34, 59, .13); --p-soft: #f7f6fc; --p-shadow: rgba(34, 34, 59, .1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dx, :root:not([data-theme="light"]) .ns, :root:not([data-theme="light"]) .acc {
   --p-bg: #1e1e31; --p-ink: #ededf7; --p-muted: #a9abc2; --p-field: #2a2a42; --p-line: rgba(255, 255, 255, .13); --p-soft: #24243a; --p-shadow: rgba(0, 0, 0, .35); } }
-:root[data-theme="dark"] .dx, :root[data-theme="dark"] .ns, :root[data-theme="dark"] .lib, :root[data-theme="dark"] .acc { --p-bg: #1e1e31; --p-ink: #ededf7; --p-muted: #a9abc2; --p-field: #2a2a42; --p-line: rgba(255, 255, 255, .13); --p-soft: #24243a; --p-shadow: rgba(0, 0, 0, .35); }
+:root[data-theme="dark"] .dx, :root[data-theme="dark"] .ns, :root[data-theme="dark"] .acc { --p-bg: #1e1e31; --p-ink: #ededf7; --p-muted: #a9abc2; --p-field: #2a2a42; --p-line: rgba(255, 255, 255, .13); --p-soft: #24243a; --p-shadow: rgba(0, 0, 0, .35); }
 .dx-panel, .ns-panel { background: var(--p-bg); color: var(--p-ink); }
 /* the search bar on the cover */
 .dx-launch { gap: 12px; padding: 0 7px 0 7px; height: 60px; color: #4a4e66; font-weight: 600;
@@ -2645,6 +2646,47 @@ body.lang-fade main, body.lang-fade .cover-bottom, body.lang-fade .bar .wrap, bo
 .hl-go { margin-top: auto; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--lc); }
 @keyframes hlIn { from { opacity: 0; transform: translateY(18px); } }
 @media (max-width: 720px) { .hl-steps { grid-template-columns: 1fr; } .hl-card { min-height: 0; } }
+/* the pages: Word library, Guess from the motion, Practice reading. White and bright like the sets, also when the home page is dark */
+.mode-page main, .mode-page footer { --card: #ffffff; --ink: var(--sk-ink); --muted: #676c7a; --shadow: rgba(46, 38, 84, .1); --line: rgba(46, 38, 84, .14); color-scheme: light; }
+.page { padding: 0 0 60px; min-height: calc(100vh - 120px); color: var(--ink); -webkit-mask-image: linear-gradient(#000 calc(100% - 60px), transparent); mask-image: linear-gradient(#000 calc(100% - 60px), transparent); background: radial-gradient(circle at 4% 140px, rgba(255, 190, 214, .38), transparent 300px), radial-gradient(circle at 97% 90px, rgba(178, 214, 255, .42), transparent 340px), radial-gradient(circle at 88% 760px, rgba(255, 226, 160, .36), transparent 320px), radial-gradient(circle at 3% 900px, rgba(178, 236, 210, .4), transparent 320px); }
+.pg-hero { padding-top: 34px; text-align: center; } .pg-title { margin: 0; font: 800 clamp(26px, 4vw, 38px)/1.15 "Noto Serif", "DejaVu Serif", Georgia, serif; color: var(--ink); animation: rise .6s var(--ease-out) both; }
+.pg-arc { position: relative; width: min(400px, 78vw); aspect-ratio: 2.1 / 1; margin: 30px auto 0; } .pg-arc i { position: absolute; width: clamp(10px, 2.6vw, 15px); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; animation: dotIn .5s ease both; animation-delay: calc(.15s + var(--k) * 32ms); }
+.pg-ico { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: clamp(76px, 19vw, 112px); line-height: 1.1; animation: rise .7s var(--ease-out) .25s both, pgFloat 4.5s ease-in-out 1.2s infinite; } @keyframes pgFloat { 50% { translate: 0 -7px; } }
+.pg-sub { margin: 18px auto 0; color: var(--muted); font-size: 16px; line-height: 1.5; max-width: 560px; }
+.page .hl { padding-top: 28px; } .page .hl-head { display: none; } .page .hl-head + .hl-grid { margin-top: 0; }
+.page .hl-card { color: var(--ink); background: linear-gradient(160deg, color-mix(in srgb, var(--lc) 20%, #fff), #fff 58%); border-top: 6px solid var(--lc); box-shadow: 0 1px 2px rgba(46, 38, 84, .06), 0 12px 30px rgba(46, 38, 84, .1); } .page .hl-card:hover { box-shadow: 0 1px 2px rgba(46, 38, 84, .06), 0 20px 40px color-mix(in srgb, var(--lc) 26%, transparent); }
+.page .hl-card::after { background: color-mix(in srgb, var(--lc) 13%, transparent); } .page .hl-ico { background: color-mix(in srgb, var(--lc) 22%, #fff); } .page .hl-card b { color: color-mix(in srgb, var(--lc) 74%, #17131f); } .page .hl-card small { color: #5b6070; opacity: 1; }
+.page .hl-sample i { background: color-mix(in srgb, var(--lc) 15%, #fff); color: color-mix(in srgb, var(--lc) 70%, #17131f); } .page .hl-go { background: var(--lc); background: color-mix(in srgb, var(--lc) 88%, #000); color: #fff; }
+body:is([data-skin="spectrum"], [data-skin="garden"], [data-skin="lagoon"], [data-skin="meadow"], [data-skin="sheet"]):not([data-dark]) :is(.pager, .totop) { --card: #ffffff; --ink: #25282f; --shadow: rgba(46, 38, 84, .18); }
+body:not(.mode-home) .dx-launch { margin-inline: auto; }
+.mv-tabs { display: flex; gap: 8px; margin: 26px 0 0; padding: 4px 2px 8px; overflow-x: auto; justify-content: safe center; scrollbar-width: none; } .mv-tabs::-webkit-scrollbar { display: none; }
+.mv-tabs button { flex: none; width: 44px; height: 44px; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--ink) 16%, transparent); background: var(--card); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; transition: transform .3s var(--ease-out), background-color .3s; } .mv-tabs button:hover { transform: translateY(-2px); } .mv-tabs button { color: color-mix(in srgb, var(--c) 72%, #17131f); border-color: color-mix(in srgb, var(--c) 38%, #fff); background: color-mix(in srgb, var(--c) 9%, #fff); } .mv-tabs [aria-selected="true"] { background: color-mix(in srgb, var(--c) 90%, #000); border-color: transparent; color: #fff; }
+.mv-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 2px 0; } .mv-count { font-size: 15px; color: var(--ink); }
+.mv-all, .mv-next, .ar-back { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); background: var(--card); color: var(--ink); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: transform .3s var(--ease-out); } .mv-all:hover, .mv-next:hover, .ar-back:hover { transform: translateY(-2px); }
+.mv-next { display: block; margin: 26px auto 8px; padding: 0 28px; border: 0; background: var(--sk-ink); color: #fff; font-size: 15.5px; }
+.mv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 18px; margin-top: 16px; align-items: start; }
+.mv-card { border-radius: 22px; background: var(--card); color: var(--ink); overflow: hidden; border-top: 5px solid var(--c); box-shadow: 0 10px 28px var(--shadow); animation: hlIn .6s var(--ease-out) both; animation-delay: calc(var(--i) * 60ms); }
+.mv-pic { display: block; width: 100%; aspect-ratio: 2 / 1; padding: 0; border: 0; background: #e3f3e4; cursor: pointer; overflow: hidden; } .mv-pic .scn { display: block; width: 100%; height: 100%; } .mv-pic:focus-visible { outline: 3px solid var(--sun); outline-offset: -3px; }
+.mv-info { padding: 14px 16px 16px; } .mv-card:not(.shown) .mv-info { display: flex; align-items: center; gap: 12px; } .mv-q { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 18%, var(--card)); color: color-mix(in srgb, var(--c) 55%, var(--ink)); font-size: 19px; font-weight: 900; } .mv-hint { color: var(--muted); font-size: 15px; font-weight: 700; }
+.mv-card.shown .mv-info { background: linear-gradient(color-mix(in srgb, var(--c) 9%, #fff), #fff 70%); } .mv-card .mv-w { color: color-mix(in srgb, var(--c) 74%, #17131f); }
+.mv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; } .mv-w { font-size: 19px; font-weight: 900; } .mv-top .dx-ipa { color: var(--muted); font-size: 14px; margin: 0; } .mv-en { margin: 9px 0 0; font-size: 15.5px; line-height: 1.45; } .mv-uz { margin: 4px 0 0; font-size: 15px; font-weight: 700; color: color-mix(in srgb, var(--c, #14b8a6) 60%, var(--ink)); } .mv-info .dx-adder { margin-top: 12px; }
+.ar-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; } .ar-tabs button { min-width: 64px; height: 44px; padding: 0 20px; border-radius: 999px; font: 800 15px/1 var(--font); color: color-mix(in srgb, var(--c) 72%, #17131f); border: 1.5px solid color-mix(in srgb, var(--c) 38%, #fff); background: color-mix(in srgb, var(--c) 9%, #fff); cursor: pointer; transition: background-color .25s, color .25s; } .ar-tabs [aria-pressed="true"] { background: color-mix(in srgb, var(--c) 90%, #000); border-color: transparent; color: #fff; } .ar-tabs button:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; } .ar-card[hidden] { display: none; }
+.ar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; margin-top: 22px; }
+.ar-card b { color: color-mix(in srgb, var(--c) 74%, #17131f); } .ar-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px; border: 0; border-top: 6px solid var(--c); border-radius: 22px; background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: 0 10px 28px var(--shadow); animation: hlIn .6s var(--ease-out) both; animation-delay: calc(var(--i) * 80ms); transition: transform .4s var(--ease-out); } .ar-card:hover { transform: translateY(-5px); } .ar-card:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.ar-card b { font-family: "Noto Serif", Georgia, serif; font-size: 21px; line-height: 1.25; } .ar-lead { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: 15px; line-height: 1.5; } .ar-card small { color: var(--muted); font-size: 13.5px; font-weight: 700; }
+.ar-top { display: flex; gap: 8px; } .ar-top i { font-style: normal; font-size: 12.5px; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: color-mix(in srgb, var(--c, #ff6b35) 18%, var(--card)); color: color-mix(in srgb, var(--c, #ff6b35) 55%, var(--ink)); }
+.ar-text { margin: 18px 0 0; padding: clamp(20px, 4vw, 44px); border-radius: 28px; background: var(--card); color: var(--ink); box-shadow: 0 10px 34px var(--shadow); font-family: "Noto Serif", Georgia, serif; font-size: clamp(18px, 2vw, 20px); line-height: 1.75; } .ar-text h1 { margin: 14px 0 0; font-size: clamp(27px, 4.4vw, 40px); line-height: 1.15; } .ar-text .ar-top { font-family: "Noto Sans", sans-serif; } .ar-by { margin: 8px 0 0; font: 700 14px "Noto Sans", sans-serif; color: var(--muted); } .ar-text > p:not(.ar-by) { margin: 20px 0 0; max-width: 68ch; }
+.aw { cursor: pointer; border-radius: 4px; padding: 0 2px; margin: 0 -2px; transition: background-color .2s; } .aw:hover { background-color: rgba(124, 92, 224, .14); }
+.aw.key { font-weight: 700; color: color-mix(in srgb, var(--c) 78%, #17131f); background: linear-gradient(color-mix(in srgb, var(--c) 27%, transparent), color-mix(in srgb, var(--c) 27%, transparent)) no-repeat 0 90% / 0% 40%; transition: background-size .8s var(--ease-out) var(--d, 0ms); }
+.ar-text.lit .aw.key { background-size: 100% 40%; } .ar-text .aw.key:hover, .ar-text .aw.key.on { background-size: 100% 100%; transition-delay: 0ms; } .aw.on:not(.key) { background: #ffe08a; }
+.ar-text.plain .aw.key { font-weight: inherit; color: inherit; background: none; } .ar-text.plain .aw.key.on { background: #ffe08a; }
+.ar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 26px; } .ar-row .pr-toggle { position: static; margin: 0; } .ar-words .dx-item { border-left: 0; box-shadow: none; background: linear-gradient(var(--c), var(--c)) no-repeat 0 50% / 5px 58%; } .ar-words .dx-w { color: color-mix(in srgb, var(--c) 78%, #17131f); }
+.ar-box { margin: 26px 0 0; } .ar-box h2 { margin: 0 0 12px; font-size: 21px; font-weight: 900; color: var(--ink); }
+.ar-pop { position: absolute; z-index: 60; width: min(360px, calc(100vw - 24px)); max-height: 60vh; overflow: auto; padding: 16px 18px; border-radius: 20px; box-shadow: 0 18px 50px rgba(0,0,0,.35); animation: hlIn .25s var(--ease-out) both; } .ar-ph { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; } .ar-ph small { color: var(--p-muted, var(--muted)); font-size: 14px; }
+.ar-pop, .ar-words, .mv-card { background: var(--p-bg); color: var(--p-ink); } .ar-words { border-radius: 20px; padding: 8px; box-shadow: 0 10px 28px var(--shadow); }
+.dx-note { margin: 4px 6px 12px; padding: 11px 15px; border-radius: 14px; background: color-mix(in srgb, #14b8a6 14%, var(--p-bg)); font-size: 14.5px; font-weight: 700; } .dx-sense { margin-top: 16px; padding-top: 14px; border-top: 2px dashed color-mix(in srgb, currentColor 18%, transparent); } .dx-sense > .dx-body { padding: 0; } .dx-sh { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; } .dx-sh b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #ff6b35; color: #fff; font-size: 13.5px; }
+.ar-pop .dx-body, .dx-sense .dx-body { opacity: 1; transform: none; } .ar-pop .dx-body { padding: 10px 0 0; }
+@media (prefers-reduced-motion: reduce) { .pg-title, .pg-arc i, .pg-ico { animation: none; } .aw.key { transition: none; } .mv-pic * { animation: none !important; } .mv-card, .ar-card, .ar-pop { animation: none; } }
 /* the library window */
 .lib { position: fixed; inset: 0; z-index: 235; display: grid; place-items: end center; background: rgba(20, 20, 34, .5); animation: dxFade .35s ease both; }
 .lib[hidden] { display: none; }
@@ -2671,7 +2713,7 @@ body.lang-fade main, body.lang-fade .cover-bottom, body.lang-fade .bar .wrap, bo
 .lib-chead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 6px 8px; padding: 12px 14px; border-radius: 18px; background: color-mix(in srgb, var(--lc) 8%, var(--p-bg)); }
 .lib-chead h3 { margin: 0; font-size: 14px; font-weight: 800; color: color-mix(in srgb, var(--lc) 75%, var(--p-ink)); }
 .lib-chead .dx-add { margin-top: 0; }
-.lib-chead .dx-go, .lib-chead .dx-other { height: 38px; font-size: 13.5px; }
+.lib-chead .dx-go, .lib-chead .dx-other { height: auto; min-height: 38px; padding-block: 8px; line-height: 1.25; font-size: 13.5px; }
 .lib-chead .dx-adder { min-width: 0; }
 .lib-more { display: block; margin: 18px auto 6px; height: 46px; padding: 0 24px; border-radius: 999px; border: 2px solid var(--lc); background: var(--p-bg); color: color-mix(in srgb, var(--lc) 85%, var(--p-ink)); font: inherit; font-weight: 800; cursor: pointer; transition: background .25s, color .25s; }
 .lib-more:hover { background: var(--lc); color: #fff; }
@@ -3257,7 +3299,7 @@ body.lang-fade .bar .wrap > :not(.lang-btn), body.lang-fade .cover-bottom, body.
       <span class="spark" style="right:22%;top:-30px" aria-hidden="true">+</span>
       <span class="spark" style="right:38%;top:10px;color:var(--sun);animation-delay:-2s" aria-hidden="true">+</span>
       <span class="tri" style="--c:var(--teal);right:6%;top:30px" aria-hidden="true"></span>
-      <span class="tri" style="--c:#d4b13a;right:30%;bottom:20px;animation-delay:-3s" aria-hidden="true"></span>
+      <span class="tri" style="--c:#d4b13a;right:7%;bottom:20px;animation-delay:-3s" aria-hidden="true"></span>
       <span class="dot" style="--c:var(--teal);right:25%;top:90px;animation-delay:-1s" aria-hidden="true"></span>
       <span class="dot" style="--c:var(--lilac);right:10%;top:150px;animation-delay:-4s" aria-hidden="true"></span>
       <h1 class="title" aria-label="WordVerse"><span class="l1" data-split>Word</span><span class="l2" data-split>Verse</span></h1>
@@ -3286,6 +3328,15 @@ body.lang-fade .bar .wrap > :not(.lang-btn), body.lang-fade .cover-bottom, body.
           <svg class="ico-set" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
           <span id="coverAltTxt">Browse sets</span>
           <svg class="ico-home" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="start ghost" id="coverLib" type="button" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16M14 4.500l5 15"/><path d="M2 20h20"/></svg>
+          <span>Word library</span></button>
+        <button class="start ghost" id="coverGuess" type="button" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/></svg>
+          <span>Guess from the motion</span></button>
+        <button class="start ghost" id="coverArt" type="button" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.500-2-10-.5z"/><path d="M12 6v13.500"/></svg>
+          <span>Practice reading</span></button>
       </div>
     </div>
    </div>
@@ -3914,9 +3965,10 @@ function groupPages(words) {
 
 /* ---- render one set ---- */
 let mode = 'home', setsLoaded = false, pendingSet = null;
+let pageKey = '';   // which page is open: library, motion, reading, reading-<article>
 function setMode(m) {
-  mode = m; document.body.classList.toggle('mode-home', m === 'home'); document.body.classList.toggle('mode-set', m === 'set');
-  $('#setsLbl').textContent = m === 'home' ? 'Add words' : setName(cur);
+  mode = m; document.body.classList.toggle('mode-home', m !== 'set'); document.body.classList.toggle('mode-page', m === 'page'); ['#coverLib', '#coverGuess', '#coverArt'].forEach(q => { $(q).hidden = m !== 'home'; }); document.body.classList.toggle('mode-set', m === 'set');
+  $('#setsLbl').textContent = m === 'set' ? setName(cur) : 'Add words'; if (m !== 'page') pageKey = '';
 }
 function renderSet(set, opts = {}) {
   cur = set; lsSet('vocab-notebook-current', set.id);
@@ -4171,8 +4223,6 @@ function renderHome(opts = {}) {
   if (fc) closeFlash();
   if (io) io.disconnect();
   main.innerHTML = ''; pager.innerHTML = ''; cards = []; pages = []; active = -1;
-  if (window.startReady) main.appendChild(homeStart());
-  if (window.libReady) main.appendChild(homeLibrary());   // the library code loads later in the page; the first home screen gets it below
   const sets = allSets(), total = sets.reduce((a, s) => a + setCount(s), 0);
   const doneAll = sets.reduce((a, s) => a + setMastered(s), 0);
   $('#bigSub').textContent = 'WORDS IN YOUR NOTEBOOK';
@@ -4226,27 +4276,7 @@ function renderHome(opts = {}) {
   add.appendChild(el('b', null, 'Add a new set')); add.appendChild(el('small', null, 'Name it, choose meaning, synonym or Uzbek, then add words'));
   add.addEventListener('click', startNewSet);
   grid.appendChild(add); tiles.push(add);
-  const riverSets = sets.filter(x => x.words && x.words.length);
-  if (riverSets.length) {
-    const pool = []; riverSets.forEach(x => x.words.forEach(w => pool.push({ s: x, w })));
-    for (let k = pool.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [pool[k], pool[j]] = [pool[j], pool[k]]; }
-    const river = el('div', 'river'); river.setAttribute('aria-label', 'Your words. Tap one to open it.');
-    [pool.slice(0, 40), pool.slice(40, 80)].forEach((part, ri) => {
-      if (!part.length) return;
-      const row = el('div', 'river-row' + (ri ? ' rev' : '')), track = el('div', 'river-track');
-      track.style.setProperty('--dur', (part.length * 1.6) + 's');
-      const RIVER_COLORS = ['#14b8a6', '#8b5cf6', '#f97316', '#e0475b', '#2563eb', '#16a34a', '#db2777', '#0891b2', '#ca8a04', '#6366f1'];
-      [0, 1].forEach(copy => part.forEach(({ s: st, w }, i) => {
-        const chip = el('button', 'river-chip', w.word); chip.type = 'button';
-        chip.style.setProperty('--c', RIVER_COLORS[(i * 3 + ri * 5) % RIVER_COLORS.length]);
-        if (copy) { chip.tabIndex = -1; chip.setAttribute('aria-hidden', 'true'); }
-        chip.addEventListener('click', () => { jumpTo = { id: st.id, n: w.n }; location.hash = 'set-' + st.id; });
-        track.appendChild(chip);
-      }));
-      row.appendChild(track); river.appendChild(row);
-    });
-    main.appendChild(river);
-  }
+  main.appendChild(wordRiver(sets));
   main.appendChild(sec);
   pages = [];
   const prevShown = shownTiles; shownTiles = new Set(sets.map(x => x.id));
@@ -4273,6 +4303,29 @@ function renderHome(opts = {}) {
   renderMastered(false);
   onScroll();
 }
+// two lines of moving words: the student's own words first; while there are only a few, good words from the dictionary fill the lines
+const RIVER_WORDS = ['curious', 'journey', 'whisper', 'breeze', 'courage', 'gentle', 'harvest', 'wander', 'spark', 'delight', 'resilient', 'ubiquitous', 'meticulous', 'candid', 'serene', 'vivid', 'ambitious', 'sustainable', 'innovation', 'curriculum', 'empathy', 'horizon', 'mountain', 'lantern', 'treasure', 'puzzle', 'thunder', 'butterfly', 'compass', 'galaxy', 'orchard', 'melody', 'break the ice', 'give up', 'look forward to', 'make a decision', 'take a risk', 'heavy rain', 'once in a blue moon', 'piece of cake', 'eloquent', 'diligent', 'nostalgia', 'brave', 'honest', 'generous', 'creative', 'discover', 'imagine', 'inspire', 'achieve', 'balance', 'freedom', 'wisdom', 'adventure', 'harmony'];
+const RIVER_COLORS = ['#14b8a6', '#8b5cf6', '#f97316', '#e0475b', '#2563eb', '#16a34a', '#db2777', '#0891b2', '#ca8a04', '#6366f1'];
+function wordRiver(sets) {
+  const mix = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+  const own = []; sets.forEach(x => (x.words || []).forEach(w => own.push({ s: x, w, t: w.word })));
+  const has = new Set(own.map(o => o.t.toLowerCase())), pool = mix(own).slice(0, 80);
+  if (pool.length < 48) { mix(RIVER_WORDS.filter(t => !has.has(t))).slice(0, 48 - pool.length).forEach(t => pool.push({ t })); mix(pool); }
+  const river = el('div', 'river'), half = Math.ceil(pool.length / 2); river.setAttribute('aria-label', 'Words. Tap one to open it.');
+  [pool.slice(0, half), pool.slice(half)].forEach((part, ri) => {
+    const row = el('div', 'river-row' + (ri ? ' rev' : '')), track = el('div', 'river-track');
+    track.style.setProperty('--dur', (part.length * 2.2) + 's');
+    [0, 1].forEach(copy => part.forEach((o, i) => {
+      const chip = el('button', 'river-chip', o.t); chip.type = 'button';
+      chip.style.setProperty('--c', RIVER_COLORS[(i * 3 + ri * 5) % RIVER_COLORS.length]);
+      if (copy) { chip.tabIndex = -1; chip.setAttribute('aria-hidden', 'true'); }
+      chip.addEventListener('click', () => { if (o.s) { jumpTo = { id: o.s.id, n: o.w.n }; location.hash = 'set-' + o.s.id; } else openDx(o.t); });
+      track.appendChild(chip);
+    }));
+    row.appendChild(track); river.appendChild(row);
+  });
+  return river;
+}
 function goHome() { if (location.hash === '#home' || location.hash === '') renderHome(); else location.hash = 'home'; }
 function route() {
   const h = decodeURIComponent(location.hash.replace(/^#/, ''));
@@ -4281,6 +4334,7 @@ function route() {
     if (s) { if (!(mode === 'set' && cur === s)) openSet(s); return; }
     if (!setsLoaded) { pendingSet = id; if (mode !== 'home' || !main.querySelector('.tiles')) renderHome(); return; }
   }
+  if (window.pagesReady && /^(library|motion|reading)(-|$)/.test(h)) { if (!(mode === 'page' && pageKey === h)) openPage(h); return; }
   if (h.startsWith('s') && /^s\d+$/.test(h)) return;      // in-page jump to a section
   if (mode !== 'home' || !main.querySelector('.tiles')) renderHome();
 }
@@ -4353,7 +4407,8 @@ async function speakCloud(say, btn) {
   speakDone(btn);
 }
 // the recordings live on the real website; the name rule must match source/audio/make_audio.py
-const audioOn = () => /^(wordverse\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname);
+const REAL_SITE = /^https?:$/.test(location.protocol) && !/(^|\.)(claude\.ai|anthropic\.com|claudeusercontent\.com|claude\.com|claudemcpcontent\.com)$/.test(location.hostname);
+const audioOn = () => REAL_SITE;
 function audioName(say) {
   let k = say.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   if (k.length > 48) { let h = 2166136261; for (const c of k) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; k = k.slice(0, 40).replace(/-+$/, '') + '-' + h.toString(16); }
@@ -4838,9 +4893,12 @@ function closeSheet() {
 }
 $('#setsBtn').addEventListener('click', () => openSheet(false));
 $('#coverMain').addEventListener('click', () => {
-  if (mode === 'home') openSheet(true);
+  if (mode !== 'set') openSheet(true);
   else { const s0 = $('#s0'); if (s0) s0.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
 });
+$('#coverLib').addEventListener('click', () => { location.hash = 'library'; });
+$('#coverGuess').addEventListener('click', () => { location.hash = 'motion'; });
+$('#coverArt').addEventListener('click', () => { location.hash = 'reading'; });
 $('#coverAlt').addEventListener('click', () => {
   if (mode === 'set') return goHome();
   const last = allSets().find(x => x.id === lsGet('vocab-notebook-current', ''));
@@ -5012,7 +5070,7 @@ function fillSetSelect(keepChoice) {
     const newOpt = el('option', null, forParts ? `A new set: Set ${allSets().length + 1}` : `New set (${today()})`); newOpt.value = '__new'; sel.appendChild(newOpt);
     userSets.slice().reverse().forEach(s => { const o = el('option', null, forParts ? `Part ${(s.parts ? s.parts.length : 1) + 1} of ${setName(s)} (${s.count || 0} words now)` : `${setName(s)} · ${s.count || 0} words · ${s.date || ''}`); o.value = s.id; sel.appendChild(o); });
     // pasting a big list starts a new set unless you pick one; typing adds to the set you have open
-    const def = id === '#pSet' || mode === 'home' ? '__new' : (!cur.builtin ? cur.id : '__new');
+    const def = id === '#pSet' || mode !== 'set' ? '__new' : (!cur.builtin ? cur.id : '__new');
     sel.value = keep && [...sel.options].some(o => o.value === keep) ? keep : def;
   });
 }
@@ -6892,35 +6950,67 @@ Store.init(applySets, status);
 /* ---- word search: the English–Uzbek word list (dict.json), loaded the first time it is needed ---- */
 const DX_GROUPS = { 1: 'Everyday', 2: 'SAT', 4: 'IELTS' };
 const DX_LV = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4, C2: 5 };
-const DX_KIND = { pv: 'Phrasal verb', id: 'Idiom', co: 'Collocation', tw: 'Topic word', nm: 'Another meaning' };
+const DX_KIND = { fm: 'Word form', ph: 'Phrase', pv: 'Phrasal verb', id: 'Idiom', co: 'Collocation', tw: 'Topic word', nm: 'Another meaning' };
 const DX_USE = { S: 'Speaking', W: 'Writing', B: 'Speaking & writing' };
 const dxNorm = (t) => String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[ʻʼ’‘`´]/g, "'").replace(/\s+/g, ' ').trim();
-let DX = null, dxLoading = null, dxGroup = 0, dxTimer = 0, dxOpenItem = null, dxDirty = false, dxLastFocus = null;
+let DX = null, DXW = null, dxNote = '', dxLoading = null, dxGroup = 0, dxTimer = 0, dxOpenItem = null, dxDirty = false, dxLastFocus = null;
 const dxRow = (r) => ({ word: r[0], pos: r[1], lv: r[2], ipa: r[3], en: r[4], syn: r[5], uz: r[6], g: r[7], k: r[8] || '', f: r[9] || 0 });
 function dxData() {
   if (DX) return Promise.resolve(DX);
   if (!dxLoading) dxLoading = fetch('dict.json').then(r => { if (!r.ok) throw new Error('dict'); return r.json(); }).then(rows => {
-    DX = rows.map(r => { const x = dxRow(r); x.w = dxNorm(x.word); x.u = dxNorm(x.uz); x.e = dxNorm(x.en); x.ut = x.u.split(/[,;()/]+|\s+/).filter(Boolean); x.wt = x.w.split(' '); return x; });
+    const by = new Map();   // every word is shown once: a second meaning goes inside the first one (x.more)
+    rows.forEach(r => { const x = dxRow(r); x.w = dxNorm(x.word); x.base = r[10] || ''; const a = by.get(x.w); if (!a) by.set(x.w, x); else { if (a.k === 'nm' && x.k !== 'nm') { x.more = [a, ...(a.more || [])]; a.more = null; by.set(x.w, x); } else (a.more = a.more || []).push(x); } });
+    DX = [...by.values()]; DXW = by;
+    DX.forEach(x => { const all = [x, ...(x.more || [])]; all.forEach(y => { y.g0 = y.g; }); x.g = all.reduce((g, y) => g | y.g, 0); x.f = Math.max(...all.map(y => y.f)); x.u = dxNorm(all.map(y => y.uz).join(', ')); x.e = dxNorm(all.map(y => y.en).join(' ; ')); x.ut = x.u.split(/[,;()/]+|\s+/).filter(Boolean); x.wt = x.w.split(' '); });
     return DX;
   }).catch(e => { dxLoading = null; throw e; });
   return dxLoading;
 }
-// best matches first: the exact word, then words that start with it, then Uzbek meanings, then the rest
+// buffeted -> buffet, studies -> study, bigger -> big: the word a form comes from, if it is in the list
+function dxBase(w) {
+  const x = DXW.get(w); if (x && x.base) return x.base;
+  const out = [], add = (t) => { if (t.length > 1) out.push(t); }, un = (t) => { add(t); add(t + 'e'); if (/([b-df-hj-np-tv-z])\1$/.test(t)) add(t.slice(0, -1)); if (/i$/.test(t)) add(t.slice(0, -1) + 'y'); };
+  if (/'s$|s'$/.test(w)) add(w.replace(/'s$|'$/, ''));
+  if (/ies$/.test(w)) add(w.slice(0, -3) + 'y'); if (/ves$/.test(w)) { add(w.slice(0, -3) + 'f'); add(w.slice(0, -3) + 'fe'); }
+  if (/es$/.test(w)) add(w.slice(0, -2)); if (/[^s]s$/.test(w)) add(w.slice(0, -1));
+  if (/ed$/.test(w)) un(w.slice(0, -2)); if (/ing$/.test(w)) un(w.slice(0, -3)); if (/er$/.test(w)) un(w.slice(0, -2)); if (/est$/.test(w)) un(w.slice(0, -3)); if (/ly$/.test(w)) un(w.slice(0, -2));
+  return out.find(t => DXW.has(t)) || '';
+}
+// how many letters are different (up to 2)
+function dxNear(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9; let p = Array.from({ length: b.length + 1 }, (_, i) => i), pp = null;
+  for (let i = 1; i <= a.length; i++) { const c = [i]; let m = i; for (let j = 1; j <= b.length; j++) { let v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (pp && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, pp[j - 2] + 1); c[j] = v; m = Math.min(m, v); } if (m > 2) return 9; pp = p; p = c; }
+  return p[b.length];
+}
+const DX_SMALL = new Set('a an the to of in on at by for with from is are was were be been and or not his her your my their its it he she they we you i me him them'.split(' '));
+// best matches first: the exact word, the word it comes from, then words that start with it, then Uzbek meanings, then the rest
 function dxSearch(q) {
-  const n = dxNorm(q); if (!n) return [];
-  const out = [];
+  const n = dxNorm(q); dxNote = ''; if (!n) return [];
+  const out = [], base = n.includes(' ') ? n.split(' ').map(t => (DXW.has(t) && !DXW.get(t).base) ? t : dxBase(t) || t).join(' ') : dxBase(n), top = new Map(); const exact = DXW.has(n);
+  if (base && base !== n && DXW.has(base)) { top.set(base, .5); if (!exact || DXW.get(n).k === 'fm') dxNote = ['form', q.trim(), DXW.get(base).word]; }
   for (const x of DX) {
     if (dxGroup && !(x.g & dxGroup)) continue;
     let s = -1;
     if (x.w === n) s = 0;
+    else if (top.has(x.w)) s = top.get(x.w);
     else if (x.w.startsWith(n)) s = 1;
     else if (x.wt.some(t => t.startsWith(n))) s = 2;
-    else if (x.u === n || x.ut.includes(n)) s = 3;
+    else if (x.u.split(/[,;]/).some(t => t.trim() === n)) s = 2.5;   // the whole Uzbek meaning: muhim -> important
+    else if (x.ut.includes(n)) s = 3;
     else if (n.length >= 2 && x.ut.some(t => t.startsWith(n))) s = 4;
     else if (n.length >= 3 && x.w.includes(n)) s = 5;
     else if (n.length >= 4 && (' ' + x.e + ' ').includes(' ' + n)) s = 6;
     if (s >= 0) out.push([s, x]);
   }
+  if (!out.length && n.includes(' ')) {   // a phrase that is not in the list: show its main words
+    const seen = new Set(); n.split(' ').forEach(t => { if (DX_SMALL.has(t)) return; const w = DXW.has(t) && !DXW.get(t).base ? t : dxBase(t) || t; const x = DXW.get(w); if (x && !seen.has(w) && (!dxGroup || x.g & dxGroup)) { seen.add(w); out.push([0, x]); } });
+    if (out.length) { dxNote = ['parts', q.trim()]; return out.map(o => o[1]); }
+  }
+  if (!out.length && n.length > 3 && /^[a-z' -]+$/.test(n)) {   // a small typing mistake
+    const max = n.length > 6 ? 2 : 1; for (const x of DX) { if (dxGroup && !(x.g & dxGroup)) continue; const d = dxNear(n, x.w); if (d <= max) out.push([d, x]); }
+    out.sort((a, b) => a[0] - b[0] || b[1].f - a[1].f); if (out.length) dxNote = ['near', q.trim()]; return out.slice(0, 8).map(o => o[1]);
+  }
+  if (out.length < 4 && !exact && !top.size && n.length > 5 && /^[a-z' -]+$/.test(n)) for (const x of DX) if (!out.some(o => o[1] === x) && dxNear(n, x.w) === 1) { out.push([.8, x]); dxNote = ['near', q.trim()]; }   // beautifull -> beautiful
   out.sort((a, b) => a[0] - b[0] || (a[0] === 1 ? a[1].w.length - b[1].w.length : 0) || b[1].f - a[1].f || a[1].w.localeCompare(b[1].w));
   return out.map(o => o[1]);
 }
@@ -6987,10 +7077,11 @@ function dxRun() {
     return;
   }
   const res = dxSearch(q), shown = res.slice(0, 60);
-  $('#dxMeta').textContent = res.length ? `${res.length.toLocaleString('en-US')} result${res.length === 1 ? '' : 's'}${res.length > 60 ? ' · showing the best 60' : ''}` : '';
+  $('#dxMeta').textContent = res.length > 60 ? 'Showing the best results' : res.length ? `${res.length} result${res.length === 1 ? '' : 's'}` : '';
+  if (dxNote && res.length) { const [k, a, b] = dxNote; list.appendChild(el('p', 'dx-note', k === 'form' ? `“${a}” is a form of “${b}”.` : k === 'near' ? `“${a}” was not found. Did you mean one of these?` : `“${a}” is not in the list yet. Here are its main words.`)); }
   shown.forEach((x, i) => list.appendChild(dxItem(x, i)));
   if (!res.length) list.appendChild(dxMissing(q.trim()));
-  else if (shown[0].w === dxNorm(q) && shown.length === 1) dxToggle(list.firstChild, true);
+  else if (shown[0].w === dxNorm(q) && shown.length === 1) dxToggle($('.dx-item', list), true);
 }
 // one word in a list: a row that opens to show everything about it
 function dxItem(x, i, num) {
@@ -7022,7 +7113,12 @@ function dxToggle(it, quiet) {
   }
 }
 const toWord = (x) => ({ word: x.word, pos: x.pos, ipa: x.ipa ? [x.ipa] : [], en: x.en, uz: x.uz, syn: x.syn });
+// one word can have several meanings: each one gets its own block and its own button
 function dxFill(body, x) {
+  dxFill1(body, x);
+  (x.more || []).forEach((y, i) => { const d = el('div', 'dx-sense'), h = el('div', 'dx-sh'); h.append(el('b', null, String(i + 2)), el('span', 'dx-pos', y.pos)); d.appendChild(h); const b = el('div', 'dx-body'); dxFill1(b, y); d.appendChild(b); body.appendChild(d); });
+}
+function dxFill1(body, x) {
   body.innerHTML = `<div class="dx-ipa"><button type="button" class="dx-say">${ICON_SPEAK}</button><span></span></div><p class="dx-en"></p><p class="dx-uz"><span>UZ</span><b></b></p>${x.syn ? '<div class="dx-syn"></div>' : ''}${x.ex ? `<div class="dx-ex"><p></p><button type="button" class="dx-say sm">${ICON_SPEAK}</button></div>` : ''}<div class="dx-tags"></div>`;
   $('.dx-ipa span', body).textContent = x.ipa; $('.dx-en', body).textContent = x.en; $('.dx-uz b', body).textContent = x.uz;
   const say = $('.dx-say', body); say.setAttribute('aria-label', 'Listen: ' + x.word); say.onclick = () => speak(x.word, say);
@@ -7115,12 +7211,12 @@ function dxMissing(q) {
 }
 
 /* ---- the word library: SAT, IELTS, CEFR, Speaking & Writing topics, Phrasal verbs & Idioms ---- */
-const notPhrases = (x) => x.k !== 'id' && x.k !== 'pv';
+const notPhrases = (x) => x.k !== 'id' && x.k !== 'pv' && x.k !== 'ph' && x.k !== 'fm';
 const LIB = {
   sat: { name: 'SAT vocabulary', icon: '🎯', color: '#e0475b', sub: 'Words from SAT reading and writing, level by level from B1 to C2. Inside each level, common words come first.',
-    pick: (x) => (x.g & 2) && notPhrases(x) && x.k !== 'co', tabs: ['All', 'B1', 'B2', 'C1', 'C2'] },
+    goal: 2, pick: (x) => (x.g & 2) && notPhrases(x) && x.k !== 'co', tabs: ['All', 'B1', 'B2', 'C1', 'C2'] },
   ielts: { name: 'IELTS vocabulary', icon: '🌐', color: '#2563eb', sub: 'Academic words for IELTS Reading, Writing, Listening and Speaking, level by level from B1 to C2. Inside each level, common words come first.',
-    pick: (x) => (x.g & 4) && notPhrases(x) && x.k !== 'co', tabs: ['All', 'B1', 'B2', 'C1', 'C2'] },
+    goal: 4, pick: (x) => (x.g & 4) && notPhrases(x) && x.k !== 'co', tabs: ['All', 'B1', 'B2', 'C1', 'C2'] },
   cefr: { name: 'CEFR levels', icon: '📶', color: '#16a34a', sub: 'Every word sorted by level: A1 is the easiest, C2 the most advanced. Inside each level, common words come first.',
     pick: (x) => notPhrases(x) && x.k !== 'co', tabs: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] },
   topics: { name: 'Topic vocabulary', icon: '📚', color: '#f08a24', sub: 'Pick a topic. Every word has an example showing how to use it in IELTS Speaking or Writing.', file: 'topics.json' },
@@ -7129,7 +7225,7 @@ const LIB = {
   colloc: { name: 'Collocations', icon: '🔗', color: '#0d9488', sub: 'Words that naturally go together, like "make a decision" or "heavy rain". Learn them as one piece: from common to rare.',
     pick: (x) => x.k === 'co', tabs: ['All', 'B1', 'B2', 'C1', 'C2'] },
   phrases: { name: 'Phrasal verbs & idioms', icon: '🧩', color: '#9333ea', sub: 'The expressions native speakers use every day, from the most common to the rarest.',
-    pick: (x) => !notPhrases(x), tabs: ['Phrasal verbs', 'Idioms'], tabPick: { 'Phrasal verbs': (x) => x.k === 'pv', 'Idioms': (x) => x.k === 'id' } },
+    pick: (x) => x.k === 'pv' || x.k === 'id' || x.k === 'ph', tabs: ['Phrasal verbs', 'Idioms'], tabPick: { 'Phrasal verbs': (x) => x.k === 'pv', 'Idioms': (x) => x.k === 'id' || x.k === 'ph' } },
 };
 const LIB_ORDER = ['topics', 'speaking', 'writing', 'sat', 'ielts', 'cefr', 'phrases', 'colloc'];
 const LIB_GROUPS = ['topics', 'speaking', 'writing'];
@@ -7137,7 +7233,7 @@ const LIB_CARD = {
   sat: ['From common to rare, with levels', ['ubiquitous', 'meticulous', 'candid']],
   ielts: ['Academic words, common to rare', ['sustainable', 'urbanization', 'curriculum']],
   cefr: ['A1 to C2, every level', ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']],
-  topics: ['36 topics, over 2,000 words', ['🎓', '💼', '💻', '🌍', '🩺', '🪐']],
+  topics: ['Words for every topic', ['🎓', '💼', '💻', '🌍', '🩺', '🪐']],
   colloc: ['Natural word pairs', ['make a decision', 'heavy rain', 'take a risk']],
   speaking: ['Expressions with sample answers', ['Well,', 'To be honest,', 'Fair enough.']],
   writing: ['Sentence structures for essays', ['In conclusion,', 'Moreover,', 'Admittedly,']],
@@ -7192,6 +7288,11 @@ function libHead(title, sub, color, icon) {
   $('#libIcon').textContent = icon; $('#libTitle').textContent = title; $('#libSub').textContent = sub;
   $('#libBack').hidden = !libTopic;
 }
+// SAT and IELTS lists show the meaning that belongs to that exam, from B1 up ("still": not the easy A1 meaning); null = the word has none
+function goalSense(x, goal) {
+  const all = [x, ...(x.more || [])], y = all.find(z => (z.g0 & goal) && z.lv !== 'A1' && z.lv !== 'A2');
+  return !y || y === x ? y || null : { ...y, w: x.w, f: x.f, g: x.g, more: all.filter(z => z !== y) };
+}
 function libPaint() {
   const L = LIB[libKey], body = $('#libBody'), tabs = $('#libTabs');
   dxOpenItem = null; body.innerHTML = ''; body.scrollTop = 0; tabs.innerHTML = '';
@@ -7206,7 +7307,7 @@ function libPaint() {
       const tp = L.tabPick ? L.tabPick[libTab] : (x) => libTab === 'All' || x.lv === libTab;
       // "All" goes level by level (B1 first, C2 last); inside a level, the most common words come first
       const byLevel = libTab === 'All', lv = (x) => DX_LV[x.lv] ?? 9;
-      const list = DX.filter(x => L.pick(x) && tp(x)).sort((a, b) => (byLevel ? lv(a) - lv(b) : 0) || b.f - a.f || lv(a) - lv(b) || a.w.localeCompare(b.w));
+      const list = (L.goal ? DX.filter(L.pick).map(x => goalSense(x, L.goal)).filter(Boolean) : DX.filter(L.pick)).filter(tp).sort((a, b) => (byLevel ? lv(a) - lv(b) : 0) || b.f - a.f || lv(a) - lv(b) || a.w.localeCompare(b.w));
       body.innerHTML = ''; libChunk(list, 0);
     }
   }).catch(() => { body.innerHTML = ''; body.appendChild(el('p', 'lib-loading', 'The word list could not be loaded. Check your connection and try again.')); });
@@ -7216,7 +7317,7 @@ function libChunk(list, from, offset = 0) {
   const body = $('#libBody'), part = list.slice(from, from + 25);
   const box = el('div', 'lib-chunk');
   const head = el('div', 'lib-chead');
-  head.appendChild(el('h3', null, `Words ${from + 1}–${from + part.length} of ${list.length.toLocaleString('en-US')}`));
+  head.appendChild(el('h3', null, `Words ${from + 1}–${from + part.length}`));
   head.appendChild(dxAdder(() => part.map(toWord), true));
   box.appendChild(head);
   part.forEach((x, i) => box.appendChild(dxItem(x, i, offset + from + i + 1)));
@@ -7240,7 +7341,7 @@ function libGroups() {
       const c = el('button', 'tp-card'); c.type = 'button'; c.style.setProperty('--tc', t.color); c.style.setProperty('--i', i);
       c.innerHTML = `<span class="tp-ico" aria-hidden="true">${t.icon}</span><b></b><small></small><em></em>`;
       $('b', c).textContent = t.name; $('small', c).textContent = t.intro;
-      $('em', c).textContent = `${t.items.length + (t.more ? t.more.length : 0)} ${key === 'topics' ? 'words' : key === 'speaking' ? 'expressions' : 'structures'}`;
+      $('em', c).textContent = 'Open →';
       c.onclick = () => { Sound.play('card'); libTopic = t; libPaint(); };
       grid.appendChild(c);
     });
@@ -7253,7 +7354,7 @@ function libGroupView() {
   $('#libPanel').style.setProperty('--lc', t.color);
   if (libKey === 'topics') {
     const head = el('div', 'lib-chead');
-    head.appendChild(el('h3', null, `${t.items.length} words and phrases · tap one to see an example`));
+    head.appendChild(el('h3', null, 'Tap a word to see an example'));
     head.appendChild(dxAdder(() => t.items.map(toWord), true));
     body.appendChild(head);
     t.items.forEach((x, i) => body.appendChild(dxItem(x, i, i + 1)));
@@ -7267,7 +7368,7 @@ function libGroupView() {
   const speaking = libKey === 'speaking';
   const words = t.items.map(r => speaking ? { word: r[0], pos: 'phrase', ipa: [], en: r[2], uz: r[3], syn: '' } : { word: r[0], pos: 'structure', ipa: [], en: r[2], uz: '', syn: '' });
   const head = el('div', 'lib-chead');
-  head.appendChild(el('h3', null, speaking ? `${t.items.length} expressions · listen, read the answer, then add them to your set` : `${t.items.length} sentence structures · fill the [blanks] with your own ideas`));
+  head.appendChild(el('h3', null, speaking ? 'Listen, read the answer, then add them to your set' : 'Fill the [blanks] with your own ideas'));
   head.appendChild(dxAdder(() => words, true));
   body.appendChild(head);
   t.items.forEach((r, i) => body.appendChild(speaking ? sxCard(r, i, words[i]) : wxCard(r, i, words[i])));
@@ -7313,7 +7414,118 @@ function wxCard(r, i, word) {
   return c;
 }
 window.libReady = true;
-if (mode === 'home' && !main.querySelector('.hl')) main.prepend(homeLibrary());
+/* ---- pages: Word library, Guess from the motion, Practice reading. The address keeps the page: #library, #motion, #reading ---- */
+// each page is painted like a set: a white, bright look with a mixture of colours (h = where its rainbow starts)
+const PAGE_LOOK = {
+  library: { title: 'Word library', bg: '#faf8ff', ink: '#2b2745', acc: '#7c5ce0', art: 'meadow', h: 338, cols: ['#e8588a', '#f08a24', '#2fae6d', '#2f8fe0', '#8b5cf6'] },
+  motion: { title: 'Guess from the motion', bg: '#f3fbf8', ink: '#1f3a36', acc: '#12a594', art: 'meadow', h: 165, cols: ['#12a594', '#2f8fe0', '#8b5cf6', '#e8588a', '#f0a024'] },
+  reading: { title: 'Practice reading', bg: '#fff9f3', ink: '#40291f', acc: '#ef6c2f', art: 'meadow', h: 18, cols: ['#ef6c2f', '#e0a021', '#2fae6d', '#2f8fe0', '#d6458b'] },
+};
+const WORD_COLS = ['#e0457b', '#2f80d8', '#2a9d57', '#e07b1a', '#7b4fd0', '#0f9aa8', '#c98a00', '#c2417f', '#4666e5', '#5c9a1f'];   // colours for marked words
+function pageHead(key, icon, sub) {   // no totals anywhere on the website (owner's wish)
+  const L = PAGE_LOOK[key], w = el('div', 'wrap pg-hero'); w.appendChild(el('h1', 'pg-title', L.title));
+  const arc = el('div', 'pg-arc'), n = 25; for (let i = 0; i < n; i++) { const a = Math.PI - (i / (n - 1)) * Math.PI, d = el('i'); d.style.cssText = `left:${(50 + 50 * Math.cos(a)).toFixed(2)}%;top:${(100 - 100 * Math.sin(a)).toFixed(2)}%;background:hsl(${(L.h + i * 13) % 360} 68% 60%);--k:${i}`; arc.appendChild(d); }
+  const c = el('div', 'pg-ico', icon); c.setAttribute('aria-hidden', 'true'); arc.appendChild(c); w.appendChild(arc); if (sub) w.appendChild(el('p', 'pg-sub', sub)); return w;
+}
+function openPage(key) {
+  const look = PAGE_LOOK[key.split('-')[0]] || PAGE_LOOK.library; applySkin('sheet', { look });
+  const again = mode === 'page' && pageKey === key; if (fc) closeFlash(); if (io) io.disconnect(); if (window.__mvIO) window.__mvIO.disconnect();
+  setMode('page'); pageKey = key; main.innerHTML = ''; pager.innerHTML = ''; cards = []; pages = []; active = -1; $('#foot').textContent = 'WordVerse';
+  const sec = el('section', 'section page'); main.appendChild(sec);
+  if (key.startsWith('library')) pageLibrary(sec); else if (key.startsWith('motion')) pageMotion(sec); else pageReading(sec, key.slice(8));
+  if (!again) { curtain(skin.wipe); scrollTo({ top: 0, behavior: 'auto' }); }
+  main.style.setProperty('--spec', `linear-gradient(90deg, ${look.cols.join(', ')})`); onScroll();
+}
+function pageLibrary(sec) {
+  sec.appendChild(pageHead('library', '📚', 'Ready-made word lists for every goal. Open one, tap a word, and add it to your set.'));
+  sec.appendChild(homeLibrary()); if (window.startReady) sec.appendChild(homeStart());
+}
+/* moving pictures: see the motion, say the word, tap to check */
+let mvData = null, mvPart = 0;
+const mvLoad = () => mvData ? Promise.resolve(mvData) : loadScript('motion.js').then(() => { mvData = window.WV_MOTION; if (!mvData) throw new Error('motion'); return mvData; });
+function pageMotion(sec) {
+  sec.appendChild(pageHead('motion', '🎬', 'Every picture shows the meaning of one word. Say the word, then tap the picture to check.'));
+  const wrap = el('div', 'wrap'); sec.appendChild(wrap); wrap.appendChild(el('p', 'lib-loading', 'Loading…'));
+  mvLoad().then(M => { if (!wrap.isConnected) return; wrap.innerHTML = '';
+    const tabs = el('div', 'mv-tabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Parts');
+    M.parts.forEach((t, i) => { const b = el('button', null, String(i + 1)); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', 'Part ' + (i + 1)); b.style.setProperty('--c', WORD_COLS[i % WORD_COLS.length]); b.onclick = () => { mvPart = i; Sound.play('flip'); paint(); }; tabs.appendChild(b); });
+    const bar = el('div', 'mv-bar'), cnt = el('b', 'mv-count'), all = el('button', 'mv-all'); all.type = 'button'; bar.append(cnt, all); const grid = el('div', 'mv-grid'), next = el('button', 'mv-next', 'Next part'); next.type = 'button';
+    next.onclick = () => { mvPart = (mvPart + 1) % M.parts.length; Sound.play('card'); paint(); tabs.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); };
+    wrap.append(tabs, bar, grid, next);
+    const paint = () => {
+      [...tabs.children].forEach((b, i) => b.setAttribute('aria-selected', i === mvPart)); tabs.children[mvPart].scrollIntoView({ inline: 'center', block: 'nearest' });
+      const list = M.words.filter(w => w[6] === mvPart + 1); grid.innerHTML = ''; if (window.__mvIO) window.__mvIO.disconnect();
+      const count = () => { const n = grid.querySelectorAll('.mv-card.shown').length; cnt.textContent = `${n} of ${list.length} words open`; all.textContent = n === list.length ? 'Hide all words' : 'Show all words'; };
+      window.__mvIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { e.target.innerHTML = e.isIntersecting ? M.art(e.target.dataset.sc) : ''; }), { rootMargin: '80px 0px' }) : null;
+      list.forEach((w, i) => { const c = el('article', 'mv-card'); c.style.setProperty('--i', i % 9); c.style.setProperty('--c', WORD_COLS[(i * 3 + mvPart) % WORD_COLS.length]);
+        const b = el('button', 'mv-pic'); b.type = 'button'; b.dataset.sc = w[0]; b.setAttribute('aria-label', 'Moving picture ' + (i + 1) + '. Tap to see the word'); const info = el('div', 'mv-info'); c.append(b, info); grid.appendChild(c);
+        const draw = () => { const on = c.classList.contains('shown'); info.innerHTML = '';
+          if (!on) { info.append(el('span', 'mv-q', '?'), el('span', 'mv-hint', 'Which word is it?')); return; }
+          const top = el('div', 'mv-top'), say = el('button', 'dx-say'); say.type = 'button'; say.innerHTML = ICON_SPEAK; say.setAttribute('aria-label', 'Listen: ' + w[1]); say.onclick = () => speak(w[1], say);
+          top.append(say, el('b', 'mv-w', w[1]), el('span', 'dx-ipa', w[3])); info.append(top, el('p', 'mv-en', w[4]), el('p', 'mv-uz', w[5])); info.appendChild(dxAdder(() => ({ word: w[1], pos: w[2], ipa: w[3] ? [w[3]] : [], en: w[4], uz: w[5], syn: '' }))); };
+        c._set = (on) => { c.classList.toggle('shown', on); draw(); }; draw();
+        b.onclick = () => { c._set(!c.classList.contains('shown')); Sound.play(c.classList.contains('shown') ? 'reveal' : 'flip'); count(); };
+        if (window.__mvIO) window.__mvIO.observe(b); else b.innerHTML = M.art(w[0]); });
+      all.onclick = () => { const on = !!grid.querySelector('.mv-card:not(.shown)'); grid.querySelectorAll('.mv-card').forEach(c => c._set(on)); Sound.play('flip'); count(); }; count();
+    };
+    paint();
+  }).catch(() => { wrap.innerHTML = ''; wrap.appendChild(el('p', 'lib-loading', 'The pictures could not be loaded. Check your connection and try again.')); });
+}
+/* articles: tap any word to see what it means */
+let ARTS = null, arLevel = 'All';
+const artLoad = () => ARTS ? Promise.resolve(ARTS) : fetch('articles.json').then(r => { if (!r.ok) throw new Error('articles'); return r.json(); }).then(a => (ARTS = a));
+function pageReading(sec, id) {
+  const wrap = el('div', 'wrap'); const load = el('p', 'lib-loading', 'Loading…'); wrap.appendChild(load);
+  sec.appendChild(wrap);
+  artLoad().then(A => { if (!wrap.isConnected) return; if (!id) wrap.before(pageHead('reading', '📖', 'Read an article. Tap any word to see its meaning, hear it and save it.')); load.remove(); const one = id && A.find(a => a.id === id);
+    if (id && !one) { location.hash = 'reading'; return; }
+    if (one) { readArticle(wrap, one, A); return; }
+    if (!A.length) { wrap.appendChild(el('p', 'lib-loading', 'The first articles are coming soon.')); return; }
+    const lvs = ['All', ...new Set(A.map(a => a.level).filter(Boolean))], tabs = el('div', 'ar-tabs'), grid = el('div', 'ar-grid'); wrap.append(tabs, grid); if (!lvs.includes(arLevel)) arLevel = 'All';
+    const show = () => { [...tabs.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.l === arLevel)); [...grid.children].forEach(c => { c.hidden = arLevel !== 'All' && c.dataset.l !== arLevel; }); };
+    lvs.forEach((l, i) => { const b = el('button', null, l); b.type = 'button'; b.dataset.l = l; b.style.setProperty('--c', ['#7b4fd0', '#2a9d57', '#2f80d8', '#e0457b', '#e07b1a'][i % 5]); b.onclick = () => { if (arLevel === l) return; arLevel = l; Sound.play('flip'); show(); }; tabs.appendChild(b); });
+    A.forEach((a, i) => { const c = el('button', 'ar-card'); c.type = 'button'; c.style.setProperty('--c', WORD_COLS[(i * 3 + 3) % WORD_COLS.length]); c.style.setProperty('--i', i); const n = a.paras.join(' ').split(/\s+/).length;
+      const top = el('span', 'ar-top'); if (a.topic) top.appendChild(el('i', null, a.topic)); if (a.level) top.appendChild(el('i', null, a.level)); c.append(top, el('b', null, a.title), el('span', 'ar-lead', a.paras[0]), el('small', null, `${n} words · ${Math.max(1, Math.round(n / 160))} min`)); c.onclick = () => { Sound.play('card'); location.hash = 'reading-' + a.id; }; c.dataset.l = a.level; grid.appendChild(c); }); show();
+  }).catch(() => { load.textContent = 'The articles could not be loaded. Check your connection and try again.'; });
+}
+// a word as it is used in this article: its note comes first, the dictionary's other meanings follow
+let artNow = null;
+function artWord(t) {
+  const N = (artNow && artNow.notes) || {}, base = dxBase(t), x = DXW.has(t) && !(DXW.get(t).k === 'fm' && base) ? DXW.get(t) : DXW.get(base), k = [t, base, t.replace(/'s$/, ''), t.replace(/s$/, '')].find(v => v && Object.hasOwn(N, v)), n = k && N[k];
+  if (!n) return x; const all = x ? [x, ...(x.more || [])] : [];
+  if (typeof n === 'number') { const y = all[n - 1]; return y ? { ...y, w: x.w, more: all.filter(z => z !== y) } : x; }
+  const own = DXW.get(k), name = own ? own.word : x && k === base ? x.word : /^(viking|neanderthal|inca|maya|luddite|wolbachia)$/.test(k) ? k[0].toUpperCase() + k.slice(1) : k;
+  return { word: name, w: k, pos: n[0], ipa: n[1] || (x ? x.ipa : ''), en: n[2], uz: n[3], syn: '', lv: x ? x.lv : artNow.level, g: x ? x.g0 || 0 : 0, k: '', f: 0, more: all.filter(z => z.pos !== n[0]) };
+}
+function readArticle(wrap, a, A) {
+  artNow = a;
+  const back = el('button', 'ar-back', '← All articles'); back.type = 'button'; back.onclick = () => { location.hash = 'reading'; };
+  const tg = el('button', 'pr-toggle'); tg.type = 'button'; tg.setAttribute('aria-pressed', 'true'); tg.innerHTML = '<i aria-hidden="true"></i><span>Highlights</span>'; tg.onclick = () => { const on = tg.getAttribute('aria-pressed') !== 'true'; tg.setAttribute('aria-pressed', on); art.classList.toggle('plain', !on); closePop(); Sound.play('flip'); };
+  const row = el('div', 'ar-row'); row.append(back, tg);
+  const art = el('article', 'ar-text'), meta = el('div', 'ar-top'); if (a.topic) meta.appendChild(el('i', null, a.topic)); if (a.level) meta.appendChild(el('i', null, a.level)); art.append(meta, el('h1', null, a.title)); if (a.by) art.appendChild(el('p', 'ar-by', a.by));
+  const key = new Map(a.words.map((t, i) => [dxNorm(t), WORD_COLS[i % WORD_COLS.length]])), ps = a.paras.map(t => { const p = el('p'); t.split(/(\p{L}[\p{L}'’-]*)/u).forEach((x, i) => { if (i % 2) { const w = el('span', 'aw', x); w.tabIndex = -1; p.appendChild(w); } else if (x) p.appendChild(document.createTextNode(x)); }); art.appendChild(p); return p; });
+  const box = el('div', 'ar-box'), h = el('h2', null, 'Words from this article'), list = el('div', 'ar-words'); box.append(h, list); if (a.words.length) wrap.append(row, art, box); else { tg.remove(); wrap.append(row, art); }
+  dxData().then(() => { let k = 0; art.querySelectorAll('.aw').forEach(w => { const n = dxNorm(w.textContent), c = key.get(n) || key.get(dxBase(n)); if (c) { w.classList.add('key'); w.style.setProperty('--c', c); w.style.setProperty('--d', (k++) * 70 + 'ms'); } });
+    setTimeout(() => art.classList.add('lit'), reduce ? 0 : 350);
+    a.words.forEach((t, i) => { const x = artWord(dxNorm(t)); if (x) { const it = dxItem(x, i); it.style.setProperty('--c', key.get(dxNorm(t))); list.appendChild(it); } }); }).catch(() => {});
+  art.addEventListener('click', ev => { const w = ev.target.closest('.aw'); if (w) wordPop(w); });
+}
+// the small window beside a tapped word
+let popEl = null; const closePop = () => { if (popEl) { popEl.remove(); popEl = null; document.querySelectorAll('.aw.on').forEach(x => x.classList.remove('on')); } };
+function wordPop(w) {
+  const same = w.classList.contains('on'); closePop(); if (same) return; w.classList.add('on'); Sound.play('flip');
+  const t = dxNorm(w.textContent), p = popEl = el('div', 'ar-pop'); p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', w.textContent); p.appendChild(el('p', 'lib-loading', 'Loading…')); document.body.appendChild(p);
+  const put = () => { const r = w.getBoundingClientRect(), W = document.documentElement.clientWidth, H = p.offsetHeight; p.style.left = Math.max(12, Math.min(W - p.offsetWidth - 12, r.left + r.width / 2 - p.offsetWidth / 2)) + scrollX + 'px'; p.style.top = (r.bottom + H + 14 < innerHeight || r.top < H + 90 ? r.bottom + 10 : r.top - H - 10) + scrollY + 'px'; }; put();
+  dxData().then(() => { if (popEl !== p) return; p.innerHTML = ''; const x = artWord(t);
+    if (!x) { p.appendChild(el('b', 'mv-w', w.textContent)); p.appendChild(el('p', 'mv-none', 'This word is not in our list yet.')); put(); return; }
+    const head = el('div', 'ar-ph'); head.append(el('b', 'mv-w', x.word), el('span', 'dx-pos', x.pos)); if (x.w !== t) head.appendChild(el('small', null, w.textContent)); const b = el('div', 'dx-body'); dxFill(b, x); p.append(head, b); put(); }).catch(() => { p.textContent = 'The word list could not be loaded. Check your connection and try again.'; put(); });
+}
+document.addEventListener('pointerdown', ev => { if (popEl && !popEl.contains(ev.target) && !ev.target.closest('.aw, .ns, #ns')) closePop(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && popEl) closePop(); });
+addEventListener('hashchange', closePop);
+window.pagesReady = true;
+if (/^#(library|motion|reading)(-|$)/.test(location.hash)) setTimeout(route, 0);
+
 $('#libClose').addEventListener('click', closeLib);
 $('#libBack').addEventListener('click', () => { libTopic = null; $('#libPanel').style.removeProperty('--lc'); Sound.play('flip'); libPaint(); });
 $('#lib').addEventListener('click', ev => { if (ev.target === $('#lib')) closeLib(); });
@@ -7524,7 +7736,7 @@ const UZ = {
   "Replace everyday words with formal ones in Task 2: same meaning, higher band.": "2-topshiriqda oddiy soʻzlarni rasmiylari bilan almashtiring: maʼno bir xil, ball yuqoriroq.",
   "Collocations": "Kollokatsiyalar",
   "Words that naturally go together, like \"make a decision\" or \"heavy rain\". Learn them as one piece: from common to rare.": "Tabiiy ravishda birga ishlatiladigan soʻzlar, masalan “make a decision” yoki “heavy rain”. Ularni bir butun sifatida oʻrganing: koʻp uchraydigandan kam uchraydiganga.",
-  "36 topics, over 2,000 words": "36 ta mavzu, 2 000 dan ortiq soʻz",
+  "Words for every topic": "Har bir mavzu uchun soʻzlar",
   "Natural word pairs": "Tabiiy soʻz juftliklari",
   "More words on this topic": "Shu mavzudagi yana soʻzlar",
   "Related words from the dictionary, without examples. Tap one to see its meaning.": "Lugʻatdan olingan bogʻliq soʻzlar, misollarsiz. Maʼnosini koʻrish uchun bosing.",
@@ -7765,7 +7977,7 @@ function trText(raw) {
   const d = uzDate(k); return d !== k ? d : null;
 }
 // never translate the vocabulary: words, meanings, passages, search results, examples
-const I18N_SKIP = '.lp-ribbon, .sx-p, .sx-uz, .sx-en, .sx-q p, .sx-a, .sx-trbox, .wx-s, .wx-ex p, .lp-logo, .rows, .c-title, .dx-w, .dx-pos, .dx-uzp, .dx-body p, .dx-syn, .dx-ipa, .dx-try, .dx-uzin, .qz-prompt, .qz-opt, .qz-ipa, .mt-tile, .sp-mean, .sp-word, .sp-tiles, .sp-slots, .pr-card, .pr-tip, .river, .tk-card, .fc-card, .gm-missed, .ns-show em, .ns-show span, .mini, .tile-words, .tile-prev, .style-opt .so-name, .ai-prompt, code, textarea, input, script, style, [data-noi18n]';
+const I18N_SKIP = '.mv-w, .mv-en, .mv-uz, .mv-pic svg, .ar-text p, .ar-text h1, .ar-card b, .ar-lead, .lp-ribbon, .sx-p, .sx-uz, .sx-en, .sx-q p, .sx-a, .sx-trbox, .wx-s, .wx-ex p, .lp-logo, .rows, .c-title, .dx-w, .dx-pos, .dx-uzp, .dx-body p, .dx-syn, .dx-ipa, .dx-try, .dx-uzin, .qz-prompt, .qz-opt, .qz-ipa, .mt-tile, .sp-mean, .sp-word, .sp-tiles, .sp-slots, .pr-card, .pr-tip, .river, .tk-card, .fc-card, .gm-missed, .ns-show em, .ns-show span, .mini, .tile-words, .tile-prev, .style-opt .so-name, .ai-prompt, code, textarea, input, script, style, [data-noi18n]';
 const i18nNodes = new Set();
 function trNode(n) {
   const par = n.parentElement; if (!par || par.closest(I18N_SKIP)) return;
@@ -7822,7 +8034,7 @@ function switchLang(btn) {
     document.querySelectorAll('.lang-btn').forEach(b => { if (reduce) return; b.classList.remove('lang-swap'); void b.offsetWidth; b.classList.add('lang-swap'); setTimeout(() => b.classList.remove('lang-swap'), 600); });
     // redraw the open screen so headings that animate letter by letter come back in the right language
     const y = scrollY;
-    if (mode === 'home') renderHome({ update: true }); else if (mode === 'set' && cur && !cur.loading) { renderSet(cur, {}); scrollTo(0, y); }
+    if (mode === 'home') renderHome({ update: true }); else if (mode === 'page') { openPage(pageKey); scrollTo(0, y); } else if (mode === 'set' && cur && !cur.loading) { renderSet(cur, {}); scrollTo(0, y); }
     requestAnimationFrame(() => { document.body.classList.remove('lang-fade'); langBusy = false; });
   }, reduce ? 0 : 260);
 }
@@ -7898,7 +8110,7 @@ function paintProfile() {
   const set = el('section', 'pf-card pf-set'); set.innerHTML = '<h3>Settings</h3>';
   const line = (ic, label, ctl) => { const r = el('div', 'pf-line'); r.innerHTML = `<span class="pf-ic" aria-hidden="true">${ic}</span><span class="pf-lbl"></span>`; $('.pf-lbl', r).textContent = label; r.appendChild(ctl); set.appendChild(r); };
   const seg = (opts, val, on) => { const g = el('div', 'pf-seg'); opts.forEach(([v, t]) => { const b = el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', v === val); b.onclick = () => { on(v); Sound.play('flip'); paintProfile(); }; g.appendChild(b); }); return g; };
-  const lsw = seg([['en', 'English'], ['uz', 'Oʻzbekcha']], LANG, v => { if (v !== LANG) { setLang(v); if (mode === 'home') renderHome({ update: true }); } });
+  const lsw = seg([['en', 'English'], ['uz', 'Oʻzbekcha']], LANG, v => { if (v !== LANG) { setLang(v); if (mode === 'home') renderHome({ update: true }); else if (mode === 'page') openPage(pageKey); } });
   lsw.querySelectorAll('button').forEach(b => { b.dataset.noi18n = ''; });
   line('🌐', 'Language', lsw);
   line('🌓', 'Theme', seg([['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], lsGet(THEME_KEY, 'auto'), v => { lsSet(THEME_KEY, v); applyTheme(v); }));
@@ -8106,7 +8318,7 @@ new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => { if (n
    ================================================================== */
 const FB_CONFIG = { apiKey: 'AIzaSyBpC3jOhT_VMdQfFLFY3AMwU-IlyhT_CZg', authDomain: 'wordverse-44a34.firebaseapp.com', projectId: 'wordverse-44a34', storageBucket: 'wordverse-44a34.firebasestorage.app', messagingSenderId: '221503965591', appId: '1:221503965591:web:5238fdabf75ec9965e9cd2' };
 const FB_URL = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';
-const ACC_ON = /^(wordverse\.github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname);
+const ACC_ON = REAL_SITE;   // a new address must also be added in Firebase: Authentication, Settings, Authorized domains
 // what an account keeps: word sets, mastered words, hidden sets, streak, profile, games, Word Launch stars, recent searches, theme
 const SYNC_KEYS = ['vocab-notebook-sets', 'vocab-notebook-mastered-v2', 'vocab-notebook-prefs', 'vocab-activity', 'vocab-profile', 'vocab-games-seen', 'vocab-games-best', 'vocab-launch', 'vocab-dx-recent', 'vocab-theme'];
 const ACC_META = 'vocab-acc', ACC_DIRTY = 'vocab-acc-dirty', PART = 300000;
@@ -8264,7 +8476,7 @@ function accShow(keys) {
     clearInterval(accShowT); const has = (k) => accShowKeys.has(k), again = has('open set') && mode === 'set';
     if (has(K_SETS)) applySets(lsGet(K_SETS, []).map(x => ({ ...x.meta, words: x.words })));
     else if (mode === 'home' && (has(K_STARS) || has('vocab-notebook-prefs'))) renderHome({ update: true });
-    else if (mode === 'home' && has('vocab-profile')) paintStart();
+    else if (has('vocab-profile')) paintStart();
     if (again && mode === 'set') openSet(cur, { keep: true }); else if (mode === 'set' && has(K_STARS)) renderMastered(false);
     accShowKeys.clear();
   };
@@ -8522,7 +8734,7 @@ function stepDone(k) {
   stepTimer = setInterval(() => {   // the tick is shown when the student is back, not in the middle of a game or a list
     if (panelOpen()) return;
     clearInterval(stepTimer); const n = STEPS.filter(([x]) => stepGot(pfGet(), x)).length;
-    if (mode === 'home') paintStart();
+    paintStart();
     toast(n === STEPS.length ? 'All 5 first steps done!' : `First steps: ${n} of 5 done`); Sound.play('star');
   }, 400);
 }
@@ -8552,7 +8764,7 @@ function whyOpen() {
   d.innerHTML = '<div class="acc-panel"><h2 id="whyT">Why are you learning English?</h2><p class="acc-lead">Choose one, and we will show you where to start. You can change it later.</p><button class="acc-later" type="button">Skip</button></div>';
   const done = (k) => { if (d.classList.contains('out')) return; document.removeEventListener('keydown', key, true); const P = pfGet(); P.whyAsked = 1; if (k) P.why = k; pfSet(P);
     d.classList.add('out'); document.body.style.overflow = over; setTimeout(() => { d.remove(); if (!k && back && back.isConnected) back.focus({ preventScroll: true }); }, reduce ? 0 : 300);
-    if (k) { Sound.play('cheer'); if (mode === 'home') { paintStart(); const h = $('.hs'); if (h) { h.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); const f = $('.fy', h); if (f) f.focus({ preventScroll: true }); } } } };
+    if (k) { Sound.play('cheer'); if (mode === 'home') location.hash = 'library'; setTimeout(() => { if (mode !== 'page') return; paintStart(); const h = $('.hs'); if (h) { h.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); const f = $('.fy', h); if (f) f.focus({ preventScroll: true }); } }, reduce ? 0 : 450); } };
   const key = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); done(); return; }
     if (ev.key !== 'Tab') return; const f = [...d.querySelectorAll('button')], a = f.indexOf(document.activeElement); if (ev.shiftKey ? a <= 0 : a === f.length - 1 || a < 0) { ev.preventDefault(); f[ev.shiftKey ? f.length - 1 : 0].focus(); } };
   $('.acc-later', d).before(whyButtons((k, b) => { d.querySelectorAll('.why').forEach(x => { x.disabled = true; }); b.classList.add('on'); Sound.play('flip'); setTimeout(() => done(k), reduce ? 0 : 420); }));
@@ -8596,9 +8808,20 @@ function homeStart() {
     b.innerHTML = `<span class="st-tick" aria-hidden="true">${ok ? '✓' : i + 1}</span><div><b></b><small></small></div><i aria-hidden="true">→</i>`; $('b', b).textContent = t; $('small', b).textContent = hint; b.onclick = () => { Sound.play('card'); startGo(k); }; li.appendChild(b); ol.appendChild(li); });
   stepNew.clear(); return sec;
 }
-function paintStart() { const old = main.querySelector('.hs'); if (mode !== 'home') return; const s = homeStart(); if (old) old.replaceWith(s); else main.prepend(s); }
-window.startReady = true;
-if (mode === 'home') paintStart();
+function paintStart() { const old = main.querySelector('.hs'); if (old) old.replaceWith(homeStart()); }
+window.startReady = true; paintStart();
+Object.assign(UZ, {
+  'Guess from the motion': 'Harakatdan soʻzni toping', 'History': 'Tarix', 'Health': 'Salomatlik', 'Maths': 'Matematika', 'Space': 'Koinot', 'Nature': 'Tabiat', 'Mind': 'Ong', 'Environment': 'Atrof-muhit', 'Art': 'Sanʼat', 'Tap a word to see an example': 'Misolni koʻrish uchun soʻzga bosing', 'Listen, read the answer, then add them to your set': 'Tinglang, javobni oʻqing va toʻplamingizga qoʻshing', 'Fill the [blanks] with your own ideas': '[Boʻsh joylarni] oʻz fikrlaringiz bilan toʻldiring', 'Showing the best results': 'Eng mos natijalar koʻrsatilmoqda', 'Highlights': 'Belgilar',
+  'Every picture shows the meaning of one word. Say the word, then tap the picture to check.': 'Har bir rasm bitta soʻzning maʼnosini koʻrsatadi. Soʻzni ayting, keyin tekshirish uchun rasmga bosing.',
+  'Read an article. Tap any word to see its meaning, hear it and save it.': 'Maqolani oʻqing. Istalgan soʻzga bossangiz, maʼnosini koʻrasiz, eshitasiz va saqlaysiz.',
+  'Which word is it?': 'Bu qaysi soʻz?', 'Show all words': 'Barcha soʻzlarni koʻrsatish', 'Hide all words': 'Barcha soʻzlarni yashirish', 'Next part': 'Keyingi qism', 'Parts': 'Qismlar',
+  'The pictures could not be loaded. Check your connection and try again.': 'Rasmlar yuklanmadi. Internetni tekshirib, qayta urinib koʻring.', 'The first articles are coming soon.': 'Birinchi maqolalar tez orada chiqadi.',
+  'The articles could not be loaded. Check your connection and try again.': 'Maqolalar yuklanmadi. Internetni tekshirib, qayta urinib koʻring.', '← All articles': '← Barcha maqolalar', 'Words from this article': 'Shu maqoladagi soʻzlar',
+  'This word is not in our list yet.': 'Bu soʻz hali roʻyxatimizda yoʻq.', 'Words. Tap one to open it.': 'Soʻzlar. Ochish uchun bittasiga bosing.', 'Word form': 'Soʻz shakli', 'Phrase': 'Ibora',
+});
+UZ_RE.unshift([/^(\d+) of (\d+) words open$/, (m, a, b) => `${b} tadan ${a} ta soʻz ochildi`], [/^Words (\d+)–(\d+)$/, (m, a, b) => `Soʻzlar ${a}–${b}`], [/^Part (\d+)$/, (m, a) => `${a}-qism`], [/^(\d+) words · (\d+) min$/, (m, a, b) => `${a} ta soʻz · ${b} daqiqa`], [/^Moving picture (\d+)\. Tap to see the word$/, (m, a) => `${a}-harakatli rasm. Soʻzni koʻrish uchun bosing`],
+  [/^“(.+)” is a form of “(.+)”\.$/, (m, a, b) => `“${a}” — “${b}” soʻzining shakli.`], [/^“(.+)” was not found\. Did you mean one of these\?$/, (m, a) => `“${a}” topilmadi. Balki shulardan biridir?`], [/^“(.+)” is not in the list yet\. Here are its main words\.$/, (m, a) => `“${a}” hali roʻyxatda yoʻq. Mana uning asosiy soʻzlari.`]);
+if (LANG === 'uz') setLang('uz');   // these texts came after the first translation of the page
 Object.assign(UZ, {
   'Why are you learning English?': 'Ingliz tilini nima uchun oʻrganyapsiz?', 'Choose one, and we will show you where to start. You can change it later.': 'Birini tanlang, qayerdan boshlashni koʻrsatamiz. Keyin oʻzgartirishingiz mumkin.',
   'Choose one, and we will show you where to start.': 'Birini tanlang, qayerdan boshlashni koʻrsatamiz.', 'Skip': 'Oʻtkazib yuborish', 'Change': 'Oʻzgartirish', 'Hide': 'Yashirish', 'Hide first steps': 'Birinchi qadamlarni yashirish',
