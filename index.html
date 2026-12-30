@@ -6955,14 +6955,14 @@ const DX_LV = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4, C2: 5 };
 const DX_KIND = { fm: 'Word form', ph: 'Phrase', pv: 'Phrasal verb', id: 'Idiom', co: 'Collocation', tw: 'Topic word', nm: 'Another meaning' };
 const DX_USE = { S: 'Speaking', W: 'Writing', B: 'Speaking & writing' };
 const dxNorm = (t) => String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[ʻʼ’‘`´]/g, "'").replace(/\s+/g, ' ').trim();
-let DX = null, DXW = null, dxNote = '', dxLoading = null, dxGroup = 0, dxTimer = 0, dxOpenItem = null, dxDirty = false, dxLastFocus = null;
+let DX = null, DXW = null, DXJ = null, dxNote = '', dxLoading = null, dxGroup = 0, dxTimer = 0, dxOpenItem = null, dxDirty = false, dxLastFocus = null;
 const dxRow = (r) => ({ word: r[0], pos: r[1], lv: r[2], ipa: r[3], en: r[4], syn: r[5], uz: r[6], g: r[7], k: r[8] || '', f: r[9] || 0 });
 function dxData() {
   if (DX) return Promise.resolve(DX);
   if (!dxLoading) dxLoading = fetch('dict.json').then(r => { if (!r.ok) throw new Error('dict'); return r.json(); }).then(rows => {
     const by = new Map();   // every word is shown once: a second meaning goes inside the first one (x.more)
     rows.forEach(r => { const x = dxRow(r); x.w = dxNorm(x.word); x.base = r[10] || ''; const a = by.get(x.w); if (!a) by.set(x.w, x); else { if (a.k === 'nm' && x.k !== 'nm') { x.more = [a, ...(a.more || [])]; a.more = null; by.set(x.w, x); } else (a.more = a.more || []).push(x); } });
-    DX = [...by.values()]; DXW = by;
+    DX = [...by.values()]; DXW = by; DXJ = new Map(); DX.forEach(x => { if (/[ -]/.test(x.w)) DXJ.set(x.w.replace(/[ -]/g, ''), x.w); });   // bad mannered = bad-mannered = badmannered
     DX.forEach(x => { const all = [x, ...(x.more || [])]; all.forEach(y => { y.g0 = y.g; }); x.g = all.reduce((g, y) => g | y.g, 0); x.f = Math.max(...all.map(y => y.f)); x.u = dxNorm(all.map(y => y.uz).join(', ')); x.e = dxNorm(all.map(y => y.en).join(' ; ')); x.ut = x.u.split(/[,;()/]+|\s+/).filter(Boolean); x.wt = x.w.split(' '); });
     return DX;
   }).catch(e => { dxLoading = null; throw e; });
@@ -6990,6 +6990,7 @@ function dxSearch(q) {
   const n = dxNorm(q); dxNote = ''; if (!n) return [];
   const out = [], base = n.includes(' ') ? n.split(' ').map(t => (DXW.has(t) && !DXW.get(t).base) ? t : dxBase(t) || t).join(' ') : dxBase(n), top = new Map(); const exact = DXW.has(n);
   if (base && base !== n && DXW.has(base)) { top.set(base, .5); if (!exact || DXW.get(n).k === 'fm') dxNote = ['form', q.trim(), DXW.get(base).word]; }
+  const j = n.replace(/[ -]/g, ''), same = DXJ.get(j) || (j !== n && DXW.has(j) ? j : ''); if (same && same !== n) top.set(same, .2);
   for (const x of DX) {
     if (dxGroup && !(x.g & dxGroup)) continue;
     let s = -1;
@@ -7003,6 +7004,10 @@ function dxSearch(q) {
     else if (n.length >= 3 && x.w.includes(n)) s = 5;
     else if (n.length >= 4 && (' ' + x.e + ' ').includes(' ' + n)) s = 6;
     if (s >= 0) out.push([s, x]);
+  }
+  if (!out.length && n.includes(' ') && n.length > 6 && /^[a-z' -]+$/.test(n)) {   // a typing mistake in a phrase: cofee shop
+    for (const x of DX) if ((!dxGroup || x.g & dxGroup) && x.w.includes(' ') && dxNear(n, x.w) === 1) out.push([0, x]);
+    if (out.length) { dxNote = ['near', q.trim()]; return out.slice(0, 8).map(o => o[1]); }
   }
   if (!out.length && n.includes(' ')) {   // a phrase that is not in the list: show its main words
     const seen = new Set(); n.split(' ').forEach(t => { if (DX_SMALL.has(t)) return; const w = DXW.has(t) && !DXW.get(t).base ? t : dxBase(t) || t; const x = DXW.get(w); if (x && !seen.has(w) && (!dxGroup || x.g & dxGroup)) { seen.add(w); out.push([0, x]); } });
