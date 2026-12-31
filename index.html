@@ -7450,6 +7450,7 @@ const PAGE_LOOK = {
   reading: { title: 'Practice reading', bg: '#fff9f3', ink: '#40291f', acc: '#ef6c2f', art: 'meadow', h: 18, cols: ['#ef6c2f', '#e0a021', '#2fae6d', '#2f8fe0', '#d6458b'] },
 };
 const WORD_COLS = ['#e0457b', '#2f80d8', '#2a9d57', '#e07b1a', '#7b4fd0', '#0f9aa8', '#c98a00', '#c2417f', '#4666e5', '#5c9a1f'];   // colours for marked words
+const ART_COLS = [...WORD_COLS, '#b8402f', '#7c8a00', '#a23bc4', '#0b8f74', '#d9519a', '#8a5a2b', '#3f6fa3', '#d4571c', '#6a5aa8', '#1d9bd1'];   // an article has up to 20 marked words, each with its own colour
 function pageHead(key, icon, sub) {   // no totals anywhere on the website (owner's wish)
   const L = PAGE_LOOK[key], w = el('div', 'wrap pg-hero'); w.appendChild(el('h1', 'pg-title', L.title));
   const arc = el('div', 'pg-arc'), n = 25; for (let i = 0; i < n; i++) { const a = Math.PI - (i / (n - 1)) * Math.PI, d = el('i'); d.style.cssText = `left:${(50 + 50 * Math.cos(a)).toFixed(2)}%;top:${(100 - 100 * Math.sin(a)).toFixed(2)}%;background:hsl(${(L.h + i * 13) % 360} 68% 60%);--k:${i}`; arc.appendChild(d); }
@@ -7536,7 +7537,7 @@ function readArticle(wrap, a, A) {
   const tg = el('button', 'pr-toggle'); tg.type = 'button'; tg.setAttribute('aria-pressed', 'true'); tg.innerHTML = '<i aria-hidden="true"></i><span>Highlights</span>'; tg.onclick = () => { const on = tg.getAttribute('aria-pressed') !== 'true'; tg.setAttribute('aria-pressed', on); art.classList.toggle('plain', !on); closePop(); Sound.play('flip'); };
   const row = el('div', 'ar-row'); row.append(back, tg);
   const art = el('article', 'ar-text'), meta = el('div', 'ar-top'); if (a.topic) meta.appendChild(el('i', null, a.topic)); if (a.level) meta.appendChild(el('i', null, a.level)); art.append(meta, el('h1', null, a.title)); if (a.by) art.appendChild(el('p', 'ar-by', a.by));
-  const key = new Map(a.words.map((t, i) => [dxNorm(t), WORD_COLS[i % WORD_COLS.length]])), ps = a.paras.map(t => { if (t.startsWith('## ')) { art.appendChild(el('h2', null, t.slice(3))); return null; } const p = el('p'); t.split(/(\p{L}[\p{L}'’-]*)/u).forEach((x, i) => { if (i % 2) { const w = el('span', 'aw', x); w.tabIndex = -1; p.appendChild(w); } else if (x) p.appendChild(document.createTextNode(x)); }); art.appendChild(p); return p; });
+  const key = new Map(a.words.map((t, i) => [dxNorm(t), ART_COLS[i % ART_COLS.length]])), ps = a.paras.map(t => { if (t.startsWith('## ')) { art.appendChild(el('h2', null, t.slice(3))); return null; } const p = el('p'); t.split(/(\p{L}[\p{L}'’-]*)/u).forEach((x, i) => { if (i % 2) { const w = el('span', 'aw', x); w.tabIndex = -1; p.appendChild(w); } else if (x) p.appendChild(document.createTextNode(x)); }); art.appendChild(p); return p; });
   const box = el('div', 'ar-box'), h = el('h2', null, 'Words from this article'), list = el('div', 'ar-words'); box.append(h, list); if (a.words.length) wrap.append(row, art, box); else { tg.remove(); wrap.append(row, art); }
   dxData().then(() => { let k = 0; art.querySelectorAll('.aw').forEach(w => { const n = dxNorm(w.textContent), c = key.get(n) || key.get(dxBase(n)) || key.get(plainForms(n).find(v => key.has(v))); if (c) { w.classList.add('key'); w.style.setProperty('--c', c); w.style.setProperty('--d', Math.min(k++, 14) * 70 + 'ms'); } });
     setTimeout(() => art.classList.add('lit'), reduce ? 0 : 350);
