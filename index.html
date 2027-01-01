@@ -2881,6 +2881,7 @@ body.lp-on { overflow: hidden; }
 .lp-sec h2 { margin: 0; text-align: center; font-size: clamp(28px, 4.4vw, 44px); font-weight: 900; letter-spacing: -.02em; }
 .lp-sub { margin: 10px auto 0; text-align: center; max-width: 620px; color: #5b5f78; font-size: 16.5px; line-height: 1.5; }
 .lp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 34px; }
+@media (min-width: 1100px) { .lp-grid { grid-template-columns: repeat(4, 1fr); } }
 .lp-feat { padding: 22px; border-radius: 24px; background: #fff; box-shadow: 0 12px 30px rgba(34, 34, 59, .08); border-top: 5px solid var(--fc); transition: transform .45s var(--ease-out), box-shadow .45s; }
 .lp-sec.in .lp-feat { animation: hlIn .6s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms); }
 .lp-feat:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(34, 34, 59, .12); }
@@ -7901,7 +7902,7 @@ const UZ = {
   "Free for every learner · English ⇄ Uzbek": "Har bir oʻquvchi uchun bepul · Ingliz ⇄ Oʻzbek",
   "Learn English words": "Ingliz tili soʻzlarini",
   "faster, and for free": "tezroq va bepul oʻrganing",
-  "Search any word in English or Uzbek, open ready-made lists for SAT, IELTS and CEFR, and learn with games, flashcards and your own beautiful word sets.": "Istalgan soʻzni inglizcha yoki oʻzbekcha qidiring, SAT, IELTS va CEFR uchun tayyor roʻyxatlarni oching hamda oʻyinlar, kartochkalar va oʻzingizning chiroyli soʻz toʻplamlaringiz bilan oʻrganing.",
+  "Search any word in English or Uzbek, read articles with highlighted words, open lists for SAT, IELTS and CEFR, and learn with games and flashcards.": "Istalgan soʻzni inglizcha yoki oʻzbekcha qidiring, yangi soʻzlari ajratib koʻrsatilgan maqolalarni oʻqing, SAT, IELTS va CEFR roʻyxatlarini oching hamda oʻyinlar va kartochkalar bilan oʻrganing.",
   "Start learning, it's free": "Oʻrganishni boshlang, bu bepul",
   "Create an account": "Hisob yaratish",
   "No payments. No premium. Every feature is free.": "Toʻlovlar yoʻq. Premium yoʻq. Barcha imkoniyatlar bepul.",
@@ -7911,6 +7912,8 @@ const UZ = {
   "A word library for every goal": "Har qanday maqsad uchun soʻzlar kutubxonasi",
   "Ready lists for SAT, IELTS and CEFR, plus topic words, phrasal verbs and idioms, from common to rare.": "SAT, IELTS va CEFR uchun tayyor roʻyxatlar, shuningdek mavzu soʻzlari, frazali feʼllar va iboralar: koʻp uchraydigandan kam uchraydiganga.",
   "Expressions with real IELTS questions and sample answers, and sentence structures for strong essays.": "Haqiqiy IELTS savollari va namunaviy javoblari bilan iboralar hamda kuchli inshlar uchun gap tuzilmalari.",
+  "Interesting articles from B1 to C2. The new words are highlighted, and you can tap any word to see its meaning in Uzbek.": "B1 dan C2 gacha qiziqarli maqolalar. Yangi soʻzlar ajratib koʻrsatilgan, istalgan soʻzni bosib, oʻzbekcha maʼnosini koʻrishingiz mumkin.",
+  "Watch a small moving picture, guess the word, then check yourself.": "Kichik harakatli rasmni tomosha qiling, soʻzni toping, soʻng oʻzingizni tekshiring.",
   "Your own word sets": "Oʻz soʻz toʻplamlaringiz",
   "Save words one by one into your own sets, in 14 beautiful designs with moving pictures.": "Soʻzlarni birma-bir oʻz toʻplamlaringizga saqlang: harakatlanuvchi rasmli 14 ta chiroyli dizaynda.",
   "Games & flashcards": "Oʻyinlar va kartochkalar",
@@ -7933,7 +7936,7 @@ const UZ = {
   "Yes. Press the Oʻzbekcha button at the top, and every button and menu switches to Uzbek.": "Ha. Yuqoridagi Oʻzbekcha tugmasini bosing, barcha tugma va menyular oʻzbek tiliga oʻtadi.",
   "How is the level of a word decided?": "Soʻzning darajasi qanday aniqlanadi?",
   "Every word has a CEFR level from A1 (beginner) to C2 (advanced), so you always know how difficult it is.": "Har bir soʻz A1 (boshlangʻich) dan C2 (yuqori) gacha CEFR darajasiga ega, shuning uchun uning qanchalik qiyinligini doim bilasiz.",
-  "Free English vocabulary for Uzbek learners · © 2026": "Oʻzbek oʻquvchilari uchun bepul ingliz tili lugʻati · © 2026",
+  "Free English vocabulary for Uzbek learners · © 2026–2027": "Oʻzbek oʻquvchilari uchun bepul ingliz tili lugʻati · © 2026–2027",
   'Start here': 'Shu yerdan boshlang', 'Find words': 'Soʻz toping', 'Search any word, or open a word list below.': 'Istalgan soʻzni qidiring yoki quyidagi roʻyxatlardan birini oching.',
   'Save them': 'Saqlang', 'Tap a word, then “Add to a set”.': 'Soʻzni bosing, soʻng uni toʻplamingizga qoʻshing.', 'Learn them': 'Oʻrganing',
   'Open your set and study with flashcards and games.': 'Toʻplamingizni oching va kartochkalar hamda oʻyinlar bilan oʻrganing.', 'Word library': 'Soʻzlar kutubxonasi',
@@ -8164,7 +8167,9 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('#pf'
 const LP_FEATURES = [
   ['🔎', '#14b8a6', 'Search in English or Uzbek', 'Type important or muhim. Every word comes with its meaning, Uzbek translation, level, synonyms and pronunciation.'],
   ['📚', '#f97316', 'A word library for every goal', 'Ready lists for SAT, IELTS and CEFR, plus topic words, phrasal verbs and idioms, from common to rare.'],
+  ['📖', '#d97706', 'Practice reading', 'Interesting articles from B1 to C2. The new words are highlighted, and you can tap any word to see its meaning in Uzbek.'],
   ['🗣️', '#0ea5e9', 'Speaking & Writing', 'Expressions with real IELTS questions and sample answers, and sentence structures for strong essays.'],
+  ['🎬', '#db2777', 'Guess from the motion', 'Watch a small moving picture, guess the word, then check yourself.'],
   ['🎨', '#8b5cf6', 'Your own word sets', 'Save words one by one into your own sets, in 14 beautiful designs with moving pictures.'],
   ['🎮', '#e0475b', 'Games & flashcards', 'Throw words at their meanings in Word Launch, or play Match, Quiz Rush and flip cards. New words come first.'],
   ['🔥', '#16a34a', 'Track your progress', 'Keep a daily streak, set a daily goal and watch your mastered words grow.'],
@@ -8189,7 +8194,7 @@ function buildLanding() {
     <div class="lp-wrap lp-hero-in">
       <span class="lp-badge">Free for every learner · English ⇄ Uzbek</span>
       <h1><span>Learn English words</span><em>faster, and for free</em></h1>
-      <p class="lp-lead">Search any word in English or Uzbek, open ready-made lists for SAT, IELTS and CEFR, and learn with games, flashcards and your own beautiful word sets.</p>
+      <p class="lp-lead">Search any word in English or Uzbek, read articles with highlighted words, open lists for SAT, IELTS and CEFR, and learn with games and flashcards.</p>
       <button class="dx-launch lp-search" type="button" data-search><span class="dx-li" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span><span class="dx-lt">Search any word in English or Uzbek</span><b class="dx-lgo">Search</b></button>
       <div class="lp-chips"><button type="button" data-lib="sat">SAT</button><button type="button" data-lib="ielts">IELTS</button><button type="button" data-lib="cefr">CEFR</button><button type="button" data-lib="speaking">Speaking</button><button type="button" data-lib="writing">Writing</button></div>
       <div class="lp-cta"><button class="lp-start big" type="button" data-enter>Start learning, it's free</button><button class="lp-login big" type="button" data-acc="signup">Create an account</button></div>
@@ -8205,7 +8210,7 @@ function buildLanding() {
   <section class="lp-sec lp-any"><div class="lp-wrap lp-any-in"><div><h2>Learn anywhere</h2><p class="lp-sub">Works on your phone and your computer, right in your browser. Nothing to install.</p><button class="lp-start big" type="button" data-enter>Start learning, it's free</button></div>
     <div class="lp-devices" aria-hidden="true"><div class="lp-laptop"><i></i><i></i><i></i><i></i></div><div class="lp-phone"><i></i><i></i><i></i></div></div></div></section>
   <section class="lp-sec" id="lp-faq"><div class="lp-wrap lp-narrow"><h2>Questions?</h2><p class="lp-sub">Here are the answers to the most common ones.</p><div class="lp-faq"></div></div></section>
-  <footer class="lp-foot"><div class="lp-wrap"><b>📘 WordVerse</b><span>Free English vocabulary for Uzbek learners · © 2026</span><a class="lp-priv" href="privacy.html">Privacy policy</a></div></footer>`;
+  <footer class="lp-foot"><div class="lp-wrap"><b>📘 WordVerse</b><span>Free English vocabulary for Uzbek learners · © 2026–2027</span><a class="lp-priv" href="privacy.html">Privacy policy</a></div></footer>`;
   const grid = $('.lp-grid', lp);
   LP_FEATURES.forEach(([ic, c, t, d], i) => { const f = el('div', 'lp-feat'); f.style.setProperty('--fc', c); f.style.setProperty('--i', i); f.innerHTML = `<span aria-hidden="true">${ic}</span><b></b><p></p>`; $('b', f).textContent = t; $('p', f).textContent = d; grid.appendChild(f); });
   const lg = $('.lp-libgrid', lp);
